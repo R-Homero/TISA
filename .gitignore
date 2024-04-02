@@ -1,7 +1,7 @@
 
 #ignore text files
 *.txt
-
+*.log
 *.npy
 *.csv
 *.pdf
