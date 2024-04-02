@@ -3758,12 +3758,6 @@ if Input_data['PlotType'] == 'Marker':
 elif Input_data['PlotType'] == 'Line':
     plt.plot(Complete_interfaces,Free_energy[0,:],'r',label='Original',linewidth=1.6)
     plt.errorbar(Complete_interfaces,Fenergy,yerr=error_Fenergy,label='Bootstrap',linewidth=1.6,alpha=0.5,ecolor='steelblue',color='b')
-#? Vicente ------------------------------------------------------------------------------------------
-data_Vicente = np.load(str(input_path) + '/Vicentedata/F_400_merged_pure_Mg_bootstrap.npy')
-data_Vicente -= min(data_Vicente)
-data_Vicente_error = np.load(str(input_path) +'/Vicentedata/dF_400_merged_pure_Mg_bootstrap.npy')
-orders_Vicente = np.load(str(input_path) + '/Vicentedata/order_400_merged_pure_Mg_bootstrap.npy')
-plt.errorbar(orders_Vicente, data_Vicente,yerr = data_Vicente_error, fmt='',elinewidth=0.96,
                 alpha=0.65,label='Mg',linewidth=0,fillstyle='none',markersize=5,marker='^',color='green')
 #? Plot format ------------------------------------------------------------------------------------------ 
 if not 'C' in Boundaries.keys():
