@@ -1,0 +1,9 @@
+
+#ignore text files
+*.txt
+
+*.npy
+*.csv
+*.pdf
+*.png
+

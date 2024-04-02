@@ -1,0 +1,1198 @@
+            Starting TIS analysis
+============================================
+============================================
+                  _      ____   
+                 / \    | __ )  
+                / _ \   |  _ \  
+               / ___ \  | |_) | 
+              /_/   \_\ |____/  
+
+============================================
+============================================
+
+____________________________________________
+
+             Forward direction.
+____________________________________________
+
+============================================
+Starting creation of histogram
+.
+.
+Histogram created
+============================================
+Starting creation of ensembles
+-~- WARNING: Histogram bins fixed to 100 -~-
+Ensembles created
+   Time :0:00:00.005697
+===
+Number of paths p/ensemble on initial dataset
+---
+ -- Ensemble 0: 918 paths
+ -- Ensemble 1: 915 paths
+ -- Ensemble 2: 862 paths
+ -- Ensemble 3: 822 paths
+ -- Ensemble 4: 772 paths
+ -- Ensemble 5: 633 paths
+ -- Ensemble 6: 477 paths
+ -- Ensemble 7: 385 paths
+ -- Ensemble 8: 236 paths
+ -- Ensemble 9: 100 paths
+============================================
+Starting creation of weights and extracting paths of basis 
+-- Basis paths extracted --
+   Time : 0:00:00.249051
+Total # of paths : 1052
+============================================
+Starting crossing probability calculation
+-- Crossing probabilities calculated --
+   Time : 0:00:00.000088
+============================================
+Starting reweighted probability calculation
+-- Reweighted probability calculated --
+   Time : 0:00:00.043765
+============================================
+Starting probability density calculation
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 30
+  - Reading file .................... 2 of 30
+  - Reading file .................... 3 of 30
+  - Reading file .................... 4 of 30
+  - Reading file .................... 5 of 30
+  - Reading file .................... 6 of 30
+  - Reading file .................... 7 of 30
+  - Reading file .................... 8 of 30
+  - Reading file .................... 9 of 30
+  - Reading file .................... 10 of 30
+  - Reading file .................... 11 of 30
+  - Reading file .................... 12 of 30
+  - Reading file .................... 13 of 30
+  - Reading file .................... 14 of 30
+  - Reading file .................... 15 of 30
+  - Reading file .................... 16 of 30
+  - Reading file .................... 17 of 30
+  - Reading file .................... 18 of 30
+  - Reading file .................... 19 of 30
+  - Reading file .................... 20 of 30
+  - Reading file .................... 21 of 30
+  - Reading file .................... 22 of 30
+  - Reading file .................... 23 of 30
+  - Reading file .................... 24 of 30
+  - Reading file .................... 25 of 30
+  - Reading file .................... 26 of 30
+  - Reading file .................... 27 of 30
+  - Reading file .................... 28 of 30
+  - Reading file .................... 29 of 30
+  - Reading file .................... 30 of 30
+
+-- Crossing times p/path calculated --
+   Time : 0:00:00.264167
+============================================------------------
+Calculating auto-correlation function (ACF)
+  - lag for 2 points inside confidence interval
+===
+              lag 
+  --------- + ----
+  replica 0 |  3
+  --------- + ----
+  replica 1 |  6
+  --------- + ----
+  replica 2 |  5
+  --------- + ----
+  replica 3 |  4
+  --------- + ----
+  replica 4 |  4
+  --------- + ----
+  replica 5 |  20
+  --------- + ----
+  replica 6 |  5
+  --------- + ----
+  replica 7 |  11
+  --------- + ----
+  replica 8 |  12
+  --------- + ----
+  replica 9 |  9
+  --------- + ----
+-- ACF calculated --
+   Time : 0:00:02.475601
+============================================
+Recalculating ensembles and probabilities with uncorrelated paths
+====
+       Weights calculated    
+  --- + ---------------------
+  w_0 |  1.0
+  --- + ---------------------
+  w_1 |  0.49812493990191997
+  --- + ---------------------
+  w_2 |  0.3257265031287648
+  --- + ---------------------
+  w_3 |  0.23855562653089366
+  --- + ---------------------
+  w_4 |  0.18714720572175866
+  --- + ---------------------
+  w_5 |  0.14812676332555128
+  --- + ---------------------
+  w_6 |  0.11204081058877235
+  --- + ---------------------
+  w_7 |  0.0812594308975557
+  --- + ---------------------
+  w_8 |  0.057380769879921044
+  --- + ---------------------
+====
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 30
+  - Reading file .................... 2 of 30
+  - Reading file .................... 3 of 30
+  - Reading file .................... 4 of 30
+  - Reading file .................... 5 of 30
+  - Reading file .................... 6 of 30
+  - Reading file .................... 7 of 30
+  - Reading file .................... 8 of 30
+  - Reading file .................... 9 of 30
+  - Reading file .................... 10 of 30
+  - Reading file .................... 11 of 30
+  - Reading file .................... 12 of 30
+  - Reading file .................... 13 of 30
+  - Reading file .................... 14 of 30
+  - Reading file .................... 15 of 30
+  - Reading file .................... 16 of 30
+  - Reading file .................... 17 of 30
+  - Reading file .................... 18 of 30
+  - Reading file .................... 19 of 30
+  - Reading file .................... 20 of 30
+  - Reading file .................... 21 of 30
+  - Reading file .................... 22 of 30
+  - Reading file .................... 23 of 30
+  - Reading file .................... 24 of 30
+  - Reading file .................... 25 of 30
+  - Reading file .................... 26 of 30
+  - Reading file .................... 27 of 30
+  - Reading file .................... 28 of 30
+  - Reading file .................... 29 of 30
+  - Reading file .................... 30 of 30
+
+-- Crossing times p/path calculated --
+   Time : 0:00:00.261968
+-- Uncorrelated reweigthed probability calculated --
+-- Basis and accepted paths merged --
+   New total number of paths: 200
+   Time : 0:00:02.290313
+====
+-- Bootstrap collection of probability densities created --
+-- Probability density of forward process calculated --
+   Time : 0:00:02.437007
+============================================
+Original dataset results
+Flux:                             52.1125182113639
+Crossing probability:             5.18e-02
+Rate constant:                    2.6999795886427957
+Prob of process in first state:   0.5914358017890837
+Prob of process in second state:  0.0009655652015975022
+============================================
+============================================
+
+____________________________________________
+
+             Backward direction.
+____________________________________________
+
+============================================
+Starting creation of histogram
+.
+.
+Histogram created
+============================================
+Starting creation of ensembles
+-~- WARNING: Histogram bins fixed to 100 -~-
+Ensembles created
+   Time :0:00:00.012530
+===
+Number of paths p/ensemble on initial dataset
+---
+ -- Ensemble 0: 1312 paths
+ -- Ensemble 1: 1282 paths
+ -- Ensemble 2: 1211 paths
+ -- Ensemble 3: 1120 paths
+ -- Ensemble 4: 989 paths
+ -- Ensemble 5: 850 paths
+ -- Ensemble 6: 689 paths
+ -- Ensemble 7: 604 paths
+ -- Ensemble 8: 487 paths
+ -- Ensemble 9: 371 paths
+============================================
+Starting creation of weights and extracting paths of basis 
+-- Basis paths extracted --
+   Time : 0:00:00.275772
+Total # of paths : 1476
+============================================
+Starting crossing probability calculation
+-- Crossing probabilities calculated --
+   Time : 0:00:00.000197
+============================================
+Starting reweighted probability calculation
+-- Reweighted probability calculated --
+   Time : 0:00:00.059034
+============================================
+Starting probability density calculation
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 40
+  - Reading file .................... 2 of 40
+  - Reading file .................... 3 of 40
+  - Reading file .................... 4 of 40
+  - Reading file .................... 5 of 40
+  - Reading file .................... 6 of 40
+  - Reading file .................... 7 of 40
+  - Reading file .................... 8 of 40
+  - Reading file .................... 9 of 40
+  - Reading file .................... 10 of 40
+  - Reading file .................... 11 of 40
+  - Reading file .................... 12 of 40
+  - Reading file .................... 13 of 40
+  - Reading file .................... 14 of 40
+  - Reading file .................... 15 of 40
+  - Reading file .................... 16 of 40
+  - Reading file .................... 17 of 40
+  - Reading file .................... 18 of 40
+  - Reading file .................... 19 of 40
+  - Reading file .................... 20 of 40
+  - Reading file .................... 21 of 40
+  - Reading file .................... 22 of 40
+  - Reading file .................... 23 of 40
+  - Reading file .................... 24 of 40
+  - Reading file .................... 25 of 40
+  - Reading file .................... 26 of 40
+  - Reading file .................... 27 of 40
+  - Reading file .................... 28 of 40
+  - Reading file .................... 29 of 40
+  - Reading file .................... 30 of 40
+  - Reading file .................... 31 of 40
+  - Reading file .................... 32 of 40
+  - Reading file .................... 33 of 40
+  - Reading file .................... 34 of 40
+  - Reading file .................... 35 of 40
+  - Reading file .................... 36 of 40
+  - Reading file .................... 37 of 40
+  - Reading file .................... 38 of 40
+  - Reading file .................... 39 of 40
+  - Reading file .................... 40 of 40
+
+-- Crossing times p/path calculated --
+   Time : 0:00:00.579055
+============================================------------------
+Calculating auto-correlation function (ACF)
+  - lag for 2 points inside confidence interval
+===
+              lag 
+  --------- + ----
+  replica 0 |  3
+  --------- + ----
+  replica 1 |  1
+  --------- + ----
+  replica 2 |  10
+  --------- + ----
+  replica 3 |  13
+  --------- + ----
+  replica 4 |  10
+  --------- + ----
+  replica 5 |  8
+  --------- + ----
+  replica 6 |  3
+  --------- + ----
+  replica 7 |  16
+  --------- + ----
+  replica 8 |  15
+  --------- + ----
+  replica 9 |  11
+  --------- + ----
+-- ACF calculated --
+   Time : 0:00:03.369338
+============================================
+Recalculating ensembles and probabilities with uncorrelated paths
+====
+       Weights calculated    
+  --- + ---------------------
+  w_0 |  1.0
+  --- + ---------------------
+  w_1 |  0.47341359579243114
+  --- + ---------------------
+  w_2 |  0.29897028638921275
+  --- + ---------------------
+  w_3 |  0.20919659531488713
+  --- + ---------------------
+  w_4 |  0.15056715107809346
+  --- + ---------------------
+  w_5 |  0.10794014582329584
+  --- + ---------------------
+  w_6 |  0.07587801613470974
+  --- + ---------------------
+  w_7 |  0.056391813890066464
+  --- + ---------------------
+  w_8 |  0.04064401483791408
+  --- + ---------------------
+====
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 40
+  - Reading file .................... 2 of 40
+  - Reading file .................... 3 of 40
+  - Reading file .................... 4 of 40
+  - Reading file .................... 5 of 40
+  - Reading file .................... 6 of 40
+  - Reading file .................... 7 of 40
+  - Reading file .................... 8 of 40
+  - Reading file .................... 9 of 40
+  - Reading file .................... 10 of 40
+  - Reading file .................... 11 of 40
+  - Reading file .................... 12 of 40
+  - Reading file .................... 13 of 40
+  - Reading file .................... 14 of 40
+  - Reading file .................... 15 of 40
+  - Reading file .................... 16 of 40
+  - Reading file .................... 17 of 40
+  - Reading file .................... 18 of 40
+  - Reading file .................... 19 of 40
+  - Reading file .................... 20 of 40
+  - Reading file .................... 21 of 40
+  - Reading file .................... 22 of 40
+  - Reading file .................... 23 of 40
+  - Reading file .................... 24 of 40
+  - Reading file .................... 25 of 40
+  - Reading file .................... 26 of 40
+  - Reading file .................... 27 of 40
+  - Reading file .................... 28 of 40
+  - Reading file .................... 29 of 40
+  - Reading file .................... 30 of 40
+  - Reading file .................... 31 of 40
+  - Reading file .................... 32 of 40
+  - Reading file .................... 33 of 40
+  - Reading file .................... 34 of 40
+  - Reading file .................... 35 of 40
+  - Reading file .................... 36 of 40
+  - Reading file .................... 37 of 40
+  - Reading file .................... 38 of 40
+  - Reading file .................... 39 of 40
+  - Reading file .................... 40 of 40
+
+-- Crossing times p/path calculated --
+   Time : 0:00:00.585049
+-- Uncorrelated reweigthed probability calculated --
+-- Basis and accepted paths merged --
+   New total number of paths: 376
+   Time : 0:00:03.017080
+====
+-- Bootstrap collection of probability densities created --
+-- Probability density of forward process calculated --
+   Time : 0:00:03.087925
+============================================
+Original dataset results
+Flux:                             49.45516681139527
+Crossing probability:             1.14e-01
+Rate constant:                    5.638796871443499
+Prob of process in first state:   0.0025541439652723486
+Prob of process in second state:  0.5590410056759649
+============================================
+Detailed balance constants
+   cA:                            0.6640335908503773
+   cB:                            0.3359664091496227
+============================================
+                ____     ____  
+               | __ )   / ___| 
+               |  _ \  | |     
+               | |_) | | |___  
+               |____/   \____| 
+
+============================================
+============================================
+
+____________________________________________
+
+             Forward direction.
+____________________________________________
+
+============================================
+Starting creation of histogram
+.
+.
+Histogram created
+============================================
+Starting creation of ensembles
+-~- WARNING: Histogram bins fixed to 100 -~-
+Ensembles created
+   Time :0:00:00.002066
+===
+Number of paths p/ensemble on initial dataset
+---
+ -- Ensemble 0: 91 paths
+ -- Ensemble 1: 88 paths
+ -- Ensemble 2: 83 paths
+ -- Ensemble 3: 76 paths
+ -- Ensemble 4: 71 paths
+ -- Ensemble 5: 60 paths
+ -- Ensemble 6: 44 paths
+ -- Ensemble 7: 27 paths
+ -- Ensemble 8: 18 paths
+ -- Ensemble 9: 6 paths
+============================================
+Starting creation of weights and extracting paths of basis 
+-- Basis paths extracted --
+   Time : 0:00:00.206460
+Total # of paths : 102
+============================================
+Starting crossing probability calculation
+-- Crossing probabilities calculated --
+   Time : 0:00:00.000032
+============================================
+Starting reweighted probability calculation
+-- Reweighted probability calculated --
+   Time : 0:00:00.003974
+============================================
+Starting probability density calculation
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 180
+  - Reading file .................... 2 of 180
+  - Reading file .................... 3 of 180
+  - Reading file .................... 4 of 180
+  - Reading file .................... 5 of 180
+  - Reading file .................... 6 of 180
+  - Reading file .................... 7 of 180
+  - Reading file .................... 8 of 180
+  - Reading file .................... 9 of 180
+  - Reading file .................... 10 of 180
+  - Reading file .................... 11 of 180
+  - Reading file .................... 12 of 180
+  - Reading file .................... 13 of 180
+  - Reading file .................... 14 of 180
+  - Reading file .................... 15 of 180
+  - Reading file .................... 16 of 180
+  - Reading file .................... 17 of 180
+  - Reading file .................... 18 of 180
+  - Reading file .................... 19 of 180
+  - Reading file .................... 20 of 180
+  - Reading file .................... 21 of 180
+  - Reading file .................... 22 of 180
+  - Reading file .................... 23 of 180
+  - Reading file .................... 24 of 180
+  - Reading file .................... 25 of 180
+  - Reading file .................... 26 of 180
+  - Reading file .................... 27 of 180
+  - Reading file .................... 28 of 180
+  - Reading file .................... 29 of 180
+  - Reading file .................... 30 of 180
+  - Reading file .................... 31 of 180
+  - Reading file .................... 32 of 180
+  - Reading file .................... 33 of 180
+  - Reading file .................... 34 of 180
+  - Reading file .................... 35 of 180
+  - Reading file .................... 36 of 180
+  - Reading file .................... 37 of 180
+  - Reading file .................... 38 of 180
+  - Reading file .................... 39 of 180
+  - Reading file .................... 40 of 180
+  - Reading file .................... 41 of 180
+  - Reading file .................... 42 of 180
+  - Reading file .................... 43 of 180
+  - Reading file .................... 44 of 180
+  - Reading file .................... 45 of 180
+  - Reading file .................... 46 of 180
+  - Reading file .................... 47 of 180
+  - Reading file .................... 48 of 180
+  - Reading file .................... 49 of 180
+  - Reading file .................... 50 of 180
+  - Reading file .................... 51 of 180
+  - Reading file .................... 52 of 180
+  - Reading file .................... 53 of 180
+  - Reading file .................... 54 of 180
+  - Reading file .................... 55 of 180
+  - Reading file .................... 56 of 180
+  - Reading file .................... 57 of 180
+  - Reading file .................... 58 of 180
+  - Reading file .................... 59 of 180
+  - Reading file .................... 60 of 180
+  - Reading file .................... 61 of 180
+  - Reading file .................... 62 of 180
+  - Reading file .................... 63 of 180
+  - Reading file .................... 64 of 180
+  - Reading file .................... 65 of 180
+  - Reading file .................... 66 of 180
+  - Reading file .................... 67 of 180
+  - Reading file .................... 68 of 180
+  - Reading file .................... 69 of 180
+  - Reading file .................... 70 of 180
+  - Reading file .................... 71 of 180
+  - Reading file .................... 72 of 180
+  - Reading file .................... 73 of 180
+  - Reading file .................... 74 of 180
+  - Reading file .................... 75 of 180
+  - Reading file .................... 76 of 180
+  - Reading file .................... 77 of 180
+  - Reading file .................... 78 of 180
+  - Reading file .................... 79 of 180
+  - Reading file .................... 80 of 180
+  - Reading file .................... 81 of 180
+  - Reading file .................... 82 of 180
+  - Reading file .................... 83 of 180
+  - Reading file .................... 84 of 180
+  - Reading file .................... 85 of 180
+  - Reading file .................... 86 of 180
+  - Reading file .................... 87 of 180
+  - Reading file .................... 88 of 180
+  - Reading file .................... 89 of 180
+  - Reading file .................... 90 of 180
+  - Reading file .................... 91 of 180
+  - Reading file .................... 92 of 180
+  - Reading file .................... 93 of 180
+  - Reading file .................... 94 of 180
+  - Reading file .................... 95 of 180
+  - Reading file .................... 96 of 180
+  - Reading file .................... 97 of 180
+  - Reading file .................... 98 of 180
+  - Reading file .................... 99 of 180
+  - Reading file .................... 100 of 180
+  - Reading file .................... 101 of 180
+  - Reading file .................... 102 of 180
+  - Reading file .................... 103 of 180
+  - Reading file .................... 104 of 180
+  - Reading file .................... 105 of 180
+  - Reading file .................... 106 of 180
+  - Reading file .................... 107 of 180
+  - Reading file .................... 108 of 180
+  - Reading file .................... 109 of 180
+  - Reading file .................... 110 of 180
+  - Reading file .................... 111 of 180
+  - Reading file .................... 112 of 180
+  - Reading file .................... 113 of 180
+  - Reading file .................... 114 of 180
+  - Reading file .................... 115 of 180
+  - Reading file .................... 116 of 180
+  - Reading file .................... 117 of 180
+  - Reading file .................... 118 of 180
+  - Reading file .................... 119 of 180
+  - Reading file .................... 120 of 180
+  - Reading file .................... 121 of 180
+  - Reading file .................... 122 of 180
+  - Reading file .................... 123 of 180
+  - Reading file .................... 124 of 180
+  - Reading file .................... 125 of 180
+  - Reading file .................... 126 of 180
+  - Reading file .................... 127 of 180
+  - Reading file .................... 128 of 180
+  - Reading file .................... 129 of 180
+  - Reading file .................... 130 of 180
+  - Reading file .................... 131 of 180
+  - Reading file .................... 132 of 180
+  - Reading file .................... 133 of 180
+  - Reading file .................... 134 of 180
+  - Reading file .................... 135 of 180
+  - Reading file .................... 136 of 180
+  - Reading file .................... 137 of 180
+  - Reading file .................... 138 of 180
+  - Reading file .................... 139 of 180
+  - Reading file .................... 140 of 180
+  - Reading file .................... 141 of 180
+  - Reading file .................... 142 of 180
+  - Reading file .................... 143 of 180
+  - Reading file .................... 144 of 180
+  - Reading file .................... 145 of 180
+  - Reading file .................... 146 of 180
+  - Reading file .................... 147 of 180
+  - Reading file .................... 148 of 180
+  - Reading file .................... 149 of 180
+  - Reading file .................... 150 of 180
+  - Reading file .................... 151 of 180
+  - Reading file .................... 152 of 180
+  - Reading file .................... 153 of 180
+  - Reading file .................... 154 of 180
+  - Reading file .................... 155 of 180
+  - Reading file .................... 156 of 180
+  - Reading file .................... 157 of 180
+  - Reading file .................... 158 of 180
+  - Reading file .................... 159 of 180
+  - Reading file .................... 160 of 180
+  - Reading file .................... 161 of 180
+  - Reading file .................... 162 of 180
+  - Reading file .................... 163 of 180
+  - Reading file .................... 164 of 180
+  - Reading file .................... 165 of 180
+  - Reading file .................... 166 of 180
+  - Reading file .................... 167 of 180
+  - Reading file .................... 168 of 180
+  - Reading file .................... 169 of 180
+  - Reading file .................... 170 of 180
+  - Reading file .................... 171 of 180
+  - Reading file .................... 172 of 180
+  - Reading file .................... 173 of 180
+  - Reading file .................... 174 of 180
+  - Reading file .................... 175 of 180
+  - Reading file .................... 176 of 180
+  - Reading file .................... 177 of 180
+  - Reading file .................... 178 of 180
+  - Reading file .................... 179 of 180
+  - Reading file .................... 180 of 180
+
+-- Crossing times p/path calculated --
+   Time : 0:00:08.989191
+============================================------------------
+Calculating auto-correlation function (ACF)
+  - lag for 2 points inside confidence interval
+===
+              lag 
+  --------- + ----
+  replica 0 |  2
+  --------- + ----
+  replica 1 |  1
+  --------- + ----
+  replica 2 |  3
+  --------- + ----
+  replica 3 |  1
+  --------- + ----
+  replica 4 |  4
+  --------- + ----
+  replica 5 |  1
+  --------- + ----
+  replica 6 |  2
+  --------- + ----
+  replica 7 |  1
+  --------- + ----
+  replica 8 |  1
+  --------- + ----
+  replica 9 |  1
+  --------- + ----
+-- ACF calculated --
+   Time : 0:00:00.515249
+============================================
+Recalculating ensembles and probabilities with uncorrelated paths
+====
+       Weights calculated    
+  --- + ---------------------
+  w_0 |  1.0
+  --- + ---------------------
+  w_1 |  0.48815151548742797
+  --- + ---------------------
+  w_2 |  0.3156227046737143
+  --- + ---------------------
+  w_3 |  0.2251364199871342
+  --- + ---------------------
+  w_4 |  0.17312471216511657
+  --- + ---------------------
+  w_5 |  0.1384445050250736
+  --- + ---------------------
+  w_6 |  0.11119238964865523
+  --- + ---------------------
+  w_7 |  0.0855901043698422
+  --- + ---------------------
+  w_8 |  0.061597664832994205
+  --- + ---------------------
+====
+---------------------------------------------------------------
+WARNING: Invalid bootstrap groups found in CrossingProbability.
+  51 groups removed.
+    attempting to recalculate.
+    Group number has been succesfully completed.
+---------------------------------------------------------------
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 180
+  - Reading file .................... 2 of 180
+  - Reading file .................... 3 of 180
+  - Reading file .................... 4 of 180
+  - Reading file .................... 5 of 180
+  - Reading file .................... 6 of 180
+  - Reading file .................... 7 of 180
+  - Reading file .................... 8 of 180
+  - Reading file .................... 9 of 180
+  - Reading file .................... 10 of 180
+  - Reading file .................... 11 of 180
+  - Reading file .................... 12 of 180
+  - Reading file .................... 13 of 180
+  - Reading file .................... 14 of 180
+  - Reading file .................... 15 of 180
+  - Reading file .................... 16 of 180
+  - Reading file .................... 17 of 180
+  - Reading file .................... 18 of 180
+  - Reading file .................... 19 of 180
+  - Reading file .................... 20 of 180
+  - Reading file .................... 21 of 180
+  - Reading file .................... 22 of 180
+  - Reading file .................... 23 of 180
+  - Reading file .................... 24 of 180
+  - Reading file .................... 25 of 180
+  - Reading file .................... 26 of 180
+  - Reading file .................... 27 of 180
+  - Reading file .................... 28 of 180
+  - Reading file .................... 29 of 180
+  - Reading file .................... 30 of 180
+  - Reading file .................... 31 of 180
+  - Reading file .................... 32 of 180
+  - Reading file .................... 33 of 180
+  - Reading file .................... 34 of 180
+  - Reading file .................... 35 of 180
+  - Reading file .................... 36 of 180
+  - Reading file .................... 37 of 180
+  - Reading file .................... 38 of 180
+  - Reading file .................... 39 of 180
+  - Reading file .................... 40 of 180
+  - Reading file .................... 41 of 180
+  - Reading file .................... 42 of 180
+  - Reading file .................... 43 of 180
+  - Reading file .................... 44 of 180
+  - Reading file .................... 45 of 180
+  - Reading file .................... 46 of 180
+  - Reading file .................... 47 of 180
+  - Reading file .................... 48 of 180
+  - Reading file .................... 49 of 180
+  - Reading file .................... 50 of 180
+  - Reading file .................... 51 of 180
+  - Reading file .................... 52 of 180
+  - Reading file .................... 53 of 180
+  - Reading file .................... 54 of 180
+  - Reading file .................... 55 of 180
+  - Reading file .................... 56 of 180
+  - Reading file .................... 57 of 180
+  - Reading file .................... 58 of 180
+  - Reading file .................... 59 of 180
+  - Reading file .................... 60 of 180
+  - Reading file .................... 61 of 180
+  - Reading file .................... 62 of 180
+  - Reading file .................... 63 of 180
+  - Reading file .................... 64 of 180
+  - Reading file .................... 65 of 180
+  - Reading file .................... 66 of 180
+  - Reading file .................... 67 of 180
+  - Reading file .................... 68 of 180
+  - Reading file .................... 69 of 180
+  - Reading file .................... 70 of 180
+  - Reading file .................... 71 of 180
+  - Reading file .................... 72 of 180
+  - Reading file .................... 73 of 180
+  - Reading file .................... 74 of 180
+  - Reading file .................... 75 of 180
+  - Reading file .................... 76 of 180
+  - Reading file .................... 77 of 180
+  - Reading file .................... 78 of 180
+  - Reading file .................... 79 of 180
+  - Reading file .................... 80 of 180
+  - Reading file .................... 81 of 180
+  - Reading file .................... 82 of 180
+  - Reading file .................... 83 of 180
+  - Reading file .................... 84 of 180
+  - Reading file .................... 85 of 180
+  - Reading file .................... 86 of 180
+  - Reading file .................... 87 of 180
+  - Reading file .................... 88 of 180
+  - Reading file .................... 89 of 180
+  - Reading file .................... 90 of 180
+  - Reading file .................... 91 of 180
+  - Reading file .................... 92 of 180
+  - Reading file .................... 93 of 180
+  - Reading file .................... 94 of 180
+  - Reading file .................... 95 of 180
+  - Reading file .................... 96 of 180
+  - Reading file .................... 97 of 180
+  - Reading file .................... 98 of 180
+  - Reading file .................... 99 of 180
+  - Reading file .................... 100 of 180
+  - Reading file .................... 101 of 180
+  - Reading file .................... 102 of 180
+  - Reading file .................... 103 of 180
+  - Reading file .................... 104 of 180
+  - Reading file .................... 105 of 180
+  - Reading file .................... 106 of 180
+  - Reading file .................... 107 of 180
+  - Reading file .................... 108 of 180
+  - Reading file .................... 109 of 180
+  - Reading file .................... 110 of 180
+  - Reading file .................... 111 of 180
+  - Reading file .................... 112 of 180
+  - Reading file .................... 113 of 180
+  - Reading file .................... 114 of 180
+  - Reading file .................... 115 of 180
+  - Reading file .................... 116 of 180
+  - Reading file .................... 117 of 180
+  - Reading file .................... 118 of 180
+  - Reading file .................... 119 of 180
+  - Reading file .................... 120 of 180
+  - Reading file .................... 121 of 180
+  - Reading file .................... 122 of 180
+  - Reading file .................... 123 of 180
+  - Reading file .................... 124 of 180
+  - Reading file .................... 125 of 180
+  - Reading file .................... 126 of 180
+  - Reading file .................... 127 of 180
+  - Reading file .................... 128 of 180
+  - Reading file .................... 129 of 180
+  - Reading file .................... 130 of 180
+  - Reading file .................... 131 of 180
+  - Reading file .................... 132 of 180
+  - Reading file .................... 133 of 180
+  - Reading file .................... 134 of 180
+  - Reading file .................... 135 of 180
+  - Reading file .................... 136 of 180
+  - Reading file .................... 137 of 180
+  - Reading file .................... 138 of 180
+  - Reading file .................... 139 of 180
+  - Reading file .................... 140 of 180
+  - Reading file .................... 141 of 180
+  - Reading file .................... 142 of 180
+  - Reading file .................... 143 of 180
+  - Reading file .................... 144 of 180
+  - Reading file .................... 145 of 180
+  - Reading file .................... 146 of 180
+  - Reading file .................... 147 of 180
+  - Reading file .................... 148 of 180
+  - Reading file .................... 149 of 180
+  - Reading file .................... 150 of 180
+  - Reading file .................... 151 of 180
+  - Reading file .................... 152 of 180
+  - Reading file .................... 153 of 180
+  - Reading file .................... 154 of 180
+  - Reading file .................... 155 of 180
+  - Reading file .................... 156 of 180
+  - Reading file .................... 157 of 180
+  - Reading file .................... 158 of 180
+  - Reading file .................... 159 of 180
+  - Reading file .................... 160 of 180
+  - Reading file .................... 161 of 180
+  - Reading file .................... 162 of 180
+  - Reading file .................... 163 of 180
+  - Reading file .................... 164 of 180
+  - Reading file .................... 165 of 180
+  - Reading file .................... 166 of 180
+  - Reading file .................... 167 of 180
+  - Reading file .................... 168 of 180
+  - Reading file .................... 169 of 180
+  - Reading file .................... 170 of 180
+  - Reading file .................... 171 of 180
+  - Reading file .................... 172 of 180
+  - Reading file .................... 173 of 180
+  - Reading file .................... 174 of 180
+  - Reading file .................... 175 of 180
+  - Reading file .................... 176 of 180
+  - Reading file .................... 177 of 180
+  - Reading file .................... 178 of 180
+  - Reading file .................... 179 of 180
+  - Reading file .................... 180 of 180
+
+-- Crossing times p/path calculated --
+   Time : 0:00:09.067069
+-- Uncorrelated reweigthed probability calculated --
+-- Basis and accepted paths merged --
+   New total number of paths: 73
+   Time : 0:00:10.869999
+====
+-- Bootstrap collection of probability densities created --
+-- Probability density of backward process calculated --
+   Time : 0:00:01.922282
+============================================
+Original dataset results
+Flux:                             0.28006033140472547
+Crossing probability:             4.17e-02
+Rate constant:                    0.011685584294040294
+Prob of process in first state:   0.9788849433875126
+Prob of process in second state:  3.830112812504664e-06
+============================================
+============================================
+
+____________________________________________
+
+             Backward direction.
+____________________________________________
+
+============================================
+Starting creation of histogram
+.
+.
+Histogram created
+============================================
+Starting creation of ensembles
+-~- WARNING: Histogram bins fixed to 100 -~-
+Ensembles created
+   Time :0:00:00.005198
+===
+Number of paths p/ensemble on initial dataset
+---
+ -- Ensemble 0: 326 paths
+ -- Ensemble 1: 303 paths
+ -- Ensemble 2: 251 paths
+ -- Ensemble 3: 221 paths
+ -- Ensemble 4: 199 paths
+ -- Ensemble 5: 178 paths
+ -- Ensemble 6: 159 paths
+ -- Ensemble 7: 132 paths
+ -- Ensemble 8: 119 paths
+ -- Ensemble 9: 119 paths
+============================================
+Starting creation of weights and extracting paths of basis 
+-- Basis paths extracted --
+   Time : 0:00:00.192000
+Total # of paths : 393
+============================================
+Starting crossing probability calculation
+-- Crossing probabilities calculated --
+   Time : 0:00:00.000080
+============================================
+Starting reweighted probability calculation
+-- Reweighted probability calculated --
+   Time : 0:00:00.011456
+============================================
+Starting probability density calculation
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 90
+  - Reading file .................... 2 of 90
+  - Reading file .................... 3 of 90
+  - Reading file .................... 4 of 90
+  - Reading file .................... 5 of 90
+  - Reading file .................... 6 of 90
+  - Reading file .................... 7 of 90
+  - Reading file .................... 8 of 90
+  - Reading file .................... 9 of 90
+  - Reading file .................... 10 of 90
+  - Reading file .................... 11 of 90
+  - Reading file .................... 12 of 90
+  - Reading file .................... 13 of 90
+  - Reading file .................... 14 of 90
+  - Reading file .................... 15 of 90
+  - Reading file .................... 16 of 90
+  - Reading file .................... 17 of 90
+  - Reading file .................... 18 of 90
+  - Reading file .................... 19 of 90
+  - Reading file .................... 20 of 90
+  - Reading file .................... 21 of 90
+  - Reading file .................... 22 of 90
+  - Reading file .................... 23 of 90
+  - Reading file .................... 24 of 90
+  - Reading file .................... 25 of 90
+  - Reading file .................... 26 of 90
+  - Reading file .................... 27 of 90
+  - Reading file .................... 28 of 90
+  - Reading file .................... 29 of 90
+  - Reading file .................... 30 of 90
+  - Reading file .................... 31 of 90
+  - Reading file .................... 32 of 90
+  - Reading file .................... 33 of 90
+  - Reading file .................... 34 of 90
+  - Reading file .................... 35 of 90
+  - Reading file .................... 36 of 90
+  - Reading file .................... 37 of 90
+  - Reading file .................... 38 of 90
+  - Reading file .................... 39 of 90
+  - Reading file .................... 40 of 90
+  - Reading file .................... 41 of 90
+  - Reading file .................... 42 of 90
+  - Reading file .................... 43 of 90
+  - Reading file .................... 44 of 90
+  - Reading file .................... 45 of 90
+  - Reading file .................... 46 of 90
+  - Reading file .................... 47 of 90
+  - Reading file .................... 48 of 90
+  - Reading file .................... 49 of 90
+  - Reading file .................... 50 of 90
+  - Reading file .................... 51 of 90
+  - Reading file .................... 52 of 90
+  - Reading file .................... 53 of 90
+  - Reading file .................... 54 of 90
+  - Reading file .................... 55 of 90
+  - Reading file .................... 56 of 90
+  - Reading file .................... 57 of 90
+  - Reading file .................... 58 of 90
+  - Reading file .................... 59 of 90
+  - Reading file .................... 60 of 90
+  - Reading file .................... 61 of 90
+  - Reading file .................... 62 of 90
+  - Reading file .................... 63 of 90
+  - Reading file .................... 64 of 90
+  - Reading file .................... 65 of 90
+  - Reading file .................... 66 of 90
+  - Reading file .................... 67 of 90
+  - Reading file .................... 68 of 90
+  - Reading file .................... 69 of 90
+  - Reading file .................... 70 of 90
+  - Reading file .................... 71 of 90
+  - Reading file .................... 72 of 90
+  - Reading file .................... 73 of 90
+  - Reading file .................... 74 of 90
+  - Reading file .................... 75 of 90
+  - Reading file .................... 76 of 90
+  - Reading file .................... 77 of 90
+  - Reading file .................... 78 of 90
+  - Reading file .................... 79 of 90
+  - Reading file .................... 80 of 90
+  - Reading file .................... 81 of 90
+  - Reading file .................... 82 of 90
+  - Reading file .................... 83 of 90
+  - Reading file .................... 84 of 90
+  - Reading file .................... 85 of 90
+  - Reading file .................... 86 of 90
+  - Reading file .................... 87 of 90
+  - Reading file .................... 88 of 90
+  - Reading file .................... 89 of 90
+  - Reading file .................... 90 of 90
+
+-- Crossing times p/path calculated --
+   Time : 0:00:06.946592
+============================================------------------
+Calculating auto-correlation function (ACF)
+  - lag for 2 points inside confidence interval
+===
+              lag 
+  --------- + ----
+  replica 0 |  6
+  --------- + ----
+  replica 1 |  8
+  --------- + ----
+  replica 2 |  1
+  --------- + ----
+  replica 3 |  1
+  --------- + ----
+  replica 4 |  7
+  --------- + ----
+  replica 5 |  7
+  --------- + ----
+  replica 6 |  7
+  --------- + ----
+  replica 7 |  2
+  --------- + ----
+  replica 8 |  3
+  --------- + ----
+  replica 9 |  3
+  --------- + ----
+-- ACF calculated --
+   Time : 0:00:01.082499
+============================================
+Recalculating ensembles and probabilities with uncorrelated paths
+====
+       Weights calculated    
+  --- + ---------------------
+  w_0 |  1.0
+  --- + ---------------------
+  w_1 |  0.49391987616748867
+  --- + ---------------------
+  w_2 |  0.3001669557073801
+  --- + ---------------------
+  w_3 |  0.1972352177138572
+  --- + ---------------------
+  w_4 |  0.13618781398444355
+  --- + ---------------------
+  w_5 |  0.10109904214499218
+  --- + ---------------------
+  w_6 |  0.07832572836170541
+  --- + ---------------------
+  w_7 |  0.06180492937770401
+  --- + ---------------------
+  w_8 |  0.04964676982697282
+  --- + ---------------------
+====
+Starting crossing times per path calculation
+  - Reading file .................... 1 of 90
+  - Reading file .................... 2 of 90
+  - Reading file .................... 3 of 90
+  - Reading file .................... 4 of 90
+  - Reading file .................... 5 of 90
+  - Reading file .................... 6 of 90
+  - Reading file .................... 7 of 90
+  - Reading file .................... 8 of 90
+  - Reading file .................... 9 of 90
+  - Reading file .................... 10 of 90
+  - Reading file .................... 11 of 90
+  - Reading file .................... 12 of 90
+  - Reading file .................... 13 of 90
+  - Reading file .................... 14 of 90
+  - Reading file .................... 15 of 90
+  - Reading file .................... 16 of 90
+  - Reading file .................... 17 of 90
+  - Reading file .................... 18 of 90
+  - Reading file .................... 19 of 90
+  - Reading file .................... 20 of 90
+  - Reading file .................... 21 of 90
+  - Reading file .................... 22 of 90
+  - Reading file .................... 23 of 90
+  - Reading file .................... 24 of 90
+  - Reading file .................... 25 of 90
+  - Reading file .................... 26 of 90
+  - Reading file .................... 27 of 90
+  - Reading file .................... 28 of 90
+  - Reading file .................... 29 of 90
+  - Reading file .................... 30 of 90
+  - Reading file .................... 31 of 90
+  - Reading file .................... 32 of 90
+  - Reading file .................... 33 of 90
+  - Reading file .................... 34 of 90
+  - Reading file .................... 35 of 90
+  - Reading file .................... 36 of 90
+  - Reading file .................... 37 of 90
+  - Reading file .................... 38 of 90
+  - Reading file .................... 39 of 90
+  - Reading file .................... 40 of 90
+  - Reading file .................... 41 of 90
+  - Reading file .................... 42 of 90
+  - Reading file .................... 43 of 90
+  - Reading file .................... 44 of 90
+  - Reading file .................... 45 of 90
+  - Reading file .................... 46 of 90
+  - Reading file .................... 47 of 90
+  - Reading file .................... 48 of 90
+  - Reading file .................... 49 of 90
+  - Reading file .................... 50 of 90
+  - Reading file .................... 51 of 90
+  - Reading file .................... 52 of 90
+  - Reading file .................... 53 of 90
+  - Reading file .................... 54 of 90
+  - Reading file .................... 55 of 90
+  - Reading file .................... 56 of 90
+  - Reading file .................... 57 of 90
+  - Reading file .................... 58 of 90
+  - Reading file .................... 59 of 90
+  - Reading file .................... 60 of 90
+  - Reading file .................... 61 of 90
+  - Reading file .................... 62 of 90
+  - Reading file .................... 63 of 90
+  - Reading file .................... 64 of 90
+  - Reading file .................... 65 of 90
+  - Reading file .................... 66 of 90
+  - Reading file .................... 67 of 90
+  - Reading file .................... 68 of 90
+  - Reading file .................... 69 of 90
+  - Reading file .................... 70 of 90
+  - Reading file .................... 71 of 90
+  - Reading file .................... 72 of 90
+  - Reading file .................... 73 of 90
+  - Reading file .................... 74 of 90
+  - Reading file .................... 75 of 90
+  - Reading file .................... 76 of 90
+  - Reading file .................... 77 of 90
+  - Reading file .................... 78 of 90
+  - Reading file .................... 79 of 90
+  - Reading file .................... 80 of 90
+  - Reading file .................... 81 of 90
+  - Reading file .................... 82 of 90
+  - Reading file .................... 83 of 90
+  - Reading file .................... 84 of 90
+  - Reading file .................... 85 of 90
+  - Reading file .................... 86 of 90
+  - Reading file .................... 87 of 90
+  - Reading file .................... 88 of 90
+  - Reading file .................... 89 of 90
+  - Reading file .................... 90 of 90
+
+-- Crossing times p/path calculated --
+   Time : 0:00:07.013596
+-- Uncorrelated reweigthed probability calculated --
+-- Basis and accepted paths merged --
+   New total number of paths: 154
+   Time : 0:00:08.987035
+====
+-- Bootstrap collection of probability densities created --
+-- Probability density of backward process calculated --
+   Time : 0:00:02.180765
+============================================
+Original dataset results
+Flux:                             2.4022262885885795
+Crossing probability:             2.52e-01
+Rate constant:                    0.6062617778572207
+Prob of process in first state:   0.0008472791770775049
+Prob of process in second state:  0.9422017197192389
+============================================
+Detailed balance constants
+   cA:                           0.9803714590927426
+   cB:                           0.019628540907257408
+============================================
+TIS analysis completed.
+   Total calculation time :0:05:32.072545
+
