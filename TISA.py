@@ -3713,9 +3713,6 @@ plt.savefig(figures_path / namefig)
 plt.clf()
 plt.cla()
 plt.close()
-#* Free energy  ===========================================================================================
-#? Ignore log(0) warnings
-warnings.filterwarnings('ignore')  
 #? Mean-density plot --------------------------------------------------------------------------------------
 plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='--',elinewidth=0.96,alpha=0.65,marker='^',fillstyle='none',markersize=5)
 plt.xlim(system_l['In'],system_l['Fn'])
@@ -3727,48 +3724,38 @@ plt.savefig(figures_path / namefig)
 plt.clf()
 plt.cla()
 plt.close()
-#? Average free energy and error bars ---------------------------------------------------------------------
-#* Original Free energy
+#* Free energy  ===========================================================================================
+#? Ignore log(0) warnings
+warnings.filterwarnings('ignore')  
 # ! Remember to change cycles of ACF to 300
 Free_energy = RETIS.getFreeEnergy(final_density_collections,Rescale=True)     
-dFree_energy = (1 / final_density_collections)*dfinal_densities
-print(len(Free_energy))
-print(len(dFree_energy))
-exit()
-#* Bootstrap Free energy
-'''
-Fenergy = RETIS.getFreeEnergy(mean_pdensity,Rescale=True)                     
-error_Fenergy = []
-for i,j in zip(pdensity_error,mean_pdensity):
-    if j != 0: error_Fenergy.append(np.abs(i/j))
-    else: error_Fenergy.append(0)
-'''
+error_Free_energy = (1 / final_density_collections)*dfinal_densities
 #? Save final data into npy files -------------------------------------------------------------------------
 if any(Input_data['OutFiles'] == x for x in ['yes','Yes','YES','y']):
     file_path = Input_data['FilePath']
     with open(file_path/'Mean_Fenergy.npy', 'wb') as f: np.save(f, np.array(Free_energy)); f.close()
-    with open(file_path/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(dFree_energy)); f.close()
+    with open(file_path/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(error_Free_energy)); f.close()
 # #########################################################################################################
-'''
 #* Final plots  ===========================================================================================
-# plt.fill_between(np.linspace(0,Boundaries['A'],10), 0, 20, hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0,)
-# plt.fill_between(np.linspace(Boundaries['Bl'],Boundaries['Bh'],10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
 #? Y-axis limits ------------------------------------------------------------------------------------------
-f1_max = max([np.nan_to_num(fe,nan=0.0,posinf=0.0,neginf=0.0) for fe in Free_energy[0,:]])
-f2_max = max(np.nan_to_num(Fenergy,nan=0.0,posinf=0.0,neginf=0.0))
-ymax = math.ceil(max([f1_max*(k*Tempt),f2_max*(k*Tempt)]))
-# plt.tick_params(axis='both',direction='inout',length=6,width=0.5,labelsize=11,which='major', top=True, right=True)
-# plt.tick_params(axis='both',direction='inout',length=2.5,width=0.5,labelsize=9,which='minor', top=True, right=True)
-#? Text box -----------------------------------------------------------------------------------------------
-# plt.text(Boundaries['A'] - 0.01, ymax-0.2, '\n'.join('Vacancies'), va='top', fontsize=11,backgroundcolor='white').set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-# plt.text(Boundaries['Bl'] + 0.01, ymax-0.2, '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-# if len(Boundaries.keys()) > 4:
-#     plt.fill_between(np.linspace(Boundaries['C'],0.43,10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
-#     #? Text box ---------------------------------------------------------------------------------------------
-#     plt.text(Boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-'''
-plt.xlabel('Order parameter')
+f_max = max(np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0))
+index_f_max = np.argmax(np.nan_to_num(Free_energy, nan=0.0, posinf=0.0, neginf=0.0))
+ymax = math.ceil(f_max*(k*Tempt)+error_Free_energy[index_f_max]*(k*Tempt))
+
+if Input_data['StableStates'] == 'True':
+    #? Hatch to fill stable states -----------------------------------------------------------------------------------------------
+    plt.fill_between(np.linspace(0,Boundaries['A'],10), 0, 20, hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0,)
+    plt.fill_between(np.linspace(Boundaries['Bl'],Boundaries['Bh'],10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
+    #? Text box -----------------------------------------------------------------------------------------------
+    plt.text(Boundaries['A'] - 0.01, ymax-0.2, '\n'.join('Vacancies'), va='top', fontsize=11,backgroundcolor='white').set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+    plt.text(Boundaries['Bl'] + 0.01, ymax-0.2, '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+    if len(Boundaries.keys()) > 4:
+        plt.fill_between(np.linspace(Boundaries['C'],0.43,10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
+        #? Text box ---------------------------------------------------------------------------------------------
+        plt.text(Boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+
 plt.ylabel('Free energy difference (eV)')
+ plt.xlabel('Order parameter')
 #? Final plots -------------------------------------------------------------------------------------------- 
 if Input_data['PlotType'] == 'Marker':
     #! Default. Points removed for better visibility of error bars
@@ -3783,7 +3770,7 @@ if Input_data['PlotType'] == 'Marker':
                 alpha=0.65,color='#006BA4',label='Bootstrap',linewidth=0,fillstyle='none',markersize=5,marker='8',)
     '''
     # plt.plot(Complete_interfaces,Free_energy,'^-',linewidth=0,color='#C85200',alpha=0.7,fillstyle='none',markersize=5)
-    plt.errorbar(Complete_interfaces, Free_energy*k*Tempt,yerr = dFree_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='^',markersize=5)
+    plt.errorbar(Complete_interfaces, Free_energy*k*Tempt,yerr = error_Free_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='^',markersize=5)
 # elif Input_data['PlotType'] == 'Line':
 #     plt.plot(Complete_interfaces,Fee_energy,'r',label='Original',linewidth=1.6)
     # plt.errorbar(Complete_interfaces,Fenergy,yerr=error_Fenergy,label='Bootstrap',linewidth=1.6,alpha=0.5,ecolor='steelblue',color='b')
@@ -3793,8 +3780,7 @@ if not 'C' in Boundaries.keys():
 else:
     x_high_lim = Boundaries['C']
 plt.xlim([system_l['In']+0.05,x_high_lim])
-plt.ylim(0,0.5)
-# plt.legend(loc=4,framealpha=0.8,edgecolor='grey')
+plt.ylim(0,ymax)
 
 plt.tight_layout()
 fe_name = str(Tempt) +'K_Free_energy.pdf'
