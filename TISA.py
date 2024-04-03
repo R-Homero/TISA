@@ -1811,9 +1811,8 @@ class RETIS:
 
         '''
         Rescale = kwargs.get('Rescale', True)
-        Free_energy = 0
-
-        if isinstance(DensityData,list):
+        Free_energy = []
+        if isinstance(DensityData,list) or isinstance(DensityData, np.ndarray):
             Free_energy  = -np.log(DensityData)
             G_lim        = np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0)
             if Rescale:
@@ -1827,7 +1826,7 @@ class RETIS:
                     Fenergy -= min(G_lim) 
                 Free_energy.append(Fenergy)
             Free_energy  = np.array(Free_energy)
-            
+
         return Free_energy
 
     def probDen_and_Constants(CrossingPaths:ArrayLike,Allpaths:ArrayLike,States:dict,len_minus:float,len_plus:float,CrossProb:float,InterfacesData:dict) -> tuple[float,float,float,ArrayLike]:
@@ -2635,7 +2634,7 @@ class RETIS:
             Probs /= sum(Probs)
             Complete_init_trajectories = [[i,j] for i,j in zip(Trajectories,Probs)]
             # ! change to 300 cycles
-            Ensemble_groups = RETIS.BootstrapCollections(Complete_init_trajectories,Cycles=50)
+            Ensemble_groups = RETIS.BootstrapCollections(Complete_init_trajectories,Cycles=10)
             Bootstrap_constants_dict     = {}
             Bootstrap_probabilities_dict = {}
             for i,group_i in enumerate(Ensemble_groups.values()):
@@ -3731,10 +3730,11 @@ plt.close()
 #? Average free energy and error bars ---------------------------------------------------------------------
 #* Original Free energy
 # ! Remember to change cycles of ACF to 300
-# Free_energy = -np.log(final_density_collections)*k*Tempt
-# Free_energy -= min(Free_energy)
-dFree_energy = (1 / final_density_collections)*dfinal_densities
 Free_energy = RETIS.getFreeEnergy(final_density_collections,Rescale=True)     
+dFree_energy = (1 / final_density_collections)*dfinal_densities
+print(len(Free_energy))
+print(len(dFree_energy))
+exit()
 #* Bootstrap Free energy
 '''
 Fenergy = RETIS.getFreeEnergy(mean_pdensity,Rescale=True)                     
@@ -3783,7 +3783,7 @@ if Input_data['PlotType'] == 'Marker':
                 alpha=0.65,color='#006BA4',label='Bootstrap',linewidth=0,fillstyle='none',markersize=5,marker='8',)
     '''
     # plt.plot(Complete_interfaces,Free_energy,'^-',linewidth=0,color='#C85200',alpha=0.7,fillstyle='none',markersize=5)
-    plt.errorbar(Complete_interfaces, Free_energy,yerr = dFree_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='^',markersize=5)
+    plt.errorbar(Complete_interfaces, Free_energy*k*Tempt,yerr = dFree_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='^',markersize=5)
 # elif Input_data['PlotType'] == 'Line':
 #     plt.plot(Complete_interfaces,Fee_energy,'r',label='Original',linewidth=1.6)
     # plt.errorbar(Complete_interfaces,Fenergy,yerr=error_Fenergy,label='Bootstrap',linewidth=1.6,alpha=0.5,ecolor='steelblue',color='b')
