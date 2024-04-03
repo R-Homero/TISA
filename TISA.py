@@ -3731,62 +3731,57 @@ warnings.filterwarnings('ignore')
 Free_energy = RETIS.getFreeEnergy(final_density_collections,Rescale=True)     
 error_Free_energy = (1 / final_density_collections)*dfinal_densities
 #? Save final data into npy files -------------------------------------------------------------------------
+# .Data saved in 1/kT units
 if any(Input_data['OutFiles'] == x for x in ['yes','Yes','YES','y']):
     file_path = Input_data['FilePath']
     with open(file_path/'Mean_Fenergy.npy', 'wb') as f: np.save(f, np.array(Free_energy)); f.close()
     with open(file_path/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(error_Free_energy)); f.close()
 # #########################################################################################################
-#* Final plots  ===========================================================================================
-#? Y-axis limits ------------------------------------------------------------------------------------------
-f_max = max(np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0))
-index_f_max = np.argmax(np.nan_to_num(Free_energy, nan=0.0, posinf=0.0, neginf=0.0))
-ymax = math.ceil(f_max*(k*Tempt)+error_Free_energy[index_f_max]*(k*Tempt))
-
-if Input_data['StableStates'] == 'True':
-    #? Hatch to fill stable states -----------------------------------------------------------------------------------------------
-    plt.fill_between(np.linspace(0,Boundaries['A'],10), 0, 20, hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0,)
-    plt.fill_between(np.linspace(Boundaries['Bl'],Boundaries['Bh'],10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
-    #? Text box -----------------------------------------------------------------------------------------------
-    plt.text(Boundaries['A'] - 0.01, ymax-0.2, '\n'.join('Vacancies'), va='top', fontsize=11,backgroundcolor='white').set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-    plt.text(Boundaries['Bl'] + 0.01, ymax-0.2, '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-    if len(Boundaries.keys()) > 4:
-        plt.fill_between(np.linspace(Boundaries['C'],0.43,10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
-        #? Text box ---------------------------------------------------------------------------------------------
-        plt.text(Boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-
+#* Final plot  ============================================================================================
+#? Formatting --------------------------------------------------------------------------------------------- 
+#. Plot and axis names------------------------------------------------------------------------------------- 
+fe_name = str(Tempt) +'K_Free_energy.pdf'
 plt.ylabel('Free energy difference (eV)')
- plt.xlabel('Order parameter')
-#? Final plots -------------------------------------------------------------------------------------------- 
-if Input_data['PlotType'] == 'Marker':
-    #! Default. Points removed for better visibility of error bars
-    '''
-    Free_energy           = [Free_energy[0,:][i]*(k*Tempt) for i in range(len(Free_energy[0,:])) if i%1 == 0]
-    Fenergy               = [Fenergy[i]*(k*Tempt) for i in range(len(Fenergy)) if i%1 == 0 ]
-    error_Fenergy         = [error_Fenergy[i]*(k*Tempt) for i in range(len(error_Fenergy)) if i%1 == 0 ]
-    Complete_interfaces_1 = [Complete_interfaces[i] for i in range(len(Complete_interfaces)) if i%1 == 0 ]
-    Complete_interfaces_2 = [Complete_interfaces[i] for i in range(len(Complete_interfaces)) if i%1 == 0 ]
-    plt.plot(Complete_interfaces_2,Free_energy,'^-',linewidth=0,label='Original',color='#C85200',alpha=0.7,fillstyle='none',markersize=5)
-    plt.errorbar(Complete_interfaces_1, Fenergy,yerr = error_Fenergy, fmt='',elinewidth=0.96,ecolor='#006BA4',
-                alpha=0.65,color='#006BA4',label='Bootstrap',linewidth=0,fillstyle='none',markersize=5,marker='8',)
-    '''
-    # plt.plot(Complete_interfaces,Free_energy,'^-',linewidth=0,color='#C85200',alpha=0.7,fillstyle='none',markersize=5)
-    plt.errorbar(Complete_interfaces, Free_energy*k*Tempt,yerr = error_Free_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='^',markersize=5)
-# elif Input_data['PlotType'] == 'Line':
-#     plt.plot(Complete_interfaces,Fee_energy,'r',label='Original',linewidth=1.6)
-    # plt.errorbar(Complete_interfaces,Fenergy,yerr=error_Fenergy,label='Bootstrap',linewidth=1.6,alpha=0.5,ecolor='steelblue',color='b')
-#? Plot format ------------------------------------------------------------------------------------------ 
+plt.xlabel('Order parameter')
+#. X-axis limits ------------------------------------------------------------------------------------------
 if not 'C' in Boundaries.keys():
     x_high_lim = Boundaries['Bl']+ 0.05
 else:
     x_high_lim = Boundaries['C']
 plt.xlim([system_l['In']+0.05,x_high_lim])
+#. Y-axis limits ------------------------------------------------------------------------------------------
+f_max = max(np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0))
+index_f_max = np.argmax(np.nan_to_num(Free_energy, nan=0.0, posinf=0.0, neginf=0.0))
+ymax = math.ceil(f_max*(k*Tempt)+error_Free_energy[index_f_max]*(k*Tempt))
 plt.ylim(0,ymax)
-
+#. Hatch and labels for stable states ---------------------------------------------------------------------
+if Input_data['StableStates'] == 'True':
+    #? Hatch to fill stable states ------------------------------------------------------------------------
+    plt.fill_between(np.linspace(0,Boundaries['A'],10), 0, 20, hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0,)
+    plt.fill_between(np.linspace(Boundaries['Bl'],Boundaries['Bh'],10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
+    #? Text box -------------------------------------------------------------------------------------------
+    plt.text(Boundaries['A'] - 0.01, ymax-0.2, '\n'.join('Vacancies'), va='top', fontsize=11,backgroundcolor='white').set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+    plt.text(Boundaries['Bl'] + 0.01, ymax-0.2, '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+    if len(Boundaries.keys()) > 4:
+        plt.fill_between(np.linspace(Boundaries['C'],0.43,10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
+        #? Text box ---------------------------------------------------------------------------------------
+        plt.text(Boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+#. Plot the energy ---------------------------------------------------------------------------------------- 
+if Input_data['PlotType'] == 'Marker':
+    #? Default. Increase value of multiplo to remove points for better visibility of error bars
+    multiplo              = 1
+    Free_energy           = [Free_energy[i]*(k*Tempt) for i in range(len(Free_energy)) if i%multiplo == 0]
+    error_Free_energy     = [error_Free_energy[i]*(k*Tempt) for i in range(len(error_Free_energy)) if i%multiplo == 0 ]
+    Complete_interfaces   = [Complete_interfaces[i] for i in range(len(Complete_interfaces)) if i%multiplo == 0 ]
+    plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='8',markersize=5)
+elif Input_data['PlotType'] == 'Line':
+    plt.errorbar(Complete_interfaces,Free_energy,yerr=error_Free_energy,elinewidth=0.96,alpha=0.96,ecolor='steelblue',color='b')
+#. Save figure -------------------------------------------------------------------------------------------- 
 plt.tight_layout()
-fe_name = str(Tempt) +'K_Free_energy.pdf'
 plt.savefig(figures_path / fe_name)
-
+#* Print total wall time and close log files ============================================================== 
 duration_total = timedelta(seconds=time.perf_counter()-starttime_total)
+
 flog.write('============================================\n')
 flog.write('TIS analysis completed.\n')
 flog.write('   Total calculation time :' +  str(duration_total) +'\n')
