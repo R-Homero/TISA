@@ -627,16 +627,7 @@ class RETIS:
         lims = Test_interfaces if Direction == True else np.linspace(1-Test_interfaces[-1],1-Test_interfaces[0],100)
         #? Ignore log(0) warnings
         warnings.filterwarnings('ignore')  
-        #? Plot format
-        plt.xlim(min(lims),max(lims))
-        plt.yscale("log")  #? Minimum of y-limit is np.log10(min(mins)
-        plt.ylim(0,1)
-        plt.gca().set_ylim(top=1)
-        plt.xlabel('Order parameter', size=12)
-        plt.ylabel('ln P$_A(\lambda|\lambda_i)$', size=12)
         # plt.tick_params(axis='both',direction='inout',length=6,width=0.5,labelsize=11,which='major', top=True, right=True)
-        plt.legend(loc=3,framealpha=0.9,edgecolor='grey',title='Ensemble')
-        plt.tight_layout()
         #? To add minor ticks, uncomment these 4 lines 
         # plt.minorticks_on()
         # plt.tick_params(axis='both',direction='inout',length=2.5,width=0.5,labelsize=11,which='minor', top=True, right=True)
@@ -649,8 +640,20 @@ class RETIS:
 
         if Part == 0 or Part == False:
             name = str(Temp) + 'K_Forward_A&B_process' if Direction == True else str(Temp) + 'K_Backward_A&B_process'
+            loc_name = 'lower left' if Direction == True else 'lower right'
         elif Part == 1 or Part == True:
             name = str(Temp) + 'K_Forward_B&C_process' if Direction == True else str(Temp) + 'K_Backward_B&C_process'
+            loc_name = 'lower right' if Direction == True else 'lower left'
+        
+        #? Plot format
+        plt.xlim(min(lims),max(lims))
+        plt.yscale("log")  #? Minimum of y-limit is np.log10(min(mins)
+        plt.ylim(0,1)
+        plt.gca().set_ylim(top=1)
+        plt.xlabel('Order parameter', size=12)
+        plt.ylabel('ln P$_A(\lambda|\lambda_i)$', size=12)
+        plt.legend(framealpha=0.9,edgecolor='grey',title='Ensemble',loc=loc_name)
+        plt.tight_layout()
         name = name + '.pdf'
         plt.savefig(PathFig / name) 
         plt.clf()
@@ -1360,6 +1363,8 @@ class RETIS:
         ----------
         pDensity: ArrayLike or dict
                 Probability density of complete (forward + backward) process.
+        C_constants: dict
+                Dictionary with the constants of the detailed balance condition.
         '''
         
         global pDensity
@@ -1570,7 +1575,7 @@ class RETIS:
                 flog.write('  ' + str(missing_groups)+ ' groups removed.\n')
                 flog.write('    attempting to recalculate.\n')
                 flog.flush()
-                fill_groups =  RETIS.BootstrapCollections(vd,Cycles=missing_groups+10)
+                fill_groups =  RETIS.BootstrapCollections(vd)
                 new_ensembles_groups = [fill_groups[key][:,0] for key in fill_groups.keys()]
                 for la,new_i in enumerate(new_ensembles_groups):
                     indeces                       = [int(i) for i in new_i]
@@ -1634,13 +1639,13 @@ class RETIS:
             flog.write('Prob of process in second state:  ' + str(Process_data[str(i)+'_ProbSecondState'][0]) + '\n')  #pDensity_process[0][2])
             # * Calculate the mean values and the errors
             avg_flux    = np.mean(Process_data[str(i)+'_Flux'])
-            sem_flux    = np.mean(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
+            sem_flux    = np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
             avg_rcte    = np.mean(Process_data[str(i)+'_Rconstants'])
-            sem_rcte    = np.mean(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
+            sem_rcte    = np.std(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
             avg_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])
-            sem_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])/np.sqrt(len(Process_data[str(i)+'_ProbFirstState'])) 
+            sem_prob_a  = np.std(Process_data[str(i)+'_ProbFirstState'])/np.sqrt(len(Process_data[str(i)+'_ProbFirstState'])) 
             avg_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])
-            sem_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
+            sem_prob_b  = np.std(Process_data[str(i)+'_ProbSecondState'])/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
             # * File format for values
             flux_file               = "%0.4f" % avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % avg_flux
             CrossingProb_final_file = "%0.4f" % CrossingProb_final if not RETIS.is_scientific_notation(CrossingProb_final) else "%0.2e" % CrossingProb_final
@@ -2626,7 +2631,8 @@ class RETIS:
         if not all(v == 0 for v in Probs):
             Probs /= sum(Probs)
             Complete_init_trajectories = [[i,j] for i,j in zip(Trajectories,Probs)]
-            Ensemble_groups = RETIS.BootstrapCollections(Complete_init_trajectories,Cycles=300)
+            # ! change to 300 cycles
+            Ensemble_groups = RETIS.BootstrapCollections(Complete_init_trajectories,Cycles=50)
             Bootstrap_constants_dict     = {}
             Bootstrap_probabilities_dict = {}
             for i,group_i in enumerate(Ensemble_groups.values()):
@@ -2677,7 +2683,7 @@ class RETIS:
         if plot_desition == True:
             #? Plot parameters --------------------------------------------------------------------------------- 
             paths = range(1,len(Final_rate_constants)+1)
-            plt.plot(paths,Final_rate_constants,marker='^',linestyle='dashed',fillstyle='none')
+            plt.plot(paths,Final_rate_constants,)#marker='^',linestyle='dashed',fillstyle='none')
             plt.xlabel('Number of paths')
             plt.ylabel('Rate constant')
             plt.xlim(0,max(paths))
@@ -3310,7 +3316,7 @@ class RETIS:
         if Part == 0 or Part == False:
             name = str(Temperature) + 'K_ACF_Forward_A&B_process' if Direction == True else str(Temperature) + 'K_ACF_Backward_A&B_process'
         elif Part == 1 or Part == True:
-            name = str(Temperature) + 'K_ACF_Forward_B&C_process' if Direction == True else str(Temperature) + 'K_BACF_ackward_B&C_process'
+            name = str(Temperature) + 'K_ACF_Forward_B&C_process' if Direction == True else str(Temperature) + 'K_ACF_Backward_B&C_process'
         name = 'ACF/' + name + '.pdf'
         plt.savefig(figures_path / name )
         plt.clf()
@@ -3322,6 +3328,54 @@ class RETIS:
         
         return ACF_dict, Percentile_dict, New_path_selection
 
+    def get_detailed_uncertainties(kAB:float,kBA:float,I1:float,I2:float,I3:float,I4:float,dKAB:float,dKBA:float,dI1:float,dI2:float,dI3:float,dI4:float) -> tuple[float,float]:
+        '''
+        Compute the detailed uncertainties of the concentration of A and B
+        Parameters
+        ----------
+            kAB: float, rate constant of the reaction A -> B
+            kBA: float, rate constant of the reaction B -> A
+            I1: float, integral of state A's probability density over state A
+            I2: float, integral of state B's probability density over state A
+            I3: float, integral of state A's probability density over state B
+            I4: float, integral of state B's probability density over state B
+            dKAB: float, uncertainty of kAB
+            dKBA: float, uncertainty of kBA
+            dI1: float, uncertainty of I1
+            dI2: float, uncertainty of I2
+            dI3: float, uncertainty of I3
+            dI4: float, uncertainty of I4
+        Returns
+        -------
+            dcA: float, uncertainty of constant A
+            dcB: float, uncertainty of constant B
+        '''
+        
+        #? Original cA definition
+        num_o = kBA*I4 - kAB*I2
+        den_o = kAB*(I1-I2) - kBA*(I3-I4)
+        #? Derivatives respect to variables 
+        den = den_o**2
+        cA_kAB_num = -I2*den_o - (I1-I2)*num_o
+        cA_kBA_num =  I4*den_o + (I3-I4)*num_o
+        cA_I1_num  = -kAB*num_o
+        cA_I2_num  = -kAB*den_o + kAB*num_o
+        cA_I3_num  =  kBA*num_o
+        cA_I4_num  =  kBA*den_o - kBA*num_o
+
+        d_kAB = cA_kAB_num / den
+        d_kBA = cA_kBA_num / den
+        d_I1  = cA_I1_num / den
+        d_I2  = cA_I2_num / den
+        d_I3  = cA_I3_num / den
+        d_I4  = cA_I4_num / den
+
+        #? Uncertainties
+        dcA = np.sqrt((d_kAB*dKAB)**2 + (d_kBA*dKBA)**2 + (d_I1*dI1)**2 + (d_I2*dI2)**2 + (d_I3*dI3)**2 + (d_I4*dI4)**2)
+        dcB = dcA
+
+        return dcA, dcB
+
 #? ########################################################################################################
 # mp.freeze_support()
 # --------------------------------------
@@ -3331,7 +3385,6 @@ Tisa_path = pathlib.Path(__file__).parent.resolve()
 parser = argparse.ArgumentParser(description='Stores the path of the input file')
 parser.add_argument('--input_path','-in',type=str,action='store')
 args = parser.parse_args()
-# current_path = str(current_path)+'/'   
 # ########################################################################################################
 #* Global variables 
 input_path = pathlib.Path(args.input_path)
@@ -3354,17 +3407,25 @@ else:
         Input_data['B_Bh'] = Input_data['End']
     Boundaries  = {'A':Input_data['B_A'],'Bl':Input_data['B_Bl'],'Bh':Input_data['B_Bh']}
 
-N     = Input_data['Atom_number']
 k     = 8.617333262e-5
+N     = Input_data['Atom_number']
 Tempt = Input_data['Temperature']
 # ########################################################################################################
+#* Log files 
 flog = open(input_path/'TISA.log','w')
 data_files = [f for f in os.listdir(input_path) if 'Constants_data' in f]
+log_files = [f for f in os.listdir(input_path) if 'TISA.log' in f]
 if data_files:
     new_name = 'Constants_data.log_' + str(len(data_files)+1) 
     datalog = open(input_path/new_name,'w')
 else:
     datalog = open(input_path/'Constants_data.log','w')
+if log_files:
+    new_name = 'TISA.log_' + str(len(log_files)+1) 
+    flog = open(input_path/new_name,'w')
+else:
+    flog = open(input_path/'TISA.log','w')
+
 CrossingProbabilitiesPlot = []
 # ########################################################################################################
 #* Part 1 ================================================================================================ 
@@ -3406,14 +3467,44 @@ Probof1in0_1 = Process1_data['1_ProbFirstState']
 Probof1in1_1 = Process1_data['1_ProbSecondState']
 PDensity0_1  = Process1_data['0_ProbDensity']
 PDensity1_1  = Process1_data['1_ProbDensity']
+# ? Get the average value and the corresponding error to obtain the probaility of the process
+# .Averages .........................................................................
+mean_kAB1s = np.mean(kAB1s)
+mean_kBA1s = np.mean(kBA1s)
+mean_Probof0in0_1 = np.mean(Probof0in0_1) 
+mean_Probof0in1_1 = np.mean(Probof0in1_1)
+mean_Probof1in0_1 = np.mean(Probof1in0_1)
+mean_Probof1in1_1 = np.mean(Probof1in1_1)
+mean_PDensity0_1 = [np.mean(np.array(PDensity0_1)[:,i]) for i in range(np.array(PDensity0_1).shape[1])]
+mean_PDensity1_1 = [np.mean(np.array(PDensity1_1)[:,i]) for i in range(np.array(PDensity1_1).shape[1])]
+# .Standard errors ...................................................................
+sem_kAB1s = np.std(kAB1s)/np.sqrt(len(kAB1s))
+sem_kBA1s = np.std(kBA1s)/np.sqrt(len(kBA1s))
+sem_Probof0in0_1 = np.std(Probof0in0_1)/np.sqrt(len(Probof0in0_1))
+sem_Probof0in1_1 = np.std(Probof0in1_1)/np.sqrt(len(Probof0in1_1))
+sem_Probof1in0_1 = np.std(Probof1in0_1)/np.sqrt(len(Probof1in0_1))
+sem_Probof1in1_1 = np.std(Probof1in1_1)/np.sqrt(len(Probof1in1_1))
+arr_pd01 = np.array(PDensity0_1)
+arr_pd11 = np.array(PDensity1_1)
+sem_PDensity0_1 = np.std(arr_pd01,axis=0)/np.sqrt(len(PDensity0_1))
+sem_PDensity1_1 = np.std(arr_pd11,axis=0)/np.sqrt(len(PDensity1_1))
 #? Probability of process--------------------------------------------------------------------------------
-Part1densities, Cconstants = RETIS.DetailedBalance(C1=kAB1s,C2=kBA1s,P11=Probof0in0_1,P12=Probof0in1_1,P21=Probof1in0_1,
-                                    P22=Probof1in1_1,Pd0=PDensity0_1,Pd1=PDensity1_1)
-Complete_interfaces, dx = np.linspace(system_l['In'],system_l['Fn'],system_l['N'], retstep=True)
+Part1densities, Cconstants = RETIS.DetailedBalance(C1=mean_kAB1s,C2=mean_kBA1s,P11=mean_Probof0in0_1,P12=mean_Probof0in1_1,P21=mean_Probof1in0_1,
+                                    P22=mean_Probof1in1_1,Pd0=mean_PDensity0_1,Pd1=mean_PDensity1_1)
+dca, dcb                   = RETIS.get_detailed_uncertainties(kAB=mean_kAB1s,kBA=mean_kBA1s,I1=mean_Probof0in0_1,I2=mean_Probof0in1_1,I3=mean_Probof1in0_1,
+                                                            I4=mean_Probof1in1_1,dKAB=sem_kAB1s,dKBA=sem_kBA1s,dI1=sem_Probof0in0_1,dI2=sem_Probof0in1_1,
+                                                            dI3=sem_Probof1in0_1,dI4=sem_Probof1in1_1)
+dPart1densities = [np.sqrt((mean_PDensity0_1[i]*dca)**2 + (mean_PDensity1_1[i]*dcb)**2 + (Cconstants['cA']*sem_PDensity0_1[i])**2 + (Cconstants['cB']*sem_PDensity1_1[i])**2) for i in range(len(mean_PDensity0_1))]
+# .Detailed balance constants and uncertainties for file.......................................
+a =  "%0.4f" % Cconstants['cA']
+b =  "%0.4f" % Cconstants['cB']
+sem_a_file = "%0.2e" % dca if RETIS.is_scientific_notation(dca) else "%0.ff" % dca
+sem_b_file = "%0.2e" % dcb if RETIS.is_scientific_notation(dcb) else "%0.ff" % dcb
 # .Combined density plot .............................................................
-plt.plot(Complete_interfaces,Part1densities[0])
+Complete_interfaces, dx = np.linspace(system_l['In'],system_l['Fn'],system_l['N'], retstep=True)
+plt.plot(Complete_interfaces,Part1densities)
 plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max(Part1densities[0]))
+plt.ylim(0,max(Part1densities))
 plt.xlabel('Order parameter')
 plt.ylabel('DoS')
 namefig = str(Tempt) + '_CombinedDensityofStates_A&B_process.pdf'
@@ -3422,13 +3513,11 @@ plt.clf()
 plt.cla()
 plt.close()
 # .Combined and separated densities plot .............................................
-a =  "%0.4f" % Cconstants['cA'][0]
-b =  "%0.4f" % Cconstants['cB'][0]
-plt.plot(Complete_interfaces,Part1densities[0], label = 'c$_A$AB + c$_B$BA')
-plt.plot(Complete_interfaces,np.array(PDensity0_1[0]),label='AB. c$_A$ = ' + str(a))
-plt.plot(Complete_interfaces,np.array(PDensity1_1[0]),label='BA. c$_B$ = ' + str(b))
+plt.errorbar(Complete_interfaces,Part1densities,yerr=dPart1densities,label='c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.6,alpha=0.65)
+plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yerr=sem_PDensity0_1,label='c$_A$AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.6,alpha=0.65)
+plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.6,alpha=0.65)
 plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max([max(Part1densities[0]),max(np.array(PDensity0_1[0])),max(np.array(PDensity1_1[0]))]))
+plt.ylim(0,max(([max(Part1densities),max(mean_PDensity0_1),max(mean_PDensity1_1)])))
 plt.xlabel('Order parameter')
 plt.ylabel('DoS')
 plt.legend()
@@ -3437,72 +3526,17 @@ plt.savefig(figures_path / namefig)
 plt.clf()
 plt.cla()
 plt.close()
-# ..................................................................................
-P1_densities_array, P1_01_array, P1_10_array =[], [], []
-for value in Part1densities.values(): P1_densities_array.append(value)
-P1_densities_array = np.vstack(P1_densities_array)
-PDensity0_1 = np.array(PDensity0_1)
-PDensity1_1 = np.array(PDensity1_1)
-# .Average plot. Combined density plot .............................................
-avg_densities1 = [np.mean(P1_densities_array[:,col]) for col in range(np.shape(P1_densities_array)[1])]
-err_densities1 = [np.std(P1_densities_array[:,col]) for col in range(np.shape(P1_densities_array)[1])]
-plt.errorbar(Complete_interfaces,avg_densities1,yerr=err_densities1,label= 'c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.96,alpha=0.65)
-plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max(avg_densities1))
-plt.xlabel('Order parameter')
-plt.ylabel('DoS')
-namefig = str(Tempt) + '_AverageCombinedDensityofStates_A&B_process.pdf'
-plt.savefig(figures_path / namefig)
-plt.clf()
-plt.cla()
-plt.close()
-# .Average plot. Combined and separated densities plot .............................................
-a =  "%0.4f" % np.mean(Cconstants['cA'])
-b =  "%0.4f" % np.mean(Cconstants['cB'])
-avg_density_01 = [np.mean(PDensity0_1[:,col]) for col in range(np.shape(PDensity0_1)[1])]
-err_density_01 = [np.std(PDensity0_1[:,col]) for col in range(np.shape(PDensity0_1)[1])]
-avg_density_10 = [np.mean(PDensity1_1[:,col]) for col in range(np.shape(PDensity1_1)[1])]
-err_density_10 = [np.std(PDensity1_1[:,col]) for col in range(np.shape(PDensity1_1)[1])]
-# > Separate densities only
-plt.errorbar(Complete_interfaces,avg_density_01,yerr=err_density_01,label='AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.6,alpha=0.65)
-plt.errorbar(Complete_interfaces,avg_density_10,yerr=err_density_10,label='BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.6,alpha=0.65)
-plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max([max(avg_density_01),max(avg_density_10)]))
-plt.xlabel('Order parameter')
-plt.ylabel('DoS')
-plt.legend()
-namefig = str(Tempt) + '_AverageDensityofStates_A&B_process_separated.pdf'
-plt.savefig(figures_path / namefig)
-plt.clf()
-plt.cla()
-plt.close()
-# > All lines 
-plt.errorbar(Complete_interfaces,avg_densities1,yerr=err_densities1,label='c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.6,alpha=0.65)
-plt.errorbar(Complete_interfaces,avg_density_01,yerr=err_density_01,label='AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.6,alpha=0.65)
-plt.errorbar(Complete_interfaces,avg_density_10,yerr=err_density_10,label='BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.6,alpha=0.65)
-plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max([max(avg_densities1),max(avg_density_01),max(avg_density_10)]))
-plt.xlabel('Order parameter')
-plt.ylabel('DoS')
-plt.legend()
-namefig = str(Tempt) + '_AverageDensityofStates_A&B_process_combined.pdf'
-plt.savefig(figures_path / namefig)
-plt.clf()
-plt.cla()
-plt.close()
-
+#? Write to file----------------------------------------------------------------------------------------
 flog.write('============================================\n')
 flog.write('Detailed balance constants\n')
-flog.write('   cA:                            ' + str(Cconstants['cA'][0]) + '\n')
-flog.write('   cB:                            ' + str(Cconstants['cB'][0]) + '\n')
+flog.write('   cA:                            ' + str(Cconstants['cA']) + '\n')
+flog.write('   cB:                            ' + str(Cconstants['cB']) + '\n')
 flog.flush()
 
-a_sem =  "%0.2e" % np.mean(Cconstants['cA']/np.sqrt(len(Cconstants['cA'])))
-b_sem =  "%0.2e" % np.mean(Cconstants['cB']/np.sqrt(len(Cconstants['cB'])))
 datalog.write('=======================================================\n')
 datalog.write('Detailed balance constants\n')
-datalog.write('cA:                               ' + str(a) + " +/- "+ str(a_sem) +'\n')
-datalog.write('cB:                               ' + str(b) + " +/- "+ str(b_sem) + '\n')
+datalog.write('cA:                               ' + str(a) + " +/- "+ str(sem_a_file) +'\n')
+datalog.write('cB:                               ' + str(b) + " +/- "+ str(sem_b_file) + '\n')
 datalog.flush()
 # ########################################################################################################
 if Input_data['Ptype'] == 'Complete':
@@ -3545,13 +3579,44 @@ if Input_data['Ptype'] == 'Complete':
     Probof1in1_2 = Process2_data['1_ProbSecondState']
     PDensity0_2  = Process2_data['0_ProbDensity']
     PDensity1_2  = Process2_data['1_ProbDensity']
+    # ? Get the average value and the corresponding error to obtain the probaility of the process
+    # .Averages .........................................................................
+    mean_kAB2s = np.mean(kAB2s)
+    mean_kBA2s = np.mean(kBA2s)
+    mean_Probof0in0_2 = np.mean(Probof0in0_2)
+    mean_Probof0in1_2 = np.mean(Probof0in1_2)
+    mean_Probof1in0_2 = np.mean(Probof1in0_2)
+    mean_Probof1in1_2 = np.mean(Probof1in1_2)
+    mean_PDensity0_2 = [np.mean(np.array(PDensity0_2)[:,i]) for i in range(np.array(PDensity0_2).shape[1])]
+    mean_PDensity1_2 = [np.mean(np.array(PDensity1_2)[:,i]) for i in range(np.array(PDensity1_2).shape[1])]
+    # .Standard errors ...................................................................
+    sem_kAB2s = np.std(kAB2s)/np.sqrt(len(kAB2s))
+    sem_kBA2s = np.std(kBA2s)/np.sqrt(len(kBA2s))
+    sem_Probof0in0_2 = np.std(Probof0in0_2)/np.sqrt(len(Probof0in0_2))
+    sem_Probof0in1_2 = np.std(Probof0in1_2)/np.sqrt(len(Probof0in1_2))
+    sem_Probof1in0_2 = np.std(Probof1in0_2)/np.sqrt(len(Probof1in0_2))
+    sem_Probof1in1_2 = np.std(Probof1in1_2)/np.sqrt(len(Probof1in1_2))
+    arr_pd02 = np.array(PDensity0_2)
+    arr_pd12 = np.array(PDensity1_2)
+    sem_PDensity0_2 = np.std(arr_pd02,axis=0)/np.sqrt(len(PDensity0_2))
+    sem_PDensity1_2 = np.std(arr_pd12,axis=0)/np.sqrt(len(PDensity1_2))
     #? Probability of process--------------------------------------------------------------------------------
-    Part2densities, Cconstants2 = RETIS.DetailedBalance(C1=kAB2s,C2=kBA2s,P11=Probof0in0_2,P12=Probof0in1_2,P21=Probof1in0_2,
-                                        P22=Probof1in1_2,Pd0=PDensity0_2,Pd1=PDensity1_2)
+    Part2densities, Cconstants2 = RETIS.DetailedBalance(C1=mean_kAB2s,C2=mean_kBA2s,P11=mean_Probof0in0_2,P12=mean_Probof0in1_2,P21=mean_Probof1in0_2,
+                                        P22=mean_Probof1in1_2,Pd0=mean_PDensity0_2,Pd1=mean_PDensity1_2)
+    dca2, dcb2                  = RETIS.get_detailed_uncertainties(kAB=mean_kAB2s,kBA=mean_kBA2s,I1=mean_Probof0in0_2,I2=mean_Probof0in1_2,I3=mean_Probof1in0_2,
+                                                            I4=mean_Probof1in1_2,dKAB=sem_kAB2s,dKBA=sem_kBA2s,dI1=sem_Probof0in0_2,dI2=sem_Probof0in1_2,
+                                                            dI3=sem_Probof1in0_2,dI4=sem_Probof1in1_2)
+    dPart2densities = [np.sqrt((mean_PDensity0_2[i]*dca2)**2 + (mean_PDensity1_2[i]*dcb2)**2 + (Cconstants2['cA']*sem_PDensity0_2[i])**2 + (Cconstants2['cB']*sem_PDensity1_2[i])**2) for i in range(len(mean_PDensity0_2))]
+    # .Detailed balance constants and uncertainties for file.......................................
+    a2 =  "%0.4f" % Cconstants2['cA']
+    b2 =  "%0.4f" % Cconstants2['cB']
+    sem_a2_file = "%0.2e" % dca2 if RETIS.is_scientific_notation(dca2) else "%0.ff" % dca2
+    sem_b2_file = "%0.2e" % dcb2 if RETIS.is_scientific_notation(dcb2) else "%0.ff" % dcb2
+    plt.plot(Complete_interfaces,Part2densities, label = 'c$_B$BC + c$_C$CB')
     # .Combined density plot .............................................................
-    plt.plot(Complete_interfaces,Part2densities[0])
+    plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='--',elinewidth=0.96,alpha=0.65)
     plt.xlim(system_l['In'],system_l['Fn'])
-    plt.ylim(0,max(Part2densities[0]))
+    plt.ylim(0,max(Part2densities))
     plt.xlabel('Order parameter')
     plt.ylabel('DoS')
     namefig = str(Tempt) + '_CombinedDensityofStates_B&C_process.pdf'
@@ -3560,13 +3625,10 @@ if Input_data['Ptype'] == 'Complete':
     plt.cla()
     plt.close()
     # .Combined and separated densities plot .............................................
-    a = "%0.4f" % Cconstants2['cA'][0]
-    b = "%0.4f" % Cconstants2['cB'][0]
-    plt.plot(Complete_interfaces,Part2densities[0], label = 'c$_B$BC + c$_C$CB')
-    plt.plot(Complete_interfaces,Cconstants2['cA'][0]*np.array(PDensity0_2[0]),label='c$_B$BC. c$_B$ = ' + str(a))
-    plt.plot(Complete_interfaces,Cconstants2['cB'][0]*np.array(PDensity1_2[0]),label='c$_C$CB. c$_C$ = ' + "%0.4f" % Cconstants2['cB'][0])
+    plt.plot(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),label='c$_B$BC. c$_B$ = ' + str(a2))
+    plt.plot(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),label='c$_C$CB. c$_C$ = ' + str(b2))
     plt.xlim(system_l['In'],system_l['Fn'])
-    plt.ylim(0,max(Part2densities[0]))
+    plt.ylim(0,max([max(Part2densities),max(mean_PDensity0_2),max(mean_PDensity1_2)]))
     plt.xlabel('Order parameter')
     plt.ylabel('DoS')
     plt.legend()
@@ -3575,72 +3637,17 @@ if Input_data['Ptype'] == 'Complete':
     plt.clf()
     plt.cla()
     plt.close()
-    # ..................................................................................
-    P2_densities_array, P2_02_array, P2_12_array =[], [], []
-    for value in Part2densities.values(): P2_densities_array.append(value)
-    P2_densities_array = np.vstack(P2_densities_array)
-    PDensity0_2 = np.array(PDensity0_2)
-    PDensity1_2 = np.array(PDensity1_2)
-    # .Average plot. Combined density plot .............................................
-    avg_densities2 = [np.mean(P2_densities_array[:,col]) for col in range(np.shape(P2_densities_array)[1])]
-    err_densities2 = [np.std(P2_densities_array[:,col]) for col in range(np.shape(P2_densities_array)[1])]
-    plt.errorbar(Complete_interfaces,avg_densities2,yerr=err_densities2,label= 'c$_B$BC + c$_C$CB', fmt='--',elinewidth=0.96,alpha=0.65)
-    plt.xlim(system_l['In'],system_l['Fn'])
-    plt.ylim(0,max(avg_densities2))
-    plt.xlabel('Order parameter')
-    plt.ylabel('DoS')
-    namefig = str(Tempt) + '_AverageCombinedDensityofStates_B&C_process.pdf'
-    plt.savefig(figures_path / namefig)
-    plt.clf()
-    plt.cla()
-    plt.close()
-    # .Average plot. Combined and separated densities plot .............................................
-    a2 =  "%0.4f" % np.mean(Cconstants2['cA']) if not RETIS.is_scientific_notation(np.mean(Cconstants2['cA'])) else "%0.2e" % np.mean(Cconstants2['cA'])
-    b2 =  "%0.4f" % np.mean(Cconstants2['cB']) if not RETIS.is_scientific_notation(np.mean(Cconstants2['cB'])) else "%0.2e" % np.mean(Cconstants2['cB'])
-    avg_density_02 = [np.mean(PDensity0_2[:,col]) for col in range(np.shape(PDensity0_2)[1])]
-    err_density_02 = [np.std(PDensity0_2[:,col]) for col in range(np.shape(PDensity0_2)[1])]
-    avg_density_12 = [np.mean(PDensity1_2[:,col]) for col in range(np.shape(PDensity1_2)[1])]
-    err_density_12 = [np.std(PDensity1_2[:,col]) for col in range(np.shape(PDensity1_2)[1])]
-    # > Separate densities only
-    plt.errorbar(Complete_interfaces,avg_density_02,yerr=err_density_02,label='BC. c$_B$ = ' + str(a2), fmt='--',elinewidth=0.6,alpha=0.65)
-    plt.errorbar(Complete_interfaces,avg_density_12,yerr=err_density_12,label='CB. c$_C$ = ' + str(b2), fmt='--',elinewidth=0.6,alpha=0.65)
-    plt.xlim(system_l['In'],system_l['Fn'])
-    plt.ylim(0,max([max(avg_density_02),max(avg_density_12)]))
-    plt.xlabel('Order parameter')
-    plt.ylabel('DoS')
-    plt.legend()
-    namefig = str(Tempt) + '_AverageDensityofStates_B&C_process_separated.pdf'
-    plt.savefig(figures_path / namefig)
-    plt.clf()
-    plt.cla()
-    plt.close()
-    # > All lines 
-    plt.errorbar(Complete_interfaces,avg_densities2,yerr=err_densities2,label='c$_B$BC + c$_C$CB', fmt='--',elinewidth=0.6,alpha=0.65)
-    plt.errorbar(Complete_interfaces,avg_density_02,yerr=err_density_02,label='BC. c$_B$ = ' + str(a2), fmt='--',elinewidth=0.6,alpha=0.65)
-    plt.errorbar(Complete_interfaces,avg_density_12,yerr=err_density_12,label='CB. c$_C$ = ' + str(b2), fmt='--',elinewidth=0.6,alpha=0.65)
-    plt.xlim(system_l['In'],system_l['Fn'])
-    plt.ylim(0,max([max(avg_densities2),max(avg_density_02),max(avg_density_12)]))
-    plt.xlabel('Order parameter')
-    plt.ylabel('DoS')
-    plt.legend()
-    namefig = str(Tempt) + '_AverageDensityofStates_B&C_process_combined.pdf'
-    plt.savefig(figures_path / namefig)
-    plt.clf()
-    plt.cla()
-    plt.close()
-
+    #? Write to file----------------------------------------------------------------------------------------
     flog.write('============================================\n')
     flog.write('Detailed balance constants\n')
-    flog.write('   cA:                           '+ str(Cconstants2['cA'][0])+'\n')
-    flog.write('   cB:                           '+ str(Cconstants2['cB'][0])+'\n')
+    flog.write('   cA:                           '+ str(Cconstants2['cA'])+'\n')
+    flog.write('   cB:                           '+ str(Cconstants2['cB'])+'\n')
     flog.flush()
 
-    a2_sem =  "%0.2e" % np.mean(Cconstants2['cA']/np.sqrt(len(Cconstants2['cA'])))
-    b2_sem =  "%0.2e" % np.mean(Cconstants2['cB']/np.sqrt(len(Cconstants2['cB'])))
     datalog.write('=======================================================\n')
     datalog.write('Detailed balance constants\n')
-    datalog.write('cA:                               ' + str(a2) + " +/- "+ str(a2_sem) +'\n')
-    datalog.write('cB:                               ' + str(b2) + " +/- "+ str(b2_sem) + '\n')
+    datalog.write('cA:                               ' + str(a2) + " +/- "+ str(sem_a2_file) +'\n')
+    datalog.write('cB:                               ' + str(b2) + " +/- "+ str(sem_b2_file) + '\n')
     datalog.flush()
     #* Probability density of complete process ===============================================================
     # The list Complete_interfaces is equal to the one in RETIS.ProbabilityDensity used in the calculation of the probability density 
@@ -3648,19 +3655,33 @@ if Input_data['Ptype'] == 'Complete':
     t_index_af    = conditione_af[0][0] if len(conditione_af[0]) > 0 else np.abs(Complete_interfaces - Boundaries['A']).argmin()
     conditione_cf = np.where(Complete_interfaces == Boundaries['C'])
     t_index_cf    = conditione_cf[0][0] if len(conditione_cf[0]) > 0 else np.abs(Complete_interfaces - Boundaries['C']).argmin()
-    #? Obtained data ----------------------------------------------------------------------------------------
-    kAB_final    = [kAB2s[key]*kAB1s[key] for key in range(len(kAB1s))]
-    kBA_final    = [kBA2s[key]*kBA1s[key] for key in range(len(kBA2s))]
-    p_of_AB_in_A = [np.trapz(Part1densities[key][:t_index_af+1], dx=dx) for key in Part1densities.keys()]
-    p_of_AB_in_C = [np.trapz(Part1densities[key][t_index_cf:], dx=dx) for key in Part1densities.keys()]
-    p_of_BC_in_A = [np.trapz(Part2densities[key][:t_index_af+1], dx=dx) for key in Part2densities.keys()]
-    p_of_BC_in_C = [np.trapz(Part2densities[key][t_index_cf:], dx=dx)for key in Part2densities.keys()]
+    #? Final density data ----------------------------------------------------------------------------------------
+    kAB_final    = mean_kAB2s*mean_kAB1s
+    kBA_final    = mean_kBA2s*mean_kBA1s
+    p_of_AB_in_A = np.trapz(Part1densities[:t_index_af+1], dx=dx)
+    p_of_AB_in_C = np.trapz(Part1densities[t_index_cf:], dx=dx) 
+    p_of_BC_in_A = np.trapz(Part2densities[:t_index_af+1], dx=dx) 
+    p_of_BC_in_C = np.trapz(Part2densities[t_index_cf:], dx=dx)
+    #. Uncertainties ----------------------------------------------------------------------------------------
+    error_kAB2final = np.sqrt((sem_kAB1s*mean_kAB2s)**2 + (sem_kAB2s*mean_kAB1s)**2)
+    error_kBA2final = np.sqrt((sem_kBA1s*mean_kBA2s)**2 + (sem_kBA2s*mean_kBA1s)**2)
+    sem_p_of_AB_in_A = np.sqrt(np.sum((np.array(dPart1densities[:t_index_af+1])*dx)**2))
+    sem_p_of_AB_in_C = np.sqrt(np.sum((np.array(dPart1densities[t_index_cf:])*dx)**2))
+    sem_p_of_BC_in_A = np.sqrt(np.sum((np.array(dPart2densities[:t_index_af+1])*dx)**2))
+    sem_p_of_BC_in_C = np.sqrt(np.sum((np.array(dPart2densities[t_index_cf:])*dx)**2))
     #? Final probability of process -------------------------------------------------------------------------
     final_density_collections, Cconstants_final = RETIS.DetailedBalance(C1=kAB_final,C2=kBA_final,P11=p_of_AB_in_A,P12=p_of_AB_in_C,
-                                        P21=p_of_BC_in_A,P22=p_of_BC_in_C,Pd0=Part1densities,Pd1=Part2densities)
+                                                            P21=p_of_BC_in_A,P22=p_of_BC_in_C,Pd0=Part1densities,Pd1=Part2densities)
+    
+    dca_final, dcb_final                        = RETIS.get_detailed_uncertainties(kAB=kAB_final,kBA=kBA_final,I1=p_of_AB_in_A,I2=p_of_AB_in_C,I3=p_of_BC_in_A,
+                                                            I4=p_of_BC_in_C,dKAB=error_kAB2final,dKBA=error_kBA2final,dI1=sem_p_of_AB_in_A,dI2=sem_p_of_AB_in_C,
+                                                            dI3=sem_p_of_BC_in_A,dI4=sem_p_of_BC_in_C)
+    dfinal_densities = [np.sqrt((Part1densities[i]*dca_final)**2 + (Part2densities[i]*dcb_final)**2 + (Cconstants_final['cA']*dPart1densities[i])**2 + (Cconstants_final['cB']*dPart2densities[i])**2) for i in range(len(mean_PDensity0_2))]
+    
 else:
     final_density_collections = Part1densities
-    Cconstants_final = Cconstants
+    dfinal_densities          = dPart1densities
+    Cconstants_final          = Cconstants
 # #########################################################################################################
 #* Final detailed balance constants
 datalog.write('\n')
@@ -3672,8 +3693,8 @@ datalog.write('\n')
 datalog.flush()
 af =  "%0.4f" % np.mean(Cconstants_final['cA']) if not RETIS.is_scientific_notation(np.mean(Cconstants_final['cA'])) else "%0.2e" % np.mean(Cconstants_final['cA'])
 bf =  "%0.4f" % np.mean(Cconstants_final['cB']) if not RETIS.is_scientific_notation(np.mean(Cconstants_final['cB'])) else "%0.2e" % np.mean(Cconstants_final['cB'])
-af_sem =  "%0.2e" % np.mean(Cconstants_final['cA']/np.sqrt(len(Cconstants_final['cA'])))
-bf_sem =  "%0.2e" % np.mean(Cconstants_final['cB']/np.sqrt(len(Cconstants_final['cB'])))
+af_sem =  "%0.4f" % dca_final if not RETIS.is_scientific_notation(dca_final) else "%0.2e" % dca_final
+bf_sem =  "%0.4f" % dcb_final if not RETIS.is_scientific_notation(dcb_final) else "%0.2e" % dcb_final
 datalog.write('Detailed balance constants\n')
 datalog.write('cA:                               ' + str(af) + " +/- "+ str(af_sem) +'\n')
 datalog.write('cB:                               ' + str(bf) + " +/- "+ str(bf_sem) + '\n')
@@ -3694,15 +3715,9 @@ plt.close()
 #? Ignore log(0) warnings
 warnings.filterwarnings('ignore')  
 #? Mean-density plot --------------------------------------------------------------------------------------
-k              = 8.617333262e-5
-array_pdensity = [final_density_collections[key] for key in final_density_collections.keys()]
-array_pdensity = np.array(array_pdensity)
-mean_pdensity  = [np.mean(array_pdensity[:,col]) for col in range(np.shape(array_pdensity)[1])]
-pdensity_error = [np.std(array_pdensity[:,col]) for col in range(np.shape(array_pdensity)[1])]
-
-plt.plot(Complete_interfaces,mean_pdensity)
+plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='--',elinewidth=0.96,alpha=0.65,marker='^',fillstyle='none',markersize=5)
 plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max(mean_pdensity))
+plt.ylim(0,max(final_density_collections))
 plt.xlabel('Order parameter')
 plt.ylabel('DoS')
 namefig = str(Tempt) + '_AverageDensityofStates_complete_process.pdf'
@@ -3712,20 +3727,26 @@ plt.cla()
 plt.close()
 #? Average free energy and error bars ---------------------------------------------------------------------
 #* Original Free energy
+# ! Remember to change cycles of ACF to 300
+# Free_energy = -np.log(final_density_collections)*k*Tempt
+# Free_energy -= min(Free_energy)
+dFree_energy = (1 / final_density_collections)*dfinal_densities
 Free_energy = RETIS.getFreeEnergy(final_density_collections,Rescale=True)     
 #* Bootstrap Free energy
+'''
 Fenergy = RETIS.getFreeEnergy(mean_pdensity,Rescale=True)                     
 error_Fenergy = []
 for i,j in zip(pdensity_error,mean_pdensity):
     if j != 0: error_Fenergy.append(np.abs(i/j))
     else: error_Fenergy.append(0)
+'''
 #? Save final data into npy files -------------------------------------------------------------------------
 if any(Input_data['OutFiles'] == x for x in ['yes','Yes','YES','y']):
     file_path = Input_data['FilePath']
-    with open(file_path/'Original_Fenergy.npy', 'wb') as f: np.save(f, Free_energy[0,:]); f.close()
-    with open(file_path/'Mean_Fenergy.npy', 'wb') as f: np.save(f, Fenergy); f.close()
-    with open(file_path/'error_Fenergy.npy', 'wb') as f: np.save(f, error_Fenergy); f.close()
+    with open(file_path/'Mean_Fenergy.npy', 'wb') as f: np.save(f, np.array(Free_energy)); f.close()
+    with open(file_path/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(dFree_energy)); f.close()
 # #########################################################################################################
+'''
 #* Final plots  ===========================================================================================
 # plt.fill_between(np.linspace(0,Boundaries['A'],10), 0, 20, hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0,)
 # plt.fill_between(np.linspace(Boundaries['Bl'],Boundaries['Bh'],10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
@@ -3742,11 +3763,13 @@ ymax = math.ceil(max([f1_max*(k*Tempt),f2_max*(k*Tempt)]))
 #     plt.fill_between(np.linspace(Boundaries['C'],0.43,10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
 #     #? Text box ---------------------------------------------------------------------------------------------
 #     plt.text(Boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
+'''
 plt.xlabel('Order parameter')
 plt.ylabel('Free energy difference (eV)')
 #? Final plots -------------------------------------------------------------------------------------------- 
 if Input_data['PlotType'] == 'Marker':
     #! Default. Points removed for better visibility of error bars
+    '''
     Free_energy           = [Free_energy[0,:][i]*(k*Tempt) for i in range(len(Free_energy[0,:])) if i%1 == 0]
     Fenergy               = [Fenergy[i]*(k*Tempt) for i in range(len(Fenergy)) if i%1 == 0 ]
     error_Fenergy         = [error_Fenergy[i]*(k*Tempt) for i in range(len(error_Fenergy)) if i%1 == 0 ]
@@ -3755,10 +3778,12 @@ if Input_data['PlotType'] == 'Marker':
     plt.plot(Complete_interfaces_2,Free_energy,'^-',linewidth=0,label='Original',color='#C85200',alpha=0.7,fillstyle='none',markersize=5)
     plt.errorbar(Complete_interfaces_1, Fenergy,yerr = error_Fenergy, fmt='',elinewidth=0.96,ecolor='#006BA4',
                 alpha=0.65,color='#006BA4',label='Bootstrap',linewidth=0,fillstyle='none',markersize=5,marker='8',)
-elif Input_data['PlotType'] == 'Line':
-    plt.plot(Complete_interfaces,Free_energy[0,:],'r',label='Original',linewidth=1.6)
-    plt.errorbar(Complete_interfaces,Fenergy,yerr=error_Fenergy,label='Bootstrap',linewidth=1.6,alpha=0.5,ecolor='steelblue',color='b')
-                alpha=0.65,label='Mg',linewidth=0,fillstyle='none',markersize=5,marker='^',color='green')
+    '''
+    # plt.plot(Complete_interfaces,Free_energy,'^-',linewidth=0,color='#C85200',alpha=0.7,fillstyle='none',markersize=5)
+    plt.errorbar(Complete_interfaces, Free_energy,yerr = dFree_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='^',markersize=5)
+# elif Input_data['PlotType'] == 'Line':
+#     plt.plot(Complete_interfaces,Fee_energy,'r',label='Original',linewidth=1.6)
+    # plt.errorbar(Complete_interfaces,Fenergy,yerr=error_Fenergy,label='Bootstrap',linewidth=1.6,alpha=0.5,ecolor='steelblue',color='b')
 #? Plot format ------------------------------------------------------------------------------------------ 
 if not 'C' in Boundaries.keys():
     x_high_lim = Boundaries['Bl']+ 0.05
@@ -3766,7 +3791,7 @@ else:
     x_high_lim = Boundaries['C']
 plt.xlim([system_l['In']+0.05,x_high_lim])
 plt.ylim(0,0.5)
-plt.legend(loc=4,framealpha=0.8,edgecolor='grey')
+# plt.legend(loc=4,framealpha=0.8,edgecolor='grey')
 
 plt.tight_layout()
 fe_name = str(Tempt) +'K_Free_energy.pdf'
@@ -3782,5 +3807,3 @@ flog.close()
 
 datalog.flush()
 datalog.close()
-
-# End of analysis
