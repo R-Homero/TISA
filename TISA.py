@@ -1811,6 +1811,8 @@ class RETIS:
 
         '''
         Rescale = kwargs.get('Rescale', True)
+        Free_energy = 0
+
         if isinstance(DensityData,list):
             Free_energy  = -np.log(DensityData)
             G_lim        = np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0)
@@ -1825,6 +1827,7 @@ class RETIS:
                     Fenergy -= min(G_lim) 
                 Free_energy.append(Fenergy)
             Free_energy  = np.array(Free_energy)
+            
         return Free_energy
 
     def probDen_and_Constants(CrossingPaths:ArrayLike,Allpaths:ArrayLike,States:dict,len_minus:float,len_plus:float,CrossProb:float,InterfacesData:dict) -> tuple[float,float,float,ArrayLike]:
