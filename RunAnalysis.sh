@@ -76,7 +76,8 @@ CopyTextFiles()
 
 #* Get path of current directory
 path=$(pwd)
-
+#* Path to TISa 
+tisa='/home/hreyesp1/TISA'
 # for i in AB BA; 
 # do
 # 	echo " "
