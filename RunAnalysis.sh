@@ -95,7 +95,7 @@ echo " "
 #sbatch TISprocessing.jobscript
 # conda activate tis
 #python TISA.py --in ${path}
-python Tisa_old.py --in ${path}
+python Tisa.py --in ${path}
 
 echo " "
 echo "============================================"
