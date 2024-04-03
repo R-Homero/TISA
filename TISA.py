@@ -1993,6 +1993,9 @@ class RETIS:
         
         if 'PlotType' not in SystemInput_data.keys():
             SystemInput_data['PlotType'] = 'Marker'
+        
+        if 'StableStates' not in SystemInput_data.keys():
+            SystemInput_data['StableStates'] = 'False'
 
         return SystemInput_data
 
