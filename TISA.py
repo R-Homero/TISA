@@ -1994,8 +1994,8 @@ class RETIS:
         if 'Timestep' not in SystemInput_data.keys():
             SystemInput_data['Timestep'] = 0.001
         
-        if 'Cycle' not in SystemInput_data.keys():
-            SystemInput_data['Cycle'] = 1000
+        if 'Retis_Cycle' not in SystemInput_data.keys():
+            SystemInput_data['Retis_Cycle'] = 1000
 
         if 'Units' not in SystemInput_data.keys():
             SystemInput_data['Units'] = 'ns'
