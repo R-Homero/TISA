@@ -23,7 +23,7 @@ import re
 #? ########################################################################################################
 class RETIS:
     '''
-    Version 2024-2-16.
+    Version 2024-4-3.
 
     Contains all the functions needed to calculate the free energy of a pyRETIS Molecular Dynamics simulation with LAMMPS.
     Three files are necessary: \n
@@ -34,13 +34,7 @@ class RETIS:
         2. Input file
             Contains the description of the system and paths of the pyRETIS outputs. Name must be ~.in or in.~ \n
         3. Figues.mplstyle
-            Format file for matplotlib figures. Must be in same directory as TISa.py. 
-
-    Deprecated functions
-    -----------
-    The unused functions on this class are:
-    - BrownianProbability
-    - Last line
+            Format file for matplotlib figures. Must be in same directory as TISa.py. \n
 
     Comments
     ----------
@@ -3391,7 +3385,7 @@ parser = argparse.ArgumentParser(description='Stores the path of the input file'
 parser.add_argument('--input_path','-in',type=str,action='store')
 args = parser.parse_args()
 # ########################################################################################################
-#* Global variables 
+#* Global variables =====================================================================================
 input_path = pathlib.Path(args.input_path)
 Input_data = RETIS.ReadInputFile(path=input_path)
 # . Get simulation seeed ................................................................................
@@ -3416,7 +3410,7 @@ k     = 8.617333262e-5
 N     = Input_data['Atom_number']
 Tempt = Input_data['Temperature']
 # ########################################################################################################
-#* Log files 
+#* Log files ============================================================================================
 flog = open(input_path/'TISA.log','w')
 data_files = [f for f in os.listdir(input_path) if 'Constants_data' in f]
 log_files = [f for f in os.listdir(input_path) if 'TISA.log' in f]
@@ -3434,6 +3428,8 @@ else:
 CrossingProbabilitiesPlot = []
 # ########################################################################################################
 #* Part 1 ================================================================================================ 
+flog.write('Analysis seed: ' + str(Input_data['Seed']) + '\n')
+flog.write('\n')
 flog.write('            Starting TIS analysis\n')
 flog.write('============================================\n')
 flog.write('============================================\n')
@@ -3500,12 +3496,12 @@ dca, dcb                   = RETIS.get_detailed_uncertainties(kAB=mean_kAB1s,kBA
                                                             I4=mean_Probof1in1_1,dKAB=sem_kAB1s,dKBA=sem_kBA1s,dI1=sem_Probof0in0_1,dI2=sem_Probof0in1_1,
                                                             dI3=sem_Probof1in0_1,dI4=sem_Probof1in1_1)
 dPart1densities = [np.sqrt((mean_PDensity0_1[i]*dca)**2 + (mean_PDensity1_1[i]*dcb)**2 + (Cconstants['cA']*sem_PDensity0_1[i])**2 + (Cconstants['cB']*sem_PDensity1_1[i])**2) for i in range(len(mean_PDensity0_1))]
-# .Detailed balance constants and uncertainties for file.......................................
+# .Detailed balance constants and uncertainties for file.................................................
 a =  "%0.4f" % Cconstants['cA']
 b =  "%0.4f" % Cconstants['cB']
 sem_a_file = "%0.2e" % dca if RETIS.is_scientific_notation(dca) else "%0.ff" % dca
 sem_b_file = "%0.2e" % dcb if RETIS.is_scientific_notation(dcb) else "%0.ff" % dcb
-# .Combined density plot .............................................................
+# .Combined density plot ................................................................................
 Complete_interfaces, dx = np.linspace(system_l['In'],system_l['Fn'],system_l['N'], retstep=True)
 plt.plot(Complete_interfaces,Part1densities)
 plt.xlim(system_l['In'],system_l['Fn'])
@@ -3517,7 +3513,7 @@ plt.savefig(figures_path / namefig)
 plt.clf()
 plt.cla()
 plt.close()
-# .Combined and separated densities plot .............................................
+# .Combined and separated densities plot ...............................................................
 plt.errorbar(Complete_interfaces,Part1densities,yerr=dPart1densities,label='c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.6,alpha=0.65)
 plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yerr=sem_PDensity0_1,label='c$_A$AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.6,alpha=0.65)
 plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.6,alpha=0.65)
