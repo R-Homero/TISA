@@ -1889,7 +1889,8 @@ class RETIS:
         pDensity            /= Densitynormalization  
         pDensity             = pDensity[::-1] if Direction == False else pDensity 
         #* Flux
-        flux                 = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
+        # flux                 = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
+        flux                 = 1/(Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
         
         # * Select elements inside initial (A) and final (B) states, and area under the pDensity curve
         # Get index of the border interface of states A (B) and B (C). Then select elements of the probability density 
@@ -2655,7 +2656,7 @@ class RETIS:
                     Ensemble_array_i, Zs_i, lavrg_plus_i = EnsemblesZvalues(Interfaces=Interfaces,Paths=group,HistogramFrequencies=Histogramdf)
                     Ws_i = RETIS.Weights(Z_values=Zs_i,Prints=False)
                     CrossProb_i, *_ = RETIS.CrossingProbability(Ensembles=Ensemble_array_i,Interfaces=Interfaces,Weights=Ws_i,Embedded=True)
-                    flux_i = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(Lavrg_neg + lavrg_plus_i))
+                    flux_i = 1/(Input_data['Retis_Cycle']*Input_data['Timestep']*(Lavrg_neg + lavrg_plus_i))
         
                     RateCte_i = flux_i*CrossProb_i
                     All_CrossingProbabilities.append(CrossProb_i)
@@ -3767,9 +3768,8 @@ else:
 plt.xlim([system_l['In']+0.05,x_high_lim])
 #. Y-axis limits ------------------------------------------------------------------------------------------
 f_max = max(np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0))
-index_f_max = np.argmax(np.nan_to_num(Free_energy, nan=0.0, posinf=0.0, neginf=0.0))
-ymax = math.ceil(f_max*(k*Tempt))
-plt.ylim(0,0.5)
+ymax = 0.5 
+plt.ylim(0,ymax)
 #. Hatch and labels for stable states ---------------------------------------------------------------------
 if Input_data['StableStates'] == 'True':
     #? Hatch to fill stable states ------------------------------------------------------------------------
@@ -3783,15 +3783,15 @@ if Input_data['StableStates'] == 'True':
         #? Text box ---------------------------------------------------------------------------------------
         plt.text(Boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
 #. Plot the energy ---------------------------------------------------------------------------------------- 
-if Input_data['PlotType'] == 'Marker':
+if Input_data['PlotType'] == 'Marker' or Input_data['PlotType'] == 'marker' or Input_data['PlotType'] == 'MARKER':
     #? Default. Increase value of multiplo to remove points for better visibility of error bars
     multiplo              = 1
     Free_energy           = [Free_energy[i]*(k*Tempt) for i in range(len(Free_energy)) if i%multiplo == 0]
     error_Free_energy     = [error_Free_energy[i]*(k*Tempt) for i in range(len(error_Free_energy)) if i%multiplo == 0 ]
     Complete_interfaces   = [Complete_interfaces[i] for i in range(len(Complete_interfaces)) if i%multiplo == 0 ]
     plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='8',markersize=5)
-elif Input_data['PlotType'] == 'Line':
-    plt.errorbar(Complete_interfaces,Free_energy,yerr=error_Free_energy,elinewidth=0.96,alpha=0.96,ecolor='steelblue',color='b')
+elif Input_data['PlotType'] == 'Line' or Input_data['PlotType'] == 'line' or Input_data['PlotType'] == 'LINE':
+    plt.errorbar(Complete_interfaces,Free_energy*(k*Tempt),yerr=error_Free_energy*(k*Tempt),elinewidth=0.96,alpha=0.96,ecolor='steelblue',color='b',fmt='none')
 #. Save figure -------------------------------------------------------------------------------------------- 
 plt.tight_layout()
 plt.savefig(figures_path / fe_name)
