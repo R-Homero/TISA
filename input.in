@@ -3,6 +3,9 @@ SYSTEM CONFIGURATION
 Temperature = 400
 Atom_number = 7960
 Seed = 83291
+Timestep = 0.001
+Units = ns
+Retis_Cycle = 1000
  
 PATHS
 -------------------
