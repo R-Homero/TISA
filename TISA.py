@@ -1889,7 +1889,7 @@ class RETIS:
         pDensity            /= Densitynormalization  
         pDensity             = pDensity[::-1] if Direction == False else pDensity 
         #* Flux
-        flux                 = 1/(0.001*(l_avrg_minus + l_avrg_plus))
+        flux                 = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
         
         # * Select elements inside initial (A) and final (B) states, and area under the pDensity curve
         # Get index of the border interface of states A (B) and B (C). Then select elements of the probability density 
@@ -2655,7 +2655,8 @@ class RETIS:
                     Ensemble_array_i, Zs_i, lavrg_plus_i = EnsemblesZvalues(Interfaces=Interfaces,Paths=group,HistogramFrequencies=Histogramdf)
                     Ws_i = RETIS.Weights(Z_values=Zs_i,Prints=False)
                     CrossProb_i, *_ = RETIS.CrossingProbability(Ensembles=Ensemble_array_i,Interfaces=Interfaces,Weights=Ws_i,Embedded=True)
-                    flux_i = 1 /(1000*0.001*(Lavrg_neg + lavrg_plus_i))
+                    flux_i = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(Lavrg_neg + lavrg_plus_i))
+        
                     RateCte_i = flux_i*CrossProb_i
                     All_CrossingProbabilities.append(CrossProb_i)
                     All_RateConstants.append(RateCte_i)
@@ -3418,6 +3419,13 @@ else:
 k     = 8.617333262e-5
 N     = Input_data['Atom_number']
 Tempt = Input_data['Temperature']
+# ########################################################################################################
+if Input_data['Units'] == 'fs':
+    Unit_conversion = 0.001
+elif Input_data['Units'] == 'ps':
+    Unit_conversion = 1
+elif Input_data['Units'] == 'ns':
+    Unit_conversion = 1000
 # ########################################################################################################
 #* Log files ============================================================================================
 flog = open(input_path/'TISA.log','w')
