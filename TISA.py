@@ -3768,8 +3768,8 @@ plt.xlim([system_l['In']+0.05,x_high_lim])
 #. Y-axis limits ------------------------------------------------------------------------------------------
 f_max = max(np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0))
 index_f_max = np.argmax(np.nan_to_num(Free_energy, nan=0.0, posinf=0.0, neginf=0.0))
-ymax = math.ceil(f_max*(k*Tempt)+error_Free_energy[index_f_max]*(k*Tempt))
-plt.ylim(0,ymax)
+ymax = math.ceil(f_max*(k*Tempt))
+plt.ylim(0,0.5)
 #. Hatch and labels for stable states ---------------------------------------------------------------------
 if Input_data['StableStates'] == 'True':
     #? Hatch to fill stable states ------------------------------------------------------------------------
