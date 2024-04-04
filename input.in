@@ -2,29 +2,29 @@ SYSTEM CONFIGURATION
 --------------------
 Temperature = 400
 Atom_number = 7960
-Seed = 83291
-Timestep = 0.001
-Units = ns
+Seed 		= 83291
+Timestep 	= 0.001
+Units 		= ns
 Retis_Cycle = 1000
  
 PATHS
 -------------------
 ProcessAB = './VacancyCluster' 
 ProcessBC = './ClusterVoid'
-Figures =   '.'
+Figures	  = '.'
 
 PARAMETER SPACE
 -------------------
-Start =   0
-End =   0.5
+Start 	=   0
+End 	=   0.5
 N_inter =  1000
 
 INTERFACES BOUNDARIES
 --------------------
-B_A = 0.08
+B_A  = 0.08
 B_Bl = 0.11
 B_Bh = 0.20
-B_C = 0.30
+B_C  = 0.30
 
 OUTPUT
 -------------------
