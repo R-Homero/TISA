@@ -1990,6 +1990,15 @@ class RETIS:
         
         if 'StableStates' not in SystemInput_data.keys():
             SystemInput_data['StableStates'] = 'False'
+        
+        if 'Timestep' not in SystemInput_data.keys():
+            SystemInput_data['Timestep'] = 0.001
+        
+        if 'Cycle' not in SystemInput_data.keys():
+            SystemInput_data['Cycle'] = 1000
+
+        if 'Units' not in SystemInput_data.keys():
+            SystemInput_data['Units'] = 'ns'
 
         return SystemInput_data
 
