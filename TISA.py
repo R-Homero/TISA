@@ -1632,8 +1632,8 @@ class RETIS:
             flog.write('Prob of process in first state:   ' + str(pDensity_process[0][1])+ '\n')
             flog.write('Prob of process in second state:  ' + str(Process_data[str(i)+'_ProbSecondState'][0]) + '\n')  #pDensity_process[0][2])
             # * Calculate the mean values and the errors
-            avg_flux    = np.mean(Process_data[str(i)+'_Flux'])
-            sem_flux    = np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
+            avg_flux    = Unit_conversion*np.mean(Process_data[str(i)+'_Flux'])
+            sem_flux    = Unit_conversion*np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
             avg_rcte    = np.mean(Process_data[str(i)+'_Rconstants'])
             sem_rcte    = np.std(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
             avg_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])
@@ -1890,7 +1890,7 @@ class RETIS:
         pDensity             = pDensity[::-1] if Direction == False else pDensity 
         #* Flux
         # flux                 = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
-        flux                 = Unit_conversion/(Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
+        flux                 = 1/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
         
         # * Select elements inside initial (A) and final (B) states, and area under the pDensity curve
         # Get index of the border interface of states A (B) and B (C). Then select elements of the probability density 
@@ -2656,7 +2656,7 @@ class RETIS:
                     Ensemble_array_i, Zs_i, lavrg_plus_i = EnsemblesZvalues(Interfaces=Interfaces,Paths=group,HistogramFrequencies=Histogramdf)
                     Ws_i = RETIS.Weights(Z_values=Zs_i,Prints=False)
                     CrossProb_i, *_ = RETIS.CrossingProbability(Ensembles=Ensemble_array_i,Interfaces=Interfaces,Weights=Ws_i,Embedded=True)
-                    flux_i = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(Lavrg_neg + lavrg_plus_i))
+                    flux_i = 1/(Input_data['Retis_Cycle']*Input_data['Timestep']*(Lavrg_neg + lavrg_plus_i))
         
                     RateCte_i = flux_i*CrossProb_i
                     All_CrossingProbabilities.append(CrossProb_i)
