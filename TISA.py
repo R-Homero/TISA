@@ -2615,11 +2615,12 @@ flog.write('   cA:                            ' + str(Cconstants['cA']) + '\n')
 flog.write('   cB:                            ' + str(Cconstants['cB']) + '\n')
 flog.flush()
 
-datalog.write('=======================================================\n')
-datalog.write('Detailed balance constants\n')
-datalog.write('cA:                               ' + str(a) + " +/- "+ str(sem_a_file) +'\n')
-datalog.write('cB:                               ' + str(b) + " +/- "+ str(sem_b_file) + '\n')
-datalog.flush()
+if Input_data['Ptype'] == 'Complete':
+    datalog.write('=======================================================\n')
+    datalog.write('Detailed balance constants\n')
+    datalog.write('cA:                               ' + str(a) + " +/- "+ str(sem_a_file) +'\n')
+    datalog.write('cB:                               ' + str(b) + " +/- "+ str(sem_b_file) + '\n')
+    datalog.flush()
 # ########################################################################################################
 if Input_data['Ptype'] == 'Complete':
     datalog.write('\n')
@@ -2766,18 +2767,20 @@ else:
     Cconstants_final          = Cconstants
 # #########################################################################################################
 #* Final detailed balance constants
-datalog.write('\n')
-datalog.write('#######################################################\n')
-datalog.write('#######################################################\n')
-datalog.write('Final merge constants\n')
-datalog.write('If only AB process, final merge ctes == Part1 ctes\n')
-datalog.write('\n')
-datalog.flush()
+if Input_data['Ptype'] == 'Complete':
+    datalog.write('\n')
+    datalog.write('#######################################################\n')
+    datalog.write('#######################################################\n')
+    datalog.write('Final merge detailed balance constants\n')
+    datalog.write('\n')
+    datalog.flush()
+else:
+    datalog.write('=======================================================\n')
+    datalog.write('Detailed balance constants\n')
 af =  "%0.4f" % np.mean(Cconstants_final['cA']) if not RETIS.is_scientific_notation(np.mean(Cconstants_final['cA'])) else "%0.2e" % np.mean(Cconstants_final['cA'])
 bf =  "%0.4f" % np.mean(Cconstants_final['cB']) if not RETIS.is_scientific_notation(np.mean(Cconstants_final['cB'])) else "%0.2e" % np.mean(Cconstants_final['cB'])
 af_sem =  "%0.4f" % dca_final if not RETIS.is_scientific_notation(dca_final) else "%0.2e" % dca_final
 bf_sem =  "%0.4f" % dcb_final if not RETIS.is_scientific_notation(dcb_final) else "%0.2e" % dcb_final
-datalog.write('Detailed balance constants\n')
 datalog.write('cA:                               ' + str(af) + " +/- "+ str(af_sem) +'\n')
 datalog.write('cB:                               ' + str(bf) + " +/- "+ str(bf_sem) + '\n')
 datalog.flush() 
