@@ -1889,7 +1889,6 @@ class RETIS:
         pDensity            /= Densitynormalization  
         pDensity             = pDensity[::-1] if Direction == False else pDensity 
         #* Flux
-        # flux                 = Unit_conversion/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
         flux                 = 1/(Input_data['Retis_Cycle']*Input_data['Timestep']*(l_avrg_minus + l_avrg_plus))
         
         # * Select elements inside initial (A) and final (B) states, and area under the pDensity curve
@@ -3418,6 +3417,9 @@ elif Input_data['Flux_units'] == 'ps':
 elif Input_data['Flux_units'] == 'ns':
     Unit_conversion = 1000
 # ########################################################################################################
+re = Unit_conversion/Input_data['Retis_Cycle']
+print(re)
+exit()
 #* Log files ============================================================================================
 flog = open(input_path/'TISA.log','w')
 data_files = [f for f in os.listdir(input_path) if 'Constants_data' in f]
