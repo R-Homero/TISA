@@ -1641,12 +1641,12 @@ class RETIS:
             avg_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])
             sem_prob_b  = np.std(Process_data[str(i)+'_ProbSecondState'])/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
             # * File format for values
-            flux_file               = "%0.4f" % avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % avg_flux
+            flux_file               = "%0.4f" % Unit_conversion*avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % Unit_conversion*avg_flux
             CrossingProb_final_file = "%0.4f" % CrossingProb_final if not RETIS.is_scientific_notation(CrossingProb_final) else "%0.2e" % CrossingProb_final
             avg_rcte_file =  "%0.4f" % avg_rcte if not RETIS.is_scientific_notation(avg_rcte) else "%0.2e" % avg_rcte
             avg_prob_a_file = "%0.4f" % avg_prob_a if not RETIS.is_scientific_notation(avg_prob_a) else "%0.2e" % avg_prob_a
             avg_prob_b_file = "%0.4f" % avg_prob_b if not RETIS.is_scientific_notation(avg_prob_b) else "%0.2e" % avg_prob_b
-            sem_flux_file           = "%0.4f" % sem_flux if not RETIS.is_scientific_notation(sem_flux) else "%0.2e" % sem_flux
+            sem_flux_file           = "%0.4f" % Unit_conversion*sem_flux if not RETIS.is_scientific_notation(sem_flux) else "%0.2e" % Unit_conversion*sem_flux
             sem_crossProb_file    = "%0.4f" % CrossProb_error if not RETIS.is_scientific_notation(CrossProb_error) else "%0.2e" % CrossProb_error
             sem_rcte_file = "%0.2e" % sem_rcte
             sem_prob_a_file = "%0.2e" % sem_prob_a
@@ -2680,16 +2680,6 @@ class RETIS:
             Rconstant_final = 0
             Rconstant_error = 0
 
-        # title = 'Vacancy-cluster AB' if Part == 0 and Direction == True else 'Vacancy-cluster BA' if Part == 0 and Direction == False else 'Vacancy-cluster AB' if Part == 1 and Direction == True else 'Vacancy-cluster BA'
-        # print(title)
-        # print('(+) length:          ',lavrg_plus_i)
-        # print('(-) length:          ',Lavrg_neg)
-        # print('Rate constant:       ',Final_rate_constants[-1]*1000,'+/-',Final_sem[-1]*1000)
-        # # print('Flux:                ',flux_i,'ps^-1')
-        # print('Flux:                ',flux_i*1000,'ns^-1')
-        # print('Crossing probability:',CrossProb_i)
-        # print('-------------------------------')
-        
         if plot_desition == True:
             #? Plot parameters --------------------------------------------------------------------------------- 
             paths = range(1,len(Final_rate_constants)+1)
