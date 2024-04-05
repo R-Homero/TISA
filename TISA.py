@@ -1998,8 +1998,8 @@ class RETIS:
         if 'Retis_Cycle' not in SystemInput_data.keys():
             SystemInput_data['Retis_Cycle'] = 1000
 
-        if 'Units' not in SystemInput_data.keys():
-            SystemInput_data['Units'] = 'ns'
+        if 'Flux_units' not in SystemInput_data.keys():
+            SystemInput_data['Flux_units'] = 'ns'
 
         return SystemInput_data
 
@@ -3411,11 +3411,11 @@ k     = 8.617333262e-5
 N     = Input_data['Atom_number']
 Tempt = Input_data['Temperature']
 # ########################################################################################################
-if Input_data['Units'] == 'fs':
+if Input_data['Flux_units'] == 'fs':
     Unit_conversion = 0.001
-elif Input_data['Units'] == 'ps':
+elif Input_data['Flux_units'] == 'ps':
     Unit_conversion = 1
-elif Input_data['Units'] == 'ns':
+elif Input_data['Flux_units'] == 'ns':
     Unit_conversion = 1000
 # ########################################################################################################
 #* Log files ============================================================================================
