@@ -1646,7 +1646,7 @@ class RETIS:
             avg_rcte_file =  "%0.4f" % avg_rcte if not RETIS.is_scientific_notation(avg_rcte) else "%0.2e" % avg_rcte
             avg_prob_a_file = "%0.4f" % avg_prob_a if not RETIS.is_scientific_notation(avg_prob_a) else "%0.2e" % avg_prob_a
             avg_prob_b_file = "%0.4f" % avg_prob_b if not RETIS.is_scientific_notation(avg_prob_b) else "%0.2e" % avg_prob_b
-            sem_flux_file           = "%0.4f" % Unit_conversion*sem_flux if not RETIS.is_scientific_notation(sem_flux) else "%0.2e" % Unit_conversion*sem_flux
+            sem_flux_file           = "%0.4f" % sem_flux if not RETIS.is_scientific_notation(sem_flux) else "%0.2e" % sem_flux
             sem_crossProb_file    = "%0.4f" % CrossProb_error if not RETIS.is_scientific_notation(CrossProb_error) else "%0.2e" % CrossProb_error
             sem_rcte_file = "%0.2e" % sem_rcte
             sem_prob_a_file = "%0.2e" % sem_prob_a
