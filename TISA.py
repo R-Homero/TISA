@@ -2551,8 +2551,8 @@ PDensity0_1  = Process1_data['0_ProbDensity']
 PDensity1_1  = Process1_data['1_ProbDensity']
 # ? Get the average value and the corresponding error to obtain the probaility of the process
 # .Averages .........................................................................
-mean_kAB1s = np.mean(kAB1s)
-mean_kBA1s = np.mean(kBA1s)
+mean_kAB1s = Unit_conversion*np.mean(kAB1s)
+mean_kBA1s = Unit_conversion*np.mean(kBA1s)
 mean_Probof0in0_1 = np.mean(Probof0in0_1) 
 mean_Probof0in1_1 = np.mean(Probof0in1_1)
 mean_Probof1in0_1 = np.mean(Probof1in0_1)
@@ -2560,8 +2560,8 @@ mean_Probof1in1_1 = np.mean(Probof1in1_1)
 mean_PDensity0_1 = [np.mean(np.array(PDensity0_1)[:,i]) for i in range(np.array(PDensity0_1).shape[1])]
 mean_PDensity1_1 = [np.mean(np.array(PDensity1_1)[:,i]) for i in range(np.array(PDensity1_1).shape[1])]
 # .Standard errors ...................................................................
-sem_kAB1s = np.std(kAB1s)/np.sqrt(len(kAB1s))
-sem_kBA1s = np.std(kBA1s)/np.sqrt(len(kBA1s))
+sem_kAB1s = Unit_conversion*np.std(kAB1s)/np.sqrt(len(kAB1s))
+sem_kBA1s = Unit_conversion*np.std(kBA1s)/np.sqrt(len(kBA1s))
 sem_Probof0in0_1 = np.std(Probof0in0_1)/np.sqrt(len(Probof0in0_1))
 sem_Probof0in1_1 = np.std(Probof0in1_1)/np.sqrt(len(Probof0in1_1))
 sem_Probof1in0_1 = np.std(Probof1in0_1)/np.sqrt(len(Probof1in0_1))
@@ -2663,8 +2663,8 @@ if Input_data['Ptype'] == 'Complete':
     PDensity1_2  = Process2_data['1_ProbDensity']
     # ? Get the average value and the corresponding error to obtain the probaility of the process
     # .Averages .........................................................................
-    mean_kAB2s = np.mean(kAB2s)
-    mean_kBA2s = np.mean(kBA2s)
+    mean_kAB2s = Unit_conversion*np.mean(kAB2s)
+    mean_kBA2s = Unit_conversion*np.mean(kBA2s)
     mean_Probof0in0_2 = np.mean(Probof0in0_2)
     mean_Probof0in1_2 = np.mean(Probof0in1_2)
     mean_Probof1in0_2 = np.mean(Probof1in0_2)
@@ -2672,8 +2672,8 @@ if Input_data['Ptype'] == 'Complete':
     mean_PDensity0_2 = [np.mean(np.array(PDensity0_2)[:,i]) for i in range(np.array(PDensity0_2).shape[1])]
     mean_PDensity1_2 = [np.mean(np.array(PDensity1_2)[:,i]) for i in range(np.array(PDensity1_2).shape[1])]
     # .Standard errors ...................................................................
-    sem_kAB2s = np.std(kAB2s)/np.sqrt(len(kAB2s))
-    sem_kBA2s = np.std(kBA2s)/np.sqrt(len(kBA2s))
+    sem_kAB2s = Unit_conversion*np.std(kAB2s)/np.sqrt(len(kAB2s))
+    sem_kBA2s = Unit_conversion*np.std(kBA2s)/np.sqrt(len(kBA2s))
     sem_Probof0in0_2 = np.std(Probof0in0_2)/np.sqrt(len(Probof0in0_2))
     sem_Probof0in1_2 = np.std(Probof0in1_2)/np.sqrt(len(Probof0in1_2))
     sem_Probof1in0_2 = np.std(Probof1in0_2)/np.sqrt(len(Probof1in0_2))
