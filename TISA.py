@@ -1632,8 +1632,8 @@ class RETIS:
             flog.write('Prob of process in first state:   ' + str(pDensity_process[0][1])+ '\n')
             flog.write('Prob of process in second state:  ' + str(Process_data[str(i)+'_ProbSecondState'][0]) + '\n')  #pDensity_process[0][2])
             # * Calculate the mean values and the errors
-            avg_flux    = np.mean(Process_data[str(i)+'_Flux'])
-            sem_flux    = np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
+            avg_flux    = Unit_conversion*np.mean(Process_data[str(i)+'_Flux'])
+            sem_flux    = Unit_conversion*np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
             avg_rcte    = np.mean(Process_data[str(i)+'_Rconstants'])
             sem_rcte    = np.std(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
             avg_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])
@@ -1641,7 +1641,7 @@ class RETIS:
             avg_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])
             sem_prob_b  = np.std(Process_data[str(i)+'_ProbSecondState'])/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
             # * File format for values
-            flux_file               = "%0.4f" % Unit_conversion*avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % Unit_conversion*avg_flux
+            flux_file               = "%0.4f" % avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % avg_flux
             CrossingProb_final_file = "%0.4f" % CrossingProb_final if not RETIS.is_scientific_notation(CrossingProb_final) else "%0.2e" % CrossingProb_final
             avg_rcte_file =  "%0.4f" % avg_rcte if not RETIS.is_scientific_notation(avg_rcte) else "%0.2e" % avg_rcte
             avg_prob_a_file = "%0.4f" % avg_prob_a if not RETIS.is_scientific_notation(avg_prob_a) else "%0.2e" % avg_prob_a
