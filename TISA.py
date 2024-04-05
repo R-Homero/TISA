@@ -1270,8 +1270,8 @@ class RETIS:
             # * Calculate the mean values and the errors
             avg_flux    = Unit_conversion*np.mean(Process_data[str(i)+'_Flux'])
             sem_flux    = Unit_conversion*np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
-            avg_rcte    = np.mean(Process_data[str(i)+'_Rconstants'])
-            sem_rcte    = np.std(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
+            avg_rcte    = Unit_conversion*np.mean(Process_data[str(i)+'_Rconstants'])
+            sem_rcte    = Unit_conversion*np.std(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
             avg_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])
             sem_prob_a  = np.std(Process_data[str(i)+'_ProbFirstState'])/np.sqrt(len(Process_data[str(i)+'_ProbFirstState'])) 
             avg_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])
