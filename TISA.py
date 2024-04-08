@@ -2765,6 +2765,8 @@ else:
     final_density_collections = Part1densities
     dfinal_densities          = dPart1densities
     Cconstants_final          = Cconstants
+    dca_final                 = dca
+    dcb_final                 = dcb 
 # #########################################################################################################
 #* Final detailed balance constants
 if Input_data['Ptype'] == 'Complete':
