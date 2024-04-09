@@ -2475,6 +2475,7 @@ np.random.seed(Input_data['Seed'])
 figures_path = Input_data['Figures']
 figures_path = pathlib.Path(figures_path)
 print(figures_path)
+exit()
 if not pathlib.Path(figures_path / 'ACF').exists():
     subprocess.run(["mkdir",figures_path/'ACF/'])
 plt.style.use(Tisa_path/'Figures.mplstyle')
@@ -2805,7 +2806,7 @@ tot_rcte_err = "%0.4f" % err_final if not RETIS.is_scientific_notation(err_final
 
 datalog.write('Rate constant AB                  ' + str(rcte_AB_f) + " +/- " + str(AB_rcte_err) +'\n')
 datalog.write('Rate constant BA                  ' + str(rcte_BA_f) + " +/- " + str(BA_rcte_err) +'\n')
-datalog.write('Total rate constant                ' + str(rcte_tot_f) + " +/- " + str(tot_rcte_err) +'\n')
+datalog.write('Total rate constant               ' + str(rcte_tot_f) + " +/- " + str(tot_rcte_err) +'\n')
 datalog.write('cA:                               ' + str(af) + " +/- "+ str(af_sem) +'\n')
 datalog.write('cB:                               ' + str(bf) + " +/- "+ str(bf_sem) + '\n')
 datalog.flush() 
