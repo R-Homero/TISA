@@ -2469,6 +2469,7 @@ np.random.seed(Input_data['Seed'])
 # .Figures output directory .............................................................................
 figures_path = Input_data['Figures']
 figures_path = pathlib.Path(figures_path)
+print(figures_path)
 if not pathlib.Path(figures_path / 'ACF').exists():
     subprocess.run(["mkdir",figures_path/'ACF/'])
 plt.style.use(Tisa_path/'Figures.mplstyle')
