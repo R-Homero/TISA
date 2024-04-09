@@ -1622,10 +1622,8 @@ class RETIS:
             if not pathlib.Path(path / 'Figures').exists():
                 subprocess.run(["mkdir",path_fig])
         elif SystemInput_data['Figures'] != '.':
-            path_fig                    = path 
-            SystemInput_data['Figures'] = path_fig
-            if not pathlib.Path(path).exists():
-                subprocess.run(["mkdir",path_fig])
+            if not pathlib.Path(SystemInput_data['Figures']).exists():
+                subprocess.run(["mkdir",SystemInput_data['Figures']])
 
         if 'PlotType' not in SystemInput_data.keys():
             SystemInput_data['PlotType'] = 'Marker'
