@@ -2799,7 +2799,6 @@ BA_rcte_err = "%0.4f" % error_kBA2final if not RETIS.is_scientific_notation(erro
 err_final = np.sqrt(error_kAB2final**2 + error_kBA2final**2)
 tot_rcte_err = "%0.4f" % err_final if not RETIS.is_scientific_notation(err_final) else "%0.2e" % (err_final) 
 
-datalog.write('')
 datalog.write('Rate constant AB                  ' + str(rcte_AB_f) + " +/- " + str(AB_rcte_err) +'\n')
 datalog.write('Rate constant BA                  ' + str(rcte_BA_f) + " +/- " + str(BA_rcte_err) +'\n')
 datalog.write('Total rate constant                ' + str(rcte_tot_f) + " +/- " + str(tot_rcte_err) +'\n')
