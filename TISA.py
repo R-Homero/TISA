@@ -2474,13 +2474,8 @@ np.random.seed(Input_data['Seed'])
 # .Figures output directory .............................................................................
 figures_path = Input_data['Figures']
 figures_path = pathlib.Path(figures_path)
-print(figures_path)
-plt.plot([0,2,3,4],[1,2,3,4])
-plt.savefig(figures_path/'test.pdf')
-exit()
 if not pathlib.Path(figures_path / 'ACF').exists():
     subprocess.run(["mkdir",figures_path/'ACF/'])
-plt.style.use(Tisa_path/'Figures.mplstyle')
 
 # .Define system limits and boundaries for simulation ...................................................
 system_l    = {'In':Input_data['Start'],'Fn':Input_data['End'],'N':Input_data['N_inter']}
