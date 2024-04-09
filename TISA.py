@@ -1592,6 +1592,7 @@ class RETIS:
         #? Find the input file and read it 
         input_file  = [str(f) for f in os.listdir(path) if '.in' in f or 'in.' in f]
         input_file  = input_file[0]
+        path        = pathlib.Path(path)
         in_file     = path / input_file
         lines_input = open(in_file,'r').readlines()
         
