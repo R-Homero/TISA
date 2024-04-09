@@ -2475,6 +2475,8 @@ np.random.seed(Input_data['Seed'])
 figures_path = Input_data['Figures']
 figures_path = pathlib.Path(figures_path)
 print(figures_path)
+plt.plot([0,2,3,4],[1,2,3,4])
+plt.savefig(figures_path/'test.pdf')
 exit()
 if not pathlib.Path(figures_path / 'ACF').exists():
     subprocess.run(["mkdir",figures_path/'ACF/'])
