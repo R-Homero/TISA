@@ -2789,8 +2789,20 @@ else:
     datalog.write('Detailed balance constants\n')
 af =  "%0.4f" % np.mean(Cconstants_final['cA']) if not RETIS.is_scientific_notation(np.mean(Cconstants_final['cA'])) else "%0.2e" % np.mean(Cconstants_final['cA'])
 bf =  "%0.4f" % np.mean(Cconstants_final['cB']) if not RETIS.is_scientific_notation(np.mean(Cconstants_final['cB'])) else "%0.2e" % np.mean(Cconstants_final['cB'])
+rcte_AB_f  = "%0.4f" % kAB_final if not RETIS.is_scientific_notation(kAB_final) else "%0.2e" % kAB_final
+rcte_BA_f  = "%0.4f" % kBA_final if not RETIS.is_scientific_notation(kBA_final) else "%0.2e" % kBA_final
+rcte_tot_f = "%0.4f" % (kAB_final + kBA_final) if not RETIS.is_scientific_notation(kAB_final + kBA_final) else "%0.2e" % (kAB_final + kBA_final)
 af_sem =  "%0.4f" % dca_final if not RETIS.is_scientific_notation(dca_final) else "%0.2e" % dca_final
 bf_sem =  "%0.4f" % dcb_final if not RETIS.is_scientific_notation(dcb_final) else "%0.2e" % dcb_final
+AB_rcte_err = "%0.4f" % error_kAB2final if not RETIS.is_scientific_notation(error_kAB2final) else "%0.2e" % error_kAB2final
+BA_rcte_err = "%0.4f" % error_kBA2final if not RETIS.is_scientific_notation(error_kBA2final) else "%0.2e" % error_kBA2final
+err_final = np.sqrt(error_kAB2final**2 + error_kBA2final**2)
+tot_rcte_err = "%0.4f" % err_final if not RETIS.is_scientific_notation(err_final) else "%0.2e" % (err_final) 
+
+datalog.write('')
+datalog.write('Rate constant AB                  ' + str(rcte_AB_f) + " +/- " + str(AB_rcte_err) +'\n')
+datalog.write('Rate constant BA                  ' + str(rcte_BA_f) + " +/- " + str(BA_rcte_err) +'\n')
+datalog.write('Total rate constant                ' + str(rcte_tot_f) + " +/- " + str(tot_rcte_err) +'\n')
 datalog.write('cA:                               ' + str(af) + " +/- "+ str(af_sem) +'\n')
 datalog.write('cB:                               ' + str(bf) + " +/- "+ str(bf_sem) + '\n')
 datalog.flush() 
