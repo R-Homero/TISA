@@ -2775,6 +2775,10 @@ else:
     Cconstants_final          = Cconstants
     dca_final                 = dca
     dcb_final                 = dcb 
+    kAB_final                 = mean_kAB1s
+    kBA_final                 = mean_kBA1s
+    error_kAB2final           = sem_kAB1s
+    error_kBA2final           = sem_kBA1s
 # #########################################################################################################
 #* Final detailed balance constants
 if Input_data['Ptype'] == 'Complete':
