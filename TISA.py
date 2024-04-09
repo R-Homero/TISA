@@ -1622,6 +1622,8 @@ class RETIS:
             if not pathlib.Path(path / 'Figures').exists():
                 subprocess.run(["mkdir",path_fig])
         elif SystemInput_data['Figures'] != '.':
+            path_fig                    = pathlib.Path(SystemInput_data['Figures'])
+            SystemInput_data['Figures'] = path_fig / 'Figures/'
             if not pathlib.Path(SystemInput_data['Figures']).exists():
                 subprocess.run(["mkdir",SystemInput_data['Figures']])
 
