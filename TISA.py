@@ -1720,7 +1720,7 @@ class RETIS:
             Probs /= sum(Probs)
             Complete_init_trajectories = [[i,j] for i,j in zip(Trajectories,Probs)]
             # ! change to 300 cycles
-            Ensemble_groups = RETIS.BootstrapCollections(Complete_init_trajectories,Cycles=100)
+            Ensemble_groups = RETIS.BootstrapCollections(Complete_init_trajectories,Cycles=10)
             Bootstrap_constants_dict     = {}
             Bootstrap_probabilities_dict = {}
             for i,group_i in enumerate(Ensemble_groups.values()):
