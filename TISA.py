@@ -2714,8 +2714,8 @@ if Input_data['Ptype'] == 'Complete':
     plt.cla()
     plt.close()
     # .Combined and separated densities plot .............................................
-    plt.errorbar(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),yerr=sem_PDensity0_2,label='c$_B$BC. c$_B$ = ' + str(a2) fmt='--',elinewidth=0.9,alpha=0.75)
-    plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2) fmt='--',elinewidth=0.9,alpha=0.75)
+    plt.errorbar(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),yerr=sem_PDensity0_2,label='c$_B$BC. c$_B$ = ' + str(a2), fmt='--',elinewidth=0.9,alpha=0.75)
+    plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2), fmt='--',elinewidth=0.9,alpha=0.75)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max([max(Part2densities),max(mean_PDensity0_2),max(mean_PDensity1_2)]))
     plt.xlabel('Order parameter')
