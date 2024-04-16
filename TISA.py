@@ -1269,13 +1269,13 @@ class RETIS:
             flog.write('Prob of process in second state:  ' + str(Process_data[str(i)+'_ProbSecondState'][0]) + '\n')  #pDensity_process[0][2])
             # * Calculate the mean values and the errors
             avg_flux    = Unit_conversion*np.mean(Process_data[str(i)+'_Flux'])
-            sem_flux    = Unit_conversion*np.std(Process_data[str(i)+'_Flux'])/np.sqrt(len(Process_data[str(i)+'_Flux']))
+            sem_flux    = Unit_conversion*np.std(Process_data[str(i)+'_Flux'])          #/np.sqrt(len(Process_data[str(i)+'_Flux']))
             avg_rcte    = Unit_conversion*np.mean(Process_data[str(i)+'_Rconstants'])
-            sem_rcte    = Unit_conversion*np.std(Process_data[str(i)+'_Rconstants'])/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
+            sem_rcte    = Unit_conversion*np.std(Process_data[str(i)+'_Rconstants'])    #/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
             avg_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])
-            sem_prob_a  = np.std(Process_data[str(i)+'_ProbFirstState'])/np.sqrt(len(Process_data[str(i)+'_ProbFirstState'])) 
+            sem_prob_a  = np.std(Process_data[str(i)+'_ProbFirstState'])                #/np.sqrt(len(Process_data[str(i)+'_ProbFirstState'])) 
             avg_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])
-            sem_prob_b  = np.std(Process_data[str(i)+'_ProbSecondState'])/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
+            sem_prob_b  = np.std(Process_data[str(i)+'_ProbSecondState'])               #/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
             # * File format for values
             flux_file               = "%0.4f" % avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % avg_flux
             CrossingProb_final_file = "%0.4f" % CrossingProb_final if not RETIS.is_scientific_notation(CrossingProb_final) else "%0.2e" % CrossingProb_final
@@ -2566,16 +2566,16 @@ mean_Probof1in1_1 = np.mean(Probof1in1_1)
 mean_PDensity0_1 = [np.mean(np.array(PDensity0_1)[:,i]) for i in range(np.array(PDensity0_1).shape[1])]
 mean_PDensity1_1 = [np.mean(np.array(PDensity1_1)[:,i]) for i in range(np.array(PDensity1_1).shape[1])]
 # .Standard errors ...................................................................
-sem_kAB1s = Unit_conversion*np.std(kAB1s)/np.sqrt(len(kAB1s))
-sem_kBA1s = Unit_conversion*np.std(kBA1s)/np.sqrt(len(kBA1s))
-sem_Probof0in0_1 = np.std(Probof0in0_1)/np.sqrt(len(Probof0in0_1))
-sem_Probof0in1_1 = np.std(Probof0in1_1)/np.sqrt(len(Probof0in1_1))
-sem_Probof1in0_1 = np.std(Probof1in0_1)/np.sqrt(len(Probof1in0_1))
-sem_Probof1in1_1 = np.std(Probof1in1_1)/np.sqrt(len(Probof1in1_1))
+sem_kAB1s = Unit_conversion*np.std(kAB1s)   #/np.sqrt(len(kAB1s))
+sem_kBA1s = Unit_conversion*np.std(kBA1s)   #/np.sqrt(len(kBA1s))
+sem_Probof0in0_1 = np.std(Probof0in0_1)     #/np.sqrt(len(Probof0in0_1))
+sem_Probof0in1_1 = np.std(Probof0in1_1)     #/np.sqrt(len(Probof0in1_1))
+sem_Probof1in0_1 = np.std(Probof1in0_1)     #/np.sqrt(len(Probof1in0_1))
+sem_Probof1in1_1 = np.std(Probof1in1_1)     #/np.sqrt(len(Probof1in1_1))
 arr_pd01 = np.array(PDensity0_1)
 arr_pd11 = np.array(PDensity1_1)
-sem_PDensity0_1 = np.std(arr_pd01,axis=0)/np.sqrt(len(PDensity0_1))
-sem_PDensity1_1 = np.std(arr_pd11,axis=0)/np.sqrt(len(PDensity1_1))
+sem_PDensity0_1 = np.std(arr_pd01,axis=0)   #/np.sqrt(len(PDensity0_1))
+sem_PDensity1_1 = np.std(arr_pd11,axis=0)   #/np.sqrt(len(PDensity1_1))
 #? Probability of process--------------------------------------------------------------------------------
 Part1densities, Cconstants = RETIS.DetailedBalance(C1=mean_kAB1s,C2=mean_kBA1s,P11=mean_Probof0in0_1,P12=mean_Probof0in1_1,P21=mean_Probof1in0_1,
                                     P22=mean_Probof1in1_1,Pd0=mean_PDensity0_1,Pd1=mean_PDensity1_1)
@@ -2679,16 +2679,16 @@ if Input_data['Ptype'] == 'Complete':
     mean_PDensity0_2 = [np.mean(np.array(PDensity0_2)[:,i]) for i in range(np.array(PDensity0_2).shape[1])]
     mean_PDensity1_2 = [np.mean(np.array(PDensity1_2)[:,i]) for i in range(np.array(PDensity1_2).shape[1])]
     # .Standard errors ...................................................................
-    sem_kAB2s = Unit_conversion*np.std(kAB2s)/np.sqrt(len(kAB2s))
-    sem_kBA2s = Unit_conversion*np.std(kBA2s)/np.sqrt(len(kBA2s))
-    sem_Probof0in0_2 = np.std(Probof0in0_2)/np.sqrt(len(Probof0in0_2))
-    sem_Probof0in1_2 = np.std(Probof0in1_2)/np.sqrt(len(Probof0in1_2))
-    sem_Probof1in0_2 = np.std(Probof1in0_2)/np.sqrt(len(Probof1in0_2))
-    sem_Probof1in1_2 = np.std(Probof1in1_2)/np.sqrt(len(Probof1in1_2))
+    sem_kAB2s = Unit_conversion*np.std(kAB2s)   #/np.sqrt(len(kAB2s))
+    sem_kBA2s = Unit_conversion*np.std(kBA2s)   #/np.sqrt(len(kBA2s))
+    sem_Probof0in0_2 = np.std(Probof0in0_2)     #/np.sqrt(len(Probof0in0_2))
+    sem_Probof0in1_2 = np.std(Probof0in1_2)     #/np.sqrt(len(Probof0in1_2))
+    sem_Probof1in0_2 = np.std(Probof1in0_2)     #/np.sqrt(len(Probof1in0_2))
+    sem_Probof1in1_2 = np.std(Probof1in1_2)     #/np.sqrt(len(Probof1in1_2))
     arr_pd02 = np.array(PDensity0_2)
     arr_pd12 = np.array(PDensity1_2)
-    sem_PDensity0_2 = np.std(arr_pd02,axis=0)/np.sqrt(len(PDensity0_2))
-    sem_PDensity1_2 = np.std(arr_pd12,axis=0)/np.sqrt(len(PDensity1_2))
+    sem_PDensity0_2 = np.std(arr_pd02,axis=0)   #/np.sqrt(len(PDensity0_2))
+    sem_PDensity1_2 = np.std(arr_pd12,axis=0)   #/np.sqrt(len(PDensity1_2))
     #? Probability of process--------------------------------------------------------------------------------
     Part2densities, Cconstants2 = RETIS.DetailedBalance(C1=mean_kAB2s,C2=mean_kBA2s,P11=mean_Probof0in0_2,P12=mean_Probof0in1_2,P21=mean_Probof1in0_2,
                                         P22=mean_Probof1in1_2,Pd0=mean_PDensity0_2,Pd1=mean_PDensity1_2)
