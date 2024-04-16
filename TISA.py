@@ -2879,7 +2879,7 @@ if Input_data['PlotType'] == 'Marker' or Input_data['PlotType'] == 'marker' or I
     Free_energy           = [Free_energy[i]*(k*Tempt) for i in range(len(Free_energy)) if i%multiplo == 0]
     error_Free_energy     = [error_Free_energy[i]*(k*Tempt) for i in range(len(error_Free_energy)) if i%multiplo == 0 ]
     Complete_interfaces   = [Complete_interfaces[i] for i in range(len(Complete_interfaces)) if i%multiplo == 0 ]
-    plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.96,ecolor='#006BA4',marker='8',markersize=5)
+    plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.75,marker='8',fillstyle='none')
 elif Input_data['PlotType'] == 'Line' or Input_data['PlotType'] == 'line' or Input_data['PlotType'] == 'LINE':
     plt.errorbar(Complete_interfaces,Free_energy*(k*Tempt),yerr=error_Free_energy*(k*Tempt),elinewidth=0.96,alpha=0.96,ecolor='steelblue',color='b',fmt='none')
 #. Save figure -------------------------------------------------------------------------------------------- 
