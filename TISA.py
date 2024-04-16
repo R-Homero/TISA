@@ -2476,6 +2476,7 @@ figures_path = Input_data['Figures']
 figures_path = pathlib.Path(figures_path)
 if not pathlib.Path(figures_path / 'ACF').exists():
     subprocess.run(["mkdir",figures_path/'ACF/'])
+plt.style.use(Tisa_path/'Figures.mplstyle')
 
 # .Define system limits and boundaries for simulation ...................................................
 system_l    = {'In':Input_data['Start'],'Fn':Input_data['End'],'N':Input_data['N_inter']}
