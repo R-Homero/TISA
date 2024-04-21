@@ -1313,7 +1313,7 @@ class RETIS:
                 Fhigh_p    = ACFlagplot[0][1][replica][1]
                 fwd_xrange = range(1,len(Facf_i)+1)
                 if not all(vals == 0 for vals in Facf_i):
-                    plt.plot(fwd_xrange,Facf_i,'C0',label='Forward')
+                    plt.plot(fwd_xrange,Facf_i,'C0',label='Forward',markersize=3)
                     if isinstance(Flow_p, np.floating):
                         Flow_p  = len(Facf_i)*[Flow_p]
                         Fhigh_p = len(Facf_i)*[Fhigh_p]
@@ -1326,7 +1326,7 @@ class RETIS:
                 Bhigh_p    = ACFlagplot[1][1][replica][1]
                 bwd_xrange = range(1,len(Bacf_i)+1)
                 if not all(vals == 0 for vals in Bacf_i):
-                    plt.plot(bwd_xrange,Bacf_i,color='C1',label='Backward')
+                    plt.plot(bwd_xrange,Bacf_i,color='C1',label='Backward',markersize=3)
                     if isinstance(Blow_p, np.floating):
                         Blow_p  = len(Bacf_i)*[Blow_p]
                         Bhigh_p = len(Bacf_i)*[Bhigh_p]
@@ -2602,9 +2602,9 @@ plt.clf()
 plt.cla()
 plt.close()
 # .Combined and separated densities plot ...............................................................
-plt.errorbar(Complete_interfaces,Part1densities,yerr=dPart1densities,label='c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.9,alpha=0.75)
-plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yerr=sem_PDensity0_1,label='c$_A$AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.9,alpha=0.75)
-plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.9,alpha=0.75)
+plt.errorbar(Complete_interfaces,Part1densities,yerr=dPart1densities,label='c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.75,alpha=0.9)
+plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yerr=sem_PDensity0_1,label='c$_A$AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.75,alpha=0.9)
+plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.75,alpha=0.9)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(([max(Part1densities),max(mean_PDensity0_1),max(mean_PDensity1_1)])))
 plt.xlabel('Order parameter')
@@ -2704,7 +2704,7 @@ if Input_data['Ptype'] == 'Complete':
     sem_b2_file = "%0.2e" % dcb2 if RETIS.is_scientific_notation(dcb2) else "%0.ff" % dcb2
     plt.plot(Complete_interfaces,Part2densities, label = 'c$_B$BC + c$_C$CB')
     # .Combined density plot .............................................................
-    plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='--',elinewidth=0.9,alpha=0.75)
+    plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='--',elinewidth=0.75,alpha=0.9)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max(Part2densities))
     plt.xlabel('Order parameter')
@@ -2715,8 +2715,8 @@ if Input_data['Ptype'] == 'Complete':
     plt.cla()
     plt.close()
     # .Combined and separated densities plot .............................................
-    plt.errorbar(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),yerr=sem_PDensity0_2,label='c$_B$BC. c$_B$ = ' + str(a2), fmt='--',elinewidth=0.9,alpha=0.75)
-    plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2), fmt='--',elinewidth=0.9,alpha=0.75)
+    plt.errorbar(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),yerr=sem_PDensity0_2,label='c$_B$BC. c$_B$ = ' + str(a2), fmt='--',elinewidth=0.75,alpha=0.9)
+    plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2), fmt='--',elinewidth=0.75,alpha=0.9)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max([max(Part2densities),max(mean_PDensity0_2),max(mean_PDensity1_2)]))
     plt.xlabel('Order parameter')
@@ -2821,7 +2821,7 @@ plt.clf()
 plt.cla()
 plt.close()
 #? Mean-density plot --------------------------------------------------------------------------------------
-plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='--',elinewidth=0.96,alpha=0.65,marker='^',fillstyle='none',markersize=5)
+plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='--',elinewidth=0.75,alpha=0.9,marker='^',fillstyle='none',markersize=5)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(final_density_collections))
 plt.xlabel('Order parameter')
@@ -2879,9 +2879,9 @@ if Input_data['PlotType'] == 'Marker' or Input_data['PlotType'] == 'marker' or I
     Free_energy           = [Free_energy[i]*(k*Tempt) for i in range(len(Free_energy)) if i%multiplo == 0]
     error_Free_energy     = [error_Free_energy[i]*(k*Tempt) for i in range(len(error_Free_energy)) if i%multiplo == 0 ]
     Complete_interfaces   = [Complete_interfaces[i] for i in range(len(Complete_interfaces)) if i%multiplo == 0 ]
-    plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.6,marker='8',fillstyle='none')
+    plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.75,alpha=0.9,marker='8',fillstyle='none')
 elif Input_data['PlotType'] == 'Line' or Input_data['PlotType'] == 'line' or Input_data['PlotType'] == 'LINE':
-    plt.errorbar(Complete_interfaces,Free_energy*(k*Tempt),yerr=error_Free_energy*(k*Tempt),elinewidth=0.96,alpha=0.96,ecolor='steelblue',color='b',fmt='none')
+    plt.errorbar(Complete_interfaces,Free_energy*(k*Tempt),yerr=error_Free_energy*(k*Tempt),elinewidth=0.75,alpha=0.9,ecolor='steelblue',color='b',fmt='none')
 #. Save figure -------------------------------------------------------------------------------------------- 
 plt.tight_layout()
 plt.savefig(figures_path / fe_name)
