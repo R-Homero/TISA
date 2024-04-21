@@ -372,7 +372,7 @@ class RETIS:
             loc_name = 'lower left' if Direction == True else 'lower right'
         elif Part == 1 or Part == True:
             name = str(Temp) + 'K_Forward_B&C_process' if Direction == True else str(Temp) + 'K_Backward_B&C_process'
-            loc_name = 'lower right' if Direction == True else 'lower left'
+            loc_name = 'lower left' if Direction == True else 'lower right'
         
         #? Plot format
         plt.xlim(min(lims),max(lims))
