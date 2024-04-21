@@ -2821,7 +2821,7 @@ plt.clf()
 plt.cla()
 plt.close()
 #? Mean-density plot --------------------------------------------------------------------------------------
-plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='--',elinewidth=0.75,alpha=0.9,marker='^',fillstyle='none',markersize=5)
+plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='',elinewidth=0.65,alpha=0.9,marker='^',fillstyle='none',markersize=5)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(final_density_collections))
 plt.xlabel('Order parameter')
