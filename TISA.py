@@ -2602,9 +2602,9 @@ plt.clf()
 plt.cla()
 plt.close()
 # .Combined and separated densities plot ...............................................................
-plt.errorbar(Complete_interfaces,Part1densities,yerr=dPart1densities,label='c$_A$AB + c$_B$BA', fmt='--',elinewidth=0.3,alpha=0.97)
-plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yerr=sem_PDensity0_1,label='c$_A$AB. c$_A$ = ' + str(a), fmt='--',elinewidth=0.3,alpha=0.97)
-plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='--',elinewidth=0.3,alpha=0.97)
+plt.errorbar(Complete_interfaces,Part1densities,yerr=dPart1densities,label='c$_A$AB + c$_B$BA', fmt='',elinewidth=0.3,alpha=0.97,marker='^',fillstyle='none',markersize=3)
+plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yerr=sem_PDensity0_1,label='c$_A$AB. c$_A$ = ' + str(a), fmt='',elinewidth=0.3,alpha=0.97,marker='d',fillstyle='none',markersize=3)
+plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='',elinewidth=0.3,alpha=0.97,marker='o',fillstyle='none',markersize=3)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(([max(Part1densities),max(mean_PDensity0_1),max(mean_PDensity1_1)])))
 plt.xlabel('Order parameter')
@@ -2704,7 +2704,7 @@ if Input_data['Ptype'] == 'Complete':
     sem_b2_file = "%0.2e" % dcb2 if RETIS.is_scientific_notation(dcb2) else "%0.ff" % dcb2
     plt.plot(Complete_interfaces,Part2densities, label = 'c$_B$BC + c$_C$CB')
     # .Combined density plot .............................................................
-    plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='--',elinewidth=0.3,alpha=0.97)
+    plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='',elinewidth=0.3,alpha=0.97,marker='^',fillstyle='none',markersize=3)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max(Part2densities))
     plt.xlabel('Order parameter')
@@ -2715,8 +2715,9 @@ if Input_data['Ptype'] == 'Complete':
     plt.cla()
     plt.close()
     # .Combined and separated densities plot .............................................
-    plt.errorbar(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),yerr=sem_PDensity0_2,label='c$_B$BC. c$_B$ = ' + str(a2), fmt='--',elinewidth=0.3,alpha=0.97)
-    plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2), fmt='--',elinewidth=0.3,alpha=0.97)
+    plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='',elinewidth=0.3,alpha=0.97,marker='^',fillstyle='none',markersize=3)
+    plt.errorbar(Complete_interfaces,Cconstants2['cA']*np.array(mean_PDensity0_2),yerr=sem_PDensity0_2,label='c$_B$BC. c$_B$ = ' + str(a2), fmt='',elinewidth=0.3,alpha=0.97,marker='d',fillstyle='none',markersize=3)
+    plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2), fmt='',elinewidth=0.3,alpha=0.97,marker='0',fillstyle='none',markersize=3)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max([max(Part2densities),max(mean_PDensity0_2),max(mean_PDensity1_2)]))
     plt.xlabel('Order parameter')
