@@ -1396,7 +1396,7 @@ class RETIS:
         name = name + '.pdf'
 
         plt.xlim(system_l['In'],system_l['Fn'])
-        plt.xlabel('Order parameter')
+        plt.xlabel('Progression parameter ($\lambda$)')
 
         plt.ylim(0,max([max(PD0_1),max(PD1_1)])*1.1)
         plt.ylabel('DOS')
@@ -2594,7 +2594,7 @@ Complete_interfaces, dx = np.linspace(system_l['In'],system_l['Fn'],system_l['N'
 plt.plot(Complete_interfaces,Part1densities)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(Part1densities))
-plt.xlabel('Order parameter')
+plt.xlabel('Progression parameter ($\lambda$)')
 plt.ylabel('DoS')
 namefig = str(Tempt) + '_CombinedDensityofStates_A&B_process.pdf'
 plt.savefig(figures_path / namefig)
@@ -2607,7 +2607,7 @@ plt.errorbar(Complete_interfaces,Cconstants['cA']*np.array(mean_PDensity0_1),yer
 plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yerr=sem_PDensity1_1,label='c$_B$BA. c$_B$ = ' + str(b), fmt='',elinewidth=0.3,alpha=0.97,marker='o',fillstyle='none',markersize=3)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(([max(Part1densities),max(mean_PDensity0_1),max(mean_PDensity1_1)])))
-plt.xlabel('Order parameter')
+plt.xlabel('Progression parameter ($\lambda$)')
 plt.ylabel('DoS')
 plt.legend()
 namefig = str(Tempt) + '_CombinedDensityofStates_A&B_process_allCurves.pdf'
@@ -2707,7 +2707,7 @@ if Input_data['Ptype'] == 'Complete':
     plt.errorbar(Complete_interfaces,Part2densities,yerr=dPart2densities,label= 'c$_B$BC + c$_C$CB', fmt='',elinewidth=0.3,alpha=0.97,marker='^',fillstyle='none',markersize=3)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max(Part2densities))
-    plt.xlabel('Order parameter')
+    plt.xlabel('Progression parameter ($\lambda$)')
     plt.ylabel('DoS')
     namefig = str(Tempt) + '_CombinedDensityofStates_B&C_process.pdf'
     plt.savefig(figures_path / namefig)
@@ -2720,7 +2720,7 @@ if Input_data['Ptype'] == 'Complete':
     plt.errorbar(Complete_interfaces,Cconstants2['cB']*np.array(mean_PDensity1_2),yerr=sem_PDensity1_2,label='c$_C$CB. c$_C$ = ' + str(b2), fmt='',elinewidth=0.3,alpha=0.97,marker='o',fillstyle='none',markersize=3)
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max([max(Part2densities),max(mean_PDensity0_2),max(mean_PDensity1_2)]))
-    plt.xlabel('Order parameter')
+    plt.xlabel('Progression parameter ($\lambda$)')
     plt.ylabel('DoS')
     plt.legend()
     namefig = str(Tempt) + '_CombinedDensityofStates_B&C_process_allCurves.pdf'
@@ -2825,7 +2825,7 @@ plt.close()
 plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='',elinewidth=0.3,alpha=0.97,marker='^',fillstyle='none',markersize=3)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(final_density_collections))
-plt.xlabel('Order parameter')
+plt.xlabel('Progression parameter ($\lambda$)')
 plt.ylabel('DoS')
 namefig = str(Tempt) + '_AverageDensityofStates_complete_process.pdf'
 plt.savefig(figures_path / namefig)
