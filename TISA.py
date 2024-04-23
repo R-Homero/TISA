@@ -2824,7 +2824,7 @@ plt.close()
 #? Mean-density plot --------------------------------------------------------------------------------------
 plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densities, fmt='',elinewidth=0.3,alpha=0.97,marker='^',fillstyle='none',markersize=3)
 plt.xlim(system_l['In'],system_l['Fn'])
-plt.ylim(0,max(final_density_collections))
+plt.ylim(0,max(final_density_collections)+max(dfinal_densities))
 plt.xlabel('Progression parameter ($\lambda$)')
 plt.ylabel('DoS')
 namefig = str(Tempt) + '_AverageDensityofStates_complete_process.pdf'
