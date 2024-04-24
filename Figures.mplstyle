@@ -11,19 +11,19 @@ patch.facecolor: 	C0
 font.family:        monospace
 axes.titlesize:     15
 hatch.linewidth:    0.7
-axes.linewidth:     1.9
+axes.linewidth:     0.7
 axes.labelsize:     12
 
 #? x-axis ---------------------------------------------
 xtick.major.size:   6
-xtick.major.width:  0.5
+xtick.major.width:  0.7
 xtick.top:          True 
 xtick.labelsize:    11
 xtick.direction:    in
 
 #? y-axis ---------------------------------------------
 ytick.major.size:   6
-ytick.major.width:  0.5
+ytick.major.width:  0.7
 ytick.right:        True
 ytick.labelsize:    11
 ytick.direction:    in
