@@ -1399,7 +1399,7 @@ class RETIS:
         plt.xlabel('Progression parameter ($\lambda$)')
 
         plt.ylim(0,max([max(PD0_1),max(PD1_1)])*1.1)
-        plt.ylabel('DOS')
+        plt.ylabel('Probability density of states')
 
         plt.legend()
         plt.tight_layout()
@@ -2595,7 +2595,7 @@ plt.plot(Complete_interfaces,Part1densities)
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(Part1densities))
 plt.xlabel('Progression parameter ($\lambda$)')
-plt.ylabel('DoS')
+plt.ylabel('Probability density of states')
 namefig = str(Tempt) + '_CombinedDensityofStates_A&B_process.pdf'
 plt.savefig(figures_path / namefig)
 plt.clf()
@@ -2608,7 +2608,7 @@ plt.errorbar(Complete_interfaces,Cconstants['cB']*np.array(mean_PDensity1_1),yer
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(([max(Part1densities),max(mean_PDensity0_1),max(mean_PDensity1_1)])))
 plt.xlabel('Progression parameter ($\lambda$)')
-plt.ylabel('DoS')
+plt.ylabel('Probability density of states')
 plt.legend()
 namefig = str(Tempt) + '_CombinedDensityofStates_A&B_process_allCurves.pdf'
 plt.savefig(figures_path / namefig)
@@ -2708,7 +2708,7 @@ if Input_data['Ptype'] == 'Complete':
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max(Part2densities))
     plt.xlabel('Progression parameter ($\lambda$)')
-    plt.ylabel('DoS')
+    plt.ylabel('Probability density of states')
     namefig = str(Tempt) + '_CombinedDensityofStates_B&C_process.pdf'
     plt.savefig(figures_path / namefig)
     plt.clf()
@@ -2721,7 +2721,7 @@ if Input_data['Ptype'] == 'Complete':
     plt.xlim(system_l['In'],system_l['Fn'])
     plt.ylim(0,max([max(Part2densities),max(mean_PDensity0_2),max(mean_PDensity1_2)]))
     plt.xlabel('Progression parameter ($\lambda$)')
-    plt.ylabel('DoS')
+    plt.ylabel('Probability density of states')
     plt.legend()
     namefig = str(Tempt) + '_CombinedDensityofStates_B&C_process_allCurves.pdf'
     plt.savefig(figures_path / namefig)
@@ -2826,7 +2826,7 @@ plt.errorbar(Complete_interfaces,final_density_collections, yerr = dfinal_densit
 plt.xlim(system_l['In'],system_l['Fn'])
 plt.ylim(0,max(final_density_collections)+max(dfinal_densities))
 plt.xlabel('Progression parameter ($\lambda$)')
-plt.ylabel('DoS')
+plt.ylabel('Probability density of states')
 namefig = str(Tempt) + '_AverageDensityofStates_complete_process.pdf'
 plt.savefig(figures_path / namefig)
 plt.clf()
