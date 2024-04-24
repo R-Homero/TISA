@@ -16,14 +16,14 @@ axes.labelsize:     12
 
 #? x-axis ---------------------------------------------
 xtick.major.size:   6
-xtick.major.width:  0.7
+xtick.major.width:  1.2
 xtick.top:          True 
 xtick.labelsize:    11
 xtick.direction:    in
 
 #? y-axis ---------------------------------------------
 ytick.major.size:   6
-ytick.major.width:  0.7
+ytick.major.width:  1.2
 ytick.right:        True
 ytick.labelsize:    11
 ytick.direction:    in
