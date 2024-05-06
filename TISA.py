@@ -2262,7 +2262,7 @@ class RETIS:
 
         # ############################################################################
         Confidence_interval = kwargs.get('Confidence',0.95)
-        Confidence_points   = kwargs.get('ConfidencePts',2)
+        Confidence_points   = kwargs.get('ConfidencePts',5)
         hist_bins           = kwargs.get('hist_bins',100)
         Part                = State[0] 
         Direction           = State[1] 
@@ -2356,22 +2356,22 @@ class RETIS:
                     else:
                         low_limit = ci_values[0]
                         up_limit  = ci_values[1]
-                    if low_limit <= corv_value <= up_limit:
+                    if low_limit <= corv_value <= up_limit and lag <= 0.1:
                         LAG                = lag
                         confidence_values += 1
                         if confidence_values == Confidence_points:
                             break
                 if LAG == 0:
-                    Treshold     = 0.1                                          #? Arbitrarily selected limit
+                    Treshold     = 0.9                                          #? Arbitrarily selected limit
                     ACF_original = np.array(ACF_original)
                     if not np.isnan(ACF_original).all():
                         manual_value = np.where(ACF_original <= Treshold)[0] 
                         if len(manual_value) > 1:
                             LAG = manual_value[1]                               #? Second element also chosen arbitrarily
                         else:
-                            LAG = 3
+                            LAG = 20
                     else: 
-                        LAG = 3                                                 #? Super arbitrarly selected limit
+                        LAG = 20                                                 #? Super arbitrarly selected limit
                     # print(LAG)
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
