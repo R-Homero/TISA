@@ -2372,7 +2372,6 @@ class RETIS:
                             LAG = 20
                     else: 
                         LAG = 20                                                 #? Super arbitrarly selected limit
-                    # print(LAG)
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
                 Lag_elements = values[0::LAG]                                   #? Select every n-paths
