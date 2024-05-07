@@ -2359,6 +2359,7 @@ class RETIS:
                     if low_limit <= corv_value <= up_limit and lag <= 0.1:
                         LAG                = lag
                         confidence_values += 1
+                        print(LAG,confidence_values)
                         if confidence_values == Confidence_points:
                             break
                 if LAG == 0:
