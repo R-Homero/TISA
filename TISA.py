@@ -2262,7 +2262,7 @@ class RETIS:
 
         # ############################################################################
         Confidence_interval = kwargs.get('Confidence',0.95)
-        Confidence_points   = kwargs.get('ConfidencePts',3)
+        Confidence_points   = kwargs.get('ConfidencePts',20)
         hist_bins           = kwargs.get('hist_bins',100)
         Part                = State[0] 
         Direction           = State[1] 
@@ -2369,9 +2369,9 @@ class RETIS:
                         if len(manual_value) >= Confidence_points+1:
                             LAG = manual_value[Confidence_points-1]                               #? Second element also chosen arbitrarily
                         else:
-                            LAG = 8
+                            LAG = 20
                     else: 
-                        LAG = 8                                                 #? Super arbitrarly selected limit
+                        LAG = 20                                                 #? Super arbitrarly selected limit
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
                 Lag_elements = values[0::LAG]                                   #? Select every n-paths
