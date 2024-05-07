@@ -2348,7 +2348,7 @@ class RETIS:
                 #? Select lag value to be within confidence interval
                 LAG               = 0
                 confidence_values = 0
-                Treshold          = 0.15
+                Treshold          = 0.1
 
                 for lag,corv_value in enumerate(ACF_original):
                     if len(ci_values.shape) > 1:
