@@ -2262,7 +2262,7 @@ class RETIS:
 
         # ############################################################################
         Confidence_interval = kwargs.get('Confidence',0.95)
-        Confidence_points   = kwargs.get('ConfidencePts',15)
+        Confidence_points   = kwargs.get('ConfidencePts',12)
         hist_bins           = kwargs.get('hist_bins',100)
         Part                = State[0] 
         Direction           = State[1] 
