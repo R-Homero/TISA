@@ -2362,6 +2362,8 @@ class RETIS:
                         print(LAG,confidence_values)
                         if confidence_values == Confidence_points:
                             break
+                print(LAG,len(confidence_values))
+                exit()
                 if LAG == 0:
                     Treshold     = 0.9                                          #? Arbitrarily selected limit
                     ACF_original = np.array(ACF_original)
