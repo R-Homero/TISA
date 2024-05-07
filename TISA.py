@@ -2262,7 +2262,7 @@ class RETIS:
 
         # ############################################################################
         Confidence_interval = kwargs.get('Confidence',0.95)
-        Confidence_points   = kwargs.get('ConfidencePts',5)
+        Confidence_points   = kwargs.get('ConfidencePts',3)
         hist_bins           = kwargs.get('hist_bins',100)
         Part                = State[0] 
         Direction           = State[1] 
@@ -2348,6 +2348,7 @@ class RETIS:
                 #? Select lag value to be within confidence interval
                 LAG               = 0
                 confidence_values = 0
+                Treshold          = 0.15
 
                 for lag,corv_value in enumerate(ACF_original):
                     if len(ci_values.shape) > 1:
@@ -2356,25 +2357,21 @@ class RETIS:
                     else:
                         low_limit = ci_values[0]
                         up_limit  = ci_values[1]
-                    if low_limit <= corv_value <= up_limit and lag <= 0.1:
+                    if low_limit <= corv_value <= up_limit and corv_value <= Treshold:
                         LAG                = lag
                         confidence_values += 1
-                        print(LAG,confidence_values)
                         if confidence_values == Confidence_points:
                             break
-                print(LAG,len(confidence_values))
-                exit()
                 if LAG == 0:
-                    Treshold     = 0.9                                          #? Arbitrarily selected limit
                     ACF_original = np.array(ACF_original)
                     if not np.isnan(ACF_original).all():
                         manual_value = np.where(ACF_original <= Treshold)[0] 
-                        if len(manual_value) > 1:
-                            LAG = manual_value[4]                               #? Second element also chosen arbitrarily
+                        if len(manual_value) >= Confidence_points+1:
+                            LAG = manual_value[Confidence_points-1]                               #? Second element also chosen arbitrarily
                         else:
-                            LAG = 20
+                            LAG = 8
                     else: 
-                        LAG = 20                                                 #? Super arbitrarly selected limit
+                        LAG = 8                                                 #? Super arbitrarly selected limit
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
                 Lag_elements = values[0::LAG]                                   #? Select every n-paths
@@ -2382,6 +2379,7 @@ class RETIS:
                     Uncorrelated_basis.append(np.vstack(Lag_elements))
                 else:
                     Uncorrelated_paths.append(np.vstack(Lag_elements))
+        flog.flush()
         Uncorrelated_basis       = np.vstack(Uncorrelated_basis)
         Uncorrelated_basis[:,4] /= sum(Uncorrelated_basis[:,4])
         Uncorrelated_basis       = Uncorrelated_basis[:,[1,4]]
