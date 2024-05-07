@@ -2368,7 +2368,7 @@ class RETIS:
                     if not np.isnan(ACF_original).all():
                         manual_value = np.where(ACF_original <= Treshold)[0] 
                         if len(manual_value) > 1:
-                            LAG = manual_value[1]                               #? Second element also chosen arbitrarily
+                            LAG = manual_value[4]                               #? Second element also chosen arbitrarily
                         else:
                             LAG = 20
                     else: 
