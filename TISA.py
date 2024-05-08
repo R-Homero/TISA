@@ -906,7 +906,7 @@ class RETIS:
         CrossinPaths: ArrayLike
                 Array with number of crossing times per order parameter for all accepted paths. First column
                 has maximum order parameter as an identifier.
-        CrossinProb: float
+        CrossingProb: float
                 Crossing probability to reach second stable state.
         InterfacesData: dict
                 Dictionary with global information of the process. Keys arguments are of type:
@@ -956,9 +956,6 @@ class RETIS:
             lavrg_plus = LengthData['lenmin']
             lavrg_minus = LengthData['lenplus']
             pDensity_values = {}
-            # print('All paths keys:',len(Allpaths.keys()))
-            # print('Crossing probability keys:',np.shape(CrossingPaths))
-            # print('-----------------')
             for key in Allpaths.keys():
                 pD_i = RETIS.probDen_and_Constants(CrossingPaths=CrossingPaths,Allpaths=Allpaths[key],States=StatesData,
                                             len_minus=lavrg_minus,len_plus=lavrg_plus,CrossProb=CrossingProb[key],InterfacesData=InterfacesData)
@@ -1205,28 +1202,45 @@ class RETIS:
             if missing_groups > 0:
                 flog.write('---------------------------------------------------------------\n')
                 flog.write('WARNING: Invalid bootstrap groups found in CrossingProbability.\n')
-                flog.write('  ' + str(missing_groups)+ ' groups removed.\n')
-                flog.write('    attempting to recalculate.\n')
+                flog.write('  ' + str(missing_groups)+ ' groups removed. Attempting to recalculate\n')
                 flog.flush()
-                fill_groups =  RETIS.BootstrapCollections(vd)
-                new_ensembles_groups = [fill_groups[key][:,0] for key in fill_groups.keys()]
-                for la,new_i in enumerate(new_ensembles_groups):
-                    indeces                       = [int(i) for i in new_i]
-                    traj_i                        = Newpaths[indeces]
-                    Ensembles_i                   = RETIS.DoEnsembles(Energydf=Histograma[1],Trajectories=traj_i,Interfaces=interfaces)
-                    ws_i                          = RETIS.Weights(Z_values=Ensembles_i[2],Prints=False)
-                    Output_i = RETIS.CrossingProbability(Ensembles=Ensembles_i[1],Interfaces=interfaces,Weights=ws_i,PerEnsemble=True,Break_decision=True)
-                    if Output_i:
-                        CrossingProb_i = Output_i[0] 
-                        SeparatedValues_i = Output_i[1] 
-                        Cross_final_list.append(CrossingProb_i)
-                        Values_p_ensemble.append(SeparatedValues_i)
-                        if len(Cross_final_list) == len(paths_groups.keys()):
-                            flog.write('    Group number has been succesfully completed.\n')
-                            flog.write('---------------------------------------------------------------\n')
-                            break
-                    if not Output_i:
-                        pass
+                attempts = 1
+                while len(Cross_final_list) != len(paths_groups.keys()):
+                    fill_groups               =  RETIS.BootstrapCollections(vd,Cycles=2000)
+                    fill_groups.pop(list(fill_groups.keys())[0])                                        #? Remove first key since its original data
+                    fill_groups               = {key-1: value for key, value in fill_groups.items()}    #? Adjust keys to start at zero
+                    new_ensembles_groups      = [fill_groups[key][:,0] for key in fill_groups.keys()]
+                    for new_i in new_ensembles_groups:
+                        indeces               = [int(i) for i in new_i]
+                        traj_i                = Newpaths[indeces]
+                        Ensembles_i           = RETIS.DoEnsembles(Energydf=Histograma[1],Trajectories=traj_i,Interfaces=interfaces)
+                        ws_i                  = RETIS.Weights(Z_values=Ensembles_i[2],Prints=False)
+                        Output_i              = RETIS.CrossingProbability(Ensembles=Ensembles_i[1],Interfaces=interfaces,Weights=ws_i,PerEnsemble=True,Break_decision=True)
+                        if Output_i:
+                            CrossingProb_i    = Output_i[0] 
+                            SeparatedValues_i = Output_i[1] 
+                            Cross_final_list.append(CrossingProb_i)
+                            Values_p_ensemble.append(SeparatedValues_i)
+                            if len(Cross_final_list) == len(paths_groups.keys()):
+                                flog.write('  Group number has been succesfully completed.\n')
+                                flog.write('---------------------------------------------------------------\n')
+                                flog.flush()
+                                break
+                        if not Output_i:
+                            pass
+                    if len(Cross_final_list) != len(paths_groups.keys()):
+                        flog.write('    attempt #' + str(attempts) + ' failed. Trying again ...\n')
+                        flog.flush()
+                    attempts += 1
+                    if attempts > 10:
+                        flog.write('---------------------------------------------------------------\n')
+                        flog.write('Maximum number of attempts reached.\n')
+                        flog.write('ERROR: Bootstrap groups could not be completed.\n')
+                        flog.write('Stopping calculation.\n')
+                        flog.write('---------------------------------------------------------------\n')
+                        flog.flush()
+                        flog.close()
+                        exit()
             Values_p_ensemble = np.array(Values_p_ensemble)
             #. Average values .............................................................
             CrossingProb_final = np.mean(Cross_final_list)
