@@ -2350,28 +2350,38 @@ class RETIS:
                 confidence_values = 0
                 Treshold          = 0.1
 
-                for lag,corv_value in enumerate(ACF_original):
-                    if len(ci_values.shape) > 1:
-                        low_limit = ci_values[0][lag]
-                        up_limit  = ci_values[1][lag]
-                    else:
-                        low_limit = ci_values[0]
-                        up_limit  = ci_values[1]
-                    if low_limit <= corv_value <= up_limit and corv_value <= Treshold:
-                        LAG                = lag
-                        confidence_values += 1
-                        if confidence_values == Confidence_points:
-                            break
-                if LAG == 0:
-                    ACF_original = np.array(ACF_original)
-                    if not np.isnan(ACF_original).all():
-                        manual_value = np.where(ACF_original <= Treshold)[0] 
-                        if len(manual_value) >= Confidence_points+1:
-                            LAG = manual_value[Confidence_points-1]                               #? Second element also chosen arbitrarily
-                        else:
-                            LAG = Confidence_points
-                    else: 
-                        LAG = Confidence_points                                                 #? Super arbitrarly selected limit
+                # for lag,corv_value in enumerate(ACF_original):
+                #     if len(ci_values.shape) > 1:
+                #         low_limit = ci_values[0][lag]
+                #         up_limit  = ci_values[1][lag]
+                #     else:
+                #         low_limit = ci_values[0]
+                #         up_limit  = ci_values[1]
+                #     if low_limit <= corv_value <= up_limit and corv_value <= Treshold:
+                #         LAG                = lag
+                #         confidence_values += 1
+                #         if confidence_values == Confidence_points:
+                #             break
+                # if LAG == 0:
+                #     ACF_original = np.array(ACF_original)
+                #     if not np.isnan(ACF_original).all():
+                #         manual_value = np.where(ACF_original <= Treshold)[0] 
+                #         if len(manual_value) >= Confidence_points+1:
+                #             LAG = manual_value[Confidence_points-1]                               #? Second element also chosen arbitrarily
+                #         else:
+                #             LAG = Confidence_points
+                #     else: 
+                #         LAG = Confidence_points                                                 #? Super arbitrarly selected limit
+                # !
+                treshold_index = np.where(ACF_original <= Treshold)[0]
+                acc_limits_low = ci_values[0][treshold_index]
+                acc_limits_up  = ci_values[1][treshold_index]
+                acf_vals = ACF_original[treshold_index]
+                unncorrelated = acf_vals[ acf_vals <= acc_limits_up & acf_vals >= acc_limits_low]
+                print('Unncorrelated paths:',len(unncorrelated), 'from',len(acf_vals))
+                print(type(unncorrelated))
+                exit
+                # !
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
                 Lag_elements = values[0::LAG]                                   #? Select every n-paths
