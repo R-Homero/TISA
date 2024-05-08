@@ -2373,7 +2373,7 @@ class RETIS:
                 #     else: 
                 #         LAG = Confidence_points                                                 #? Super arbitrarly selected limit
                 # !
-                treshold_index = np.where(ACF_original <= Treshold)[0]
+                treshold_index = np.where(ACF_original <= [Treshold]*len(ACF_original))[0]
                 acc_limits_low = ci_values[0][treshold_index]
                 acc_limits_up  = ci_values[1][treshold_index]
                 acf_vals = ACF_original[treshold_index]
