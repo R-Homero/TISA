@@ -956,6 +956,9 @@ class RETIS:
             lavrg_plus = LengthData['lenmin']
             lavrg_minus = LengthData['lenplus']
             pDensity_values = {}
+            # print('All paths keys:',len(Allpaths.keys()))
+            # print('Crossing probability keys:',np.shape(CrossingPaths))
+            # print('-----------------')
             for key in Allpaths.keys():
                 pD_i = RETIS.probDen_and_Constants(CrossingPaths=CrossingPaths,Allpaths=Allpaths[key],States=StatesData,
                                             len_minus=lavrg_minus,len_plus=lavrg_plus,CrossProb=CrossingProb[key],InterfacesData=InterfacesData)
@@ -1501,7 +1504,6 @@ class RETIS:
 
         l_avrg_plus        = len_minus
         l_avrg_minus       = len_plus
-        
         # Iterate over all accepted paths and not the CrossingPaths array becase the former was created with the 
         # replacement condition for rejected paths, while the latter only contains the information for the accepted.
         # This also accounts for the improbable case of 100% accepted paths. In that case len(Allpaths) == len(CrossingPaths) 
@@ -2382,14 +2384,13 @@ class RETIS:
                     if acc_limits_low[i] <= acf_vals[i] <= acc_limits_up[i]:
                         uncorr_index.append(np.where(ACF_original == acf_vals[i])[0][0])
                         uncorrelated.append(acf_vals[i]) 
-                print('  replica ' + str(key))
-                print('    Correlated paths:',len(Orders_replica))
-                print('Unncorrelated paths:',len(uncorrelated), 'from',len(ACF_original))
-                print(' ')
-                print([(i,j) for i,j in zip(uncorr_index,uncorrelated)])
+                # print('  replica ' + str(key))
+                # print('    Correlated paths:',len(Orders_replica))
+                # print('Unncorrelated paths:',len(uncorrelated), 'from',len(ACF_original))
+                # print(' ')
+                # print([(i,j) for i,j in zip(uncorr_index,uncorrelated)])
                 if len(uncorrelated) == 0:
                     LAG = math.ceil(len(ACF_original)/3)
-                    print('LAG',LAG)
                 else:
                     LAG = next((i for i, j in zip(uncorr_index, uncorrelated) if np.abs(j) < 0.01), None)
                     if LAG == None:
@@ -2400,7 +2401,6 @@ class RETIS:
                             LAG = uncorr_index[0]
                         else:
                             elements_sel = [ [i, j] for i,j in zip(uncorr_index, uncorrelated) if j < 0.01]
-                            print(len(elements_sel))
                             if len(elements_sel) != 0:
                                 elements_sel = np.array(elements_sel)
                                 if not any(elements_sel[:,0] > 10):
@@ -2412,8 +2412,6 @@ class RETIS:
                             else:
                                 uncorrelated = [np.abs(i) for i in uncorrelated]
                                 LAG = uncorr_index[uncorrelated.index(min(uncorrelated))]
-                    print('LAG',LAG)
-                print('---------------------------------')
                 #! ----------------------------------------------------------------------------------------------------------------
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
