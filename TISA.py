@@ -2363,9 +2363,11 @@ class RETIS:
 
                 #? Select lag value to be within confidence interval
                 LAG               = 0
-                confidence_values = 0
-                Treshold          = 0.03
+                Treshold          = 0.2
+                Treshold_2        = 0.2
 
+                #! ----------------------------------------------------------------------------------------------------------------
+                # confidence_values = 0
                 # for lag,corv_value in enumerate(ACF_original):
                 #     if len(ci_values.shape) > 1:
                 #         low_limit = ci_values[0][lag]
@@ -2398,15 +2400,10 @@ class RETIS:
                     if acc_limits_low[i] <= acf_vals[i] <= acc_limits_up[i]:
                         uncorr_index.append(np.where(ACF_original == acf_vals[i])[0][0])
                         uncorrelated.append(acf_vals[i]) 
-                # print('  replica ' + str(key))
-                # print('    Correlated paths:',len(Orders_replica))
-                # print('Unncorrelated paths:',len(uncorrelated), 'from',len(ACF_original))
-                # print(' ')
-                # print([(i,j) for i,j in zip(uncorr_index,uncorrelated)])
                 if len(uncorrelated) == 0:
                     LAG = math.ceil(len(ACF_original)/3)
                 else:
-                    LAG = next((i for i, j in zip(uncorr_index, uncorrelated) if np.abs(j) < 0.01), None)
+                    LAG = next((i for i, j in zip(uncorr_index, uncorrelated) if np.abs(j) < Treshold_2), None)
                     if LAG == None:
                         uncorrelated = [np.abs(i) for i in uncorrelated]
                         LAG = uncorr_index[uncorrelated.index(min(uncorrelated))]
@@ -2414,7 +2411,7 @@ class RETIS:
                         if len(uncorrelated) == 1:
                             LAG = uncorr_index[0]
                         else:
-                            elements_sel = [ [i, j] for i,j in zip(uncorr_index, uncorrelated) if j < 0.01]
+                            elements_sel = [ [i, j] for i,j in zip(uncorr_index, uncorrelated) if np.abs(j) < Treshold_2]
                             if len(elements_sel) != 0:
                                 elements_sel = np.array(elements_sel)
                                 if not any(elements_sel[:,0] > 10):
