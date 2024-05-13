@@ -955,12 +955,14 @@ class RETIS:
         elif type == 'Bootstrap':
             lavrg_minus = LengthData['lenmin']
             lavrg_plus = LengthData['lenplus']
-            # if not isinstance(lavrg_plus,dict):
-            #     lavrg_plus = {key:value for key,value in enumerate(lavrg_plus)}
+            if not isinstance(lavrg_plus,dict):
+                if isinstance(lavrg_plus,float):
+                    lavrg_plus = [lavrg_plus]*len(Allpaths)
+                lavrg_plus = {key:value for key,value in enumerate(lavrg_plus)}
             pDensity_values = {}
             for key in Allpaths.keys():
                 pD_i = RETIS.probDen_and_Constants(CrossingPaths=CrossingPaths,Allpaths=Allpaths[key],States=StatesData,
-                                            len_minus=lavrg_minus,len_plus=lavrg_plus,CrossProb=CrossingProb[key],InterfacesData=InterfacesData)
+                                            len_minus=lavrg_minus,len_plus=lavrg_plus[key],CrossProb=CrossingProb[key],InterfacesData=InterfacesData)
                 pDensity_values[key] = pD_i
             pDensity_values = dict(sorted(pDensity_values.items()))
             flog.write('-- Bootstrap collection of probability densities created --\n')
