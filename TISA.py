@@ -948,13 +948,15 @@ class RETIS:
             type = 'Bootstrap'
         # --------------------------
         if   type == 'original':
-            lavrg_plus = LengthData['lenmin']
-            lavrg_minus = LengthData['lenplus']
+            lavrg_minus = LengthData['lenmin']
+            lavrg_plus = LengthData['lenplus']
             pDensity_values = RETIS.probDen_and_Constants(CrossingPaths=CrossingPaths,Allpaths=Allpaths,States=StatesData,
                                                     len_minus=lavrg_minus,len_plus=lavrg_plus,InterfacesData=InterfacesData,CrossProb=CrossingProb)
         elif type == 'Bootstrap':
-            lavrg_plus = LengthData['lenmin']
-            lavrg_minus = LengthData['lenplus']
+            lavrg_minus = LengthData['lenmin']
+            lavrg_plus = LengthData['lenplus']
+            # if not isinstance(lavrg_plus,dict):
+            #     lavrg_plus = {key:value for key,value in enumerate(lavrg_plus)}
             pDensity_values = {}
             for key in Allpaths.keys():
                 pD_i = RETIS.probDen_and_Constants(CrossingPaths=CrossingPaths,Allpaths=Allpaths[key],States=StatesData,
@@ -1182,7 +1184,6 @@ class RETIS:
             probs_bootstrap =  np.array(Newpaths[:,4]/sum(Newpaths[:,4]))
             vd = np.array([[int(i),j] for i,j in enumerate(probs_bootstrap)])
             paths_groups =  RETIS.BootstrapCollections(vd)
-            len(paths_groups.keys())
             new_ensembles_groups = [paths_groups[key][:,0] for key in paths_groups.keys()]
             Cross_final_list, Values_p_ensemble = [], []
             missing_groups = 0
@@ -1245,7 +1246,7 @@ class RETIS:
             #. Average values .............................................................
             CrossingProb_final = np.mean(Cross_final_list)
             CrossProb_error    = np.std(Cross_final_list)/np.sqrt(len(Cross_final_list))
-            Rows, Columns = Values_p_ensemble.shape
+            # Rows, Columns = Values_p_ensemble.shape
             # mean_cross_p_ensemble = [np.mean(Values_p_ensemble[:,i]) for i in range(Columns)]
             # sem_cross_p_ensemble = [np.std(Values_p_ensemble[:,i])/np.sqrt(Rows) for i in range(Columns)]
             # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -1265,6 +1266,435 @@ class RETIS:
             flog.write('====\n')
             Lengths                                 = {'lenmin':Lavrg_neg_avrg,'lenplus':Rwprobability[1]}
             Bootstrap_RWpaths                       = RETIS.BootstrapCollections(Allpaths)
+            # >_______________________________________________________________________________________________________________________
+            # TODO:
+            #. Cross_final_list does not correspond to Bootstrap_RWpaths  
+            # >_______________________________________________________________________________________________________________________
+            pDensity_process                        = RETIS.ProbabilityDensity(Allpaths=Bootstrap_RWpaths,CrossingPaths=Cross_times_lambdas,CrossingProb=Cross_final_list,
+                                                                                InterfacesData=System_limits,StatesData=System_boundaries,LengthData=Lengths) #? CrossingProb average or not?
+            Process_data[str(i)+'_Rconstants']      = [pDensity_process[key][0] for key in range(len(pDensity_process))]
+            Process_data[str(i)+'_ProbFirstState']  = [pDensity_process[key][1] for key in range(len(pDensity_process))]
+            Process_data[str(i)+'_ProbSecondState'] = [pDensity_process[key][2] for key in range(len(pDensity_process))]
+            Process_data[str(i)+'_ProbDensity']     = [pDensity_process[key][3] for key in range(len(pDensity_process))]
+            Process_data[str(i)+'_Flux']            = [pDensity_process[key][4] for key in range(len(pDensity_process))]
+            duration                                = timedelta(seconds=time.perf_counter()-starttime)
+            name_part                               = 'forward' if Part == 0 else 'backward'
+            crossing_prob_file      = "%0.4f" % CrossingProb if not RETIS.is_scientific_notation(CrossingProb) else "%0.2e" % CrossingProb
+            flog.write('-- Probability density of ' + name_part +' process calculated --\n')
+            flog.write('   Time : ' + str(duration) + '\n')
+            flog.write('============================================\n')
+            flog.write('Original dataset results\n')
+            flog.write('Flux:                             ' + str(pDensity_process[0][4]) + '\n')
+            flog.write('Crossing probability:             ' + str(crossing_prob_file) + '\n')
+            flog.write('Rate constant:                    ' + str(pDensity_process[0][0])+ '\n')
+            flog.write('Prob of process in first state:   ' + str(pDensity_process[0][1])+ '\n')
+            flog.write('Prob of process in second state:  ' + str(Process_data[str(i)+'_ProbSecondState'][0]) + '\n')  #pDensity_process[0][2])
+            # * Calculate the mean values and the errors
+            avg_flux    = Unit_conversion*np.mean(Process_data[str(i)+'_Flux'])
+            sem_flux    = Unit_conversion*np.std(Process_data[str(i)+'_Flux'])          #/np.sqrt(len(Process_data[str(i)+'_Flux']))
+            avg_rcte    = Unit_conversion*np.mean(Process_data[str(i)+'_Rconstants'])
+            sem_rcte    = Unit_conversion*np.std(Process_data[str(i)+'_Rconstants'])    #/np.sqrt(len(Process_data[str(i)+'_Rconstants']))
+            avg_prob_a  = np.mean(Process_data[str(i)+'_ProbFirstState'])
+            sem_prob_a  = np.std(Process_data[str(i)+'_ProbFirstState'])                #/np.sqrt(len(Process_data[str(i)+'_ProbFirstState'])) 
+            avg_prob_b  = np.mean(Process_data[str(i)+'_ProbSecondState'])
+            sem_prob_b  = np.std(Process_data[str(i)+'_ProbSecondState'])               #/np.sqrt(len(Process_data[str(i)+'_ProbSecondState']))
+            # * File format for values
+            flux_file               = "%0.4f" % avg_flux if not RETIS.is_scientific_notation(avg_flux) else "%0.2e" % avg_flux
+            CrossingProb_final_file = "%0.4f" % CrossingProb_final if not RETIS.is_scientific_notation(CrossingProb_final) else "%0.2e" % CrossingProb_final
+            avg_rcte_file =  "%0.4f" % avg_rcte if not RETIS.is_scientific_notation(avg_rcte) else "%0.2e" % avg_rcte
+            avg_prob_a_file = "%0.4f" % avg_prob_a if not RETIS.is_scientific_notation(avg_prob_a) else "%0.2e" % avg_prob_a
+            avg_prob_b_file = "%0.4f" % avg_prob_b if not RETIS.is_scientific_notation(avg_prob_b) else "%0.2e" % avg_prob_b
+            sem_flux_file           = "%0.4f" % sem_flux if not RETIS.is_scientific_notation(sem_flux) else "%0.2e" % sem_flux
+            sem_crossProb_file    = "%0.4f" % CrossProb_error if not RETIS.is_scientific_notation(CrossProb_error) else "%0.2e" % CrossProb_error
+            sem_rcte_file = "%0.2e" % sem_rcte
+            sem_prob_a_file = "%0.2e" % sem_prob_a
+            sem_rprob_b_file = "%0.2e" % sem_prob_b
+            # * Write to file
+            datalog.write('Forward simulation\n') if direction==True else datalog.write('Backward simulation\n')
+            datalog.write('Flux:                             ' + str(flux_file) + ' +/- ' + str(sem_flux_file) + '\n')
+            datalog.write('Crossing probability:             ' + str(CrossingProb_final_file) + ' +/- ' + str(sem_crossProb_file) + '\n')
+            datalog.write('Average rate constant             ' + str(avg_rcte_file) + " +/- " + str(sem_rcte_file) +'\n')
+            datalog.write('Average probability of state A    ' + str(avg_prob_a_file) + " +/- " + str(sem_prob_a_file) + '\n')
+            datalog.write('Average probability of state B    ' + str(avg_prob_b_file) + " +/- " + str(sem_rprob_b_file) + '\n')
+            if direction==True:
+                    datalog.write('-------------------------------------------------------\n') 
+            flog.flush()
+            datalog.flush()
+
+            # plt.errorbar([1,2], [avg_rcte,5.21], yerr=[sem_rcte,1.48], fmt='o')
+            # plt.axhline(y=5.21-1.48, color='r', linestyle='--')
+            # plt.xticks([0,1,2,3],['','Rate constant','Vicente',''])
+            # plt.xlim(0,3)
+            # plt.show()
+        #? ACF vs lag plot ------------------------------------------------- 
+        for replica in range(len(Interfaces[0])):
+            #* ######## Forward direction
+            if replica in ACFlagplot[0][0]:
+                Facf_i     = ACFlagplot[0][0][replica]
+                Flow_p     = ACFlagplot[0][1][replica][0]
+                Fhigh_p    = ACFlagplot[0][1][replica][1]
+                fwd_xrange = range(1,len(Facf_i)+1)
+                if not all(vals == 0 for vals in Facf_i):
+                    plt.plot(fwd_xrange,Facf_i,'C0',label='Forward',markersize=3)
+                    if isinstance(Flow_p, np.floating):
+                        Flow_p  = len(Facf_i)*[Flow_p]
+                        Fhigh_p = len(Facf_i)*[Fhigh_p]
+                    x_range_f   = np.linspace(1,len(Facf_i)+1,len(Facf_i))
+                    plt.fill_between(x_range_f,Flow_p,Fhigh_p, alpha=0.2,linewidth=0)#,facecolor='C0',edgecolor='C0')
+            #* ######## Backward direction
+            if replica in ACFlagplot[1][0]:
+                Bacf_i     = ACFlagplot[1][0][replica]
+                Blow_p     = ACFlagplot[1][1][replica][0]
+                Bhigh_p    = ACFlagplot[1][1][replica][1]
+                bwd_xrange = range(1,len(Bacf_i)+1)
+                if not all(vals == 0 for vals in Bacf_i):
+                    plt.plot(bwd_xrange,Bacf_i,color='C1',label='Backward',markersize=3)
+                    if isinstance(Blow_p, np.floating):
+                        Blow_p  = len(Bacf_i)*[Blow_p]
+                        Bhigh_p = len(Bacf_i)*[Bhigh_p]
+                    x_range_b   = np.linspace(1,len(Bacf_i)+1,len(Blow_p))
+                    plt.fill_between(x_range_b,Blow_p,Bhigh_p, alpha=0.2,facecolor='C1',edgecolor='C1',linewidth=0)
+            plt.xlim(1,max([len(Facf_i),len(Bacf_i)]))
+            plt.xlabel('lag')
+
+            plt.ylim(-1,1)
+            plt.ylabel('ACF(lag)')
+            
+            plt.legend(title='Direction')
+            plt.tight_layout()
+            if Part == 0:
+                name = str(Temperature) + 'K_ACF_Directory'+str(replica)+'_A&B_process.pdf' 
+            elif Part == 1:
+                name = str(Temperature) + 'K_ACF_Directory'+str(replica)+'_B&C_process.pdf' 
+            name = 'ACF/' + name 
+            plt.savefig(figures_path/name)
+            plt.clf()
+            plt.cla()
+            plt.close()    
+        #?--------------------------------------------------------------------- 
+        #? Prob vs ID plot ------------------------------------------------- 
+        fwd_start = range(len(PIDplot[0]))
+        bwd_start = range(len(PIDplot[0]),len(PIDplot[0])+len(PIDplot[1]))
+        plt.plot(fwd_start,PIDplot[0], label='Forward')
+        plt.plot(bwd_start,PIDplot[1],'r',label='Backward',)
+        plt.xlabel('Path ID')
+        plt.ylabel('P[x]')
+        #?-------------------------------------------------------------------
+        max_x = len(PIDplot[0])+len(PIDplot[1])
+        max_y = max([max(PIDplot[0]),max(PIDplot[1])])
+        plt.xlim(0,max_x+1)
+        plt.ylim(0,max_y*1.1)
+        plt.legend(framealpha=0.8,edgecolor='grey')
+        #?--------------------------------------------------------------------- 
+        if Part == 0:
+            name = str(Temperature) + 'K_ProbabilityperID_A&B_process' 
+        elif Part == 1:
+            name = str(Temperature) + 'K_ProbabilityperID_B&C_process' 
+        name = name + '.pdf'
+        plt.tight_layout()
+        plt.savefig(FigurePath / name) 
+        plt.clf()
+        plt.cla()
+        plt.close()
+        #!
+        #?--------------------------------------------------------------------- 
+        #? Density of states plot ---------------------------------------------
+        PD0_1           = Process_data['0_ProbDensity'][0]
+        PD1_1           = Process_data['1_ProbDensity'][0]
+        Interfaces_plot = np.linspace(system_l['In'],system_l['Fn'],system_l['N']) 
+        l1max           = Interfaces_plot[max(enumerate(PD0_1),key=lambda x: x[1])[0]]
+        l2max           = Interfaces_plot[max(enumerate(PD1_1),key=lambda x: x[1])[0]]
+        # tot_density = PD0_1 + PD1_1
+        plt.plot(Interfaces_plot,PD0_1, label='AB. $\\rho_{max}$ at $\lambda$ = '+str(round(l1max, 3)))
+        plt.plot(Interfaces_plot,PD1_1, label='BA. $\\rho_{max}$ at $\lambda$ = '+str(round(l2max,3)))
+        
+        state2 = np.linspace(0.2,0.3)
+        plt.fill_betweenx(PD1_1,0.2,0.3,alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
+        # plt.plot(Interfaces_plot,tot_density, label='AB + BA')
+        if Part == 0:
+            name = str(Temperature) + 'K_DensityofStates_A&B_process' 
+        elif Part == 1:
+            name = str(Temperature) + 'K_DensityofStates_B&C_process' 
+        name = name + '.pdf'
+
+        plt.xlim(system_l['In'],system_l['Fn'])
+        plt.xlabel('Progression parameter ($\lambda$)')
+
+        plt.ylim(0,max([max(PD0_1),max(PD1_1)])*1.1)
+        plt.ylabel('Probability density of states')
+
+        plt.legend()
+        plt.tight_layout()
+        plt.savefig(FigurePath / name)
+
+        plt.clf()
+        plt.cla()
+        plt.close()
+
+        if 'FilePath' in Input_data.keys():
+            file_path = Input_data['FilePath']
+            with open(file_path/'density_forward.npy', 'wb') as f: np.save(f, PD0_1); f.close()
+            with open(file_path/'density_return.npy', 'wb') as f: np.save(f, PD1_1); f.close()
+        #!
+
+        return Process_data
+
+    def Main2(Path:list,Direction:list,Temperature:int,Part:bool,Interfaces:list,AtNum:int,System_limits:dict,System_boundaries:dict,FigurePath:str) -> dict:
+        '''
+        Implements the RETIS functions in a loop with two iterations and calculates the probability density and
+        corresponding constants for both directions of the process.
+        
+        Parameters
+        ----------
+        Path: list
+                List of str with paths of the .txt files.
+        Direction: list
+                List of bool for process direction. Forward = True, Backward = False.
+        Temperature= int
+                Temperature (K units) of the system.
+        Part: int, optional
+                0 or 1. For a process divided in two parts, 0 (default value) corresponds to AB and 1 to BA.
+        Interfaces: list
+                List with forward and backward interfaces
+        AtNum: int
+                Number of atoms in system.
+        System_limits: dict
+                'In': float. Initial point of order parameter space.
+                'Fn': float. Iinal point of order parameter space.
+                'N': int. Number of order parameters to test.
+        System_boundaries: dict
+                Dictionary with boundaries of all states present in the transition. For a process divided in
+                two parts, the dictionary will have 4 keys: 'A':float, 'Bl':float, 'Bh':float, 'C': float.
+        FigurePath: str
+                Location to save the figures created.
+        Returns
+        -------
+        Process_data: dict
+                Contains rate constants, probabilities of each process of being in both stable states and 
+                probability densities.
+        '''
+        if Part == False:
+            Part = 0
+        elif Part == True:
+            Part = 1
+        Process_data = {}
+        PIDplot      = {}
+        ACFlagplot   = {}
+        for i in range(len(Path)):
+            path        = Path[i]
+            interfaces  = Interfaces[i]
+            direction   = Direction[i] 
+            SystemState = [Part,direction]
+            System_limits.update({'Forward':direction,'Ointerfaces':len(interfaces)})
+            System_boundaries.update({'Part':Part})
+            flog.write('============================================\n')
+            flog.write('============================================\n')
+            flog.write('\n')
+            flog.write('____________________________________________\n')
+            flog.write('\n')
+            flog.write('             Forward direction.\n') if direction==True else flog.write('             Backward direction.\n')
+            flog.write('____________________________________________\n')
+            flog.write('\n')
+            flog.flush()
+            Paths_complete_info, Histograma, PathBank = RETIS.PathEnsemble(Path=path,Interfaces=interfaces,Temperature=Temperature,
+                                                                Natoms=AtNum,FigurePath=FigurePath,State=SystemState)
+            flog.write('============================================\n')
+            flog.write('Starting creation of weights and extracting paths of basis \n')
+            Ws_i        = RETIS.Weights(Z_values=Paths_complete_info[2],Prints=False)
+            starttime   = time.perf_counter()
+            Basis_paths = RETIS.DirectoryZeroPaths(Path=path,Temperature=Temperature,Histograma=Histograma,NumberAtoms=AtNum)
+            #* ========================================================
+            #? Crossing probability plot
+            RETIS.CrossingProbabilityPlot(DictEnsembles=Paths_complete_info[0],Parameters=interfaces,Direction=direction,Part=Part,
+                                        Temp=Temperature,Weight=Ws_i,PathFig=FigurePath)
+            #* ========================================================
+            #? Probability per path plot
+            plot_probabilities = RETIS.ProbabilitiesID_Plot(Path=path,Interfaces=interfaces,Ensembles=Paths_complete_info[3],Temperature=Temperature,
+                                                Histograma=Histograma,Weights=Ws_i,Natoms=AtNum)
+            PIDplot[i]         = plot_probabilities 
+            #* ========================================================
+            duration           = timedelta(seconds=time.perf_counter()-starttime)
+            flog.write('-- Basis paths extracted --\n')
+            flog.write('   Time : ' + str(duration) + '\n')
+            flog.write('Total # of paths : ' + str(len(Basis_paths[0])+len(PathBank)) + '\n')
+            flog.write('============================================\n')
+            flog.flush()
+            flog.write('Starting crossing probability calculation\n')
+            starttime                     = time.perf_counter()
+            CrossingProb, SeparatedValues = RETIS.CrossingProbability(Ensembles=Paths_complete_info[1],Interfaces=interfaces,Weights=Ws_i,PerEnsemble=False)
+            duration                      = timedelta(seconds=time.perf_counter()-starttime)
+            flog.write('-- Crossing probabilities calculated --\n')
+            flog.write('   Time : ' + str(duration) + '\n')
+            flog.write('============================================\n')
+            flog.flush()
+            flog.write('Starting reweighted probability calculation\n')
+            starttime     = time.perf_counter()
+            Rwprobability =  RETIS.ReweightedProbability(Interfaces=interfaces,Ensembles=Paths_complete_info[1],Weights=Ws_i)
+            duration      = timedelta(seconds=time.perf_counter()-starttime)
+            flog.write('-- Reweighted probability calculated --\n')
+            flog.write('   Time : ' + str(duration) + '\n')
+            flog.write('============================================\n')
+            flog.flush()
+            flog.write('Starting probability density calculation\n')
+            Cross_times_lambdas = RETIS.CrossingTimesLambda(Path=path,InterfacesData=System_limits)
+            Allpaths            = RETIS.CombinedNormalization(Ensembles_paths=Rwprobability[0],Starting_basis=Basis_paths[0])
+            #* ========================================================
+            #? Autocorrelation plot
+            flog.write('============================================')
+            flog.flush()
+            # Allpaths[:,1] = [np.nan_to_num(x) if np.isnan(x) else float(x) for x in Allpaths[:,1]]
+            flog.write('------------------\n')
+            flog.write('Calculating auto-correlation function (ACF)\n')
+            ACF, Percentile, Decorrelated_paths = RETIS.ACF(Path=path,Histograma=Histograma,Temperature=Tempt,Natoms=N,State=SystemState,
+                                                            Probabilities=Allpaths)
+            ACFlagplot[i]                       = [ACF,Percentile]
+            #* ========================================================
+            #? Rate constant p/path plot
+            Decorrelated_pbasis = np.array(Decorrelated_paths[0])[:,0]
+            Bpaths_info = [Basis_paths[2][Basis_paths[2][:, 1] == row][0] for row in Decorrelated_pbasis]
+            Bpaths_info = np.array(Bpaths_info)
+            Lavrg_neg_avrg = np.mean(Bpaths_info[:,2])
+            New_path_bank = np.concatenate((Bpaths_info,Decorrelated_paths[1]),axis=0)
+            New_allpaths_probs = New_path_bank[:, [1, -1]]
+            CrossingProbs_with_basis = RETIS.Rcte_per_Path(Histogramdf=Histograma[1],Trajectories=New_path_bank,Interfaces=interfaces,State=SystemState,
+                                            Temperature=Temperature,Lavrg_neg=Lavrg_neg_avrg,Probabilities=New_allpaths_probs,Plot=True)
+            # CrossingProbs_wo_basis   = RETIS.Rcte_per_Path(Histogramdf=Histograma[1],Trajectories=Decorrelated_paths[1],Interfaces=interfaces,State=SystemState,
+            #                                 Temperature=Temperature,Lavrg_neg=Lavrg_neg_avrg,Probabilities=New_allpaths_probs)
+            # !!!!!!!!!!!!!!!!!!!!!!!
+            # TODO
+            # * Check rate constant of RETIS.Rcte_per_Path
+            # * Check rate constant of RETIS.ProbabilityDensity
+            # !!!!!!!!!!!!!!!!!!!!!!!
+            
+            #* ========================================================
+            #? Redo ensembles, weights, probabilities and DOS for uncorrelated paths
+            flog.write('============================================\n')
+            flog.flush()
+            flog.write('Recalculating ensembles and probabilities with uncorrelated paths\n')
+            Newbasis      = Decorrelated_paths[0]
+            Newpaths      = Decorrelated_paths[1]
+            starttime     = time.perf_counter()
+            df_histograma = Histograma[1]
+            categories    = Histograma[2]
+            hist_bins     = 100
+            for index,energy in enumerate(Newpaths[:,3]):
+                ce = categories.contains(energy)  
+                if not any(ce) == True:
+                    location = 0
+                    if    i < categories[0].left: location = np.array(hist_bins*[False]); location[0] = True 
+                    elif  i > categories[-1].right:location = np.array(hist_bins*[False]); location[-1] = True
+                    prob = df_histograma['Freq'][location]*categories.length[location]
+                else: 
+                    prob = df_histograma['Freq'][ce]*categories.length[ce]
+                
+                if isinstance(prob,np.floating):
+                    Newpaths[index,4] = prob
+                else:
+                    Newpaths[index,4] = prob.values[0] 
+            New_ensembles                 = RETIS.DoEnsembles(Energydf=Histograma[1],Trajectories=Newpaths,Interfaces=interfaces)
+            Ws_i                          = RETIS.Weights(Z_values=New_ensembles[2],Prints=True)
+            CrossingProb, SeparatedValues = RETIS.CrossingProbability(Ensembles=New_ensembles[1],Interfaces=interfaces,Weights=Ws_i,PerEnsemble=True)
+            # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            Bootstrap_RWpaths, average_length_plus = [], []
+			# ...............................................................
+            Cross_times_lambdas           = RETIS.CrossingTimesLambda(Path=path,InterfacesData=System_limits)
+            CrossingProbabilitiesPlot.append(SeparatedValues)
+			# ...............................................................
+			# ? Bootstrap CrossingProb to get average value and error
+            probs_bootstrap 	 = np.array(Newpaths[:,4]/sum(Newpaths[:,4]))
+            vd 					 = np.array([[int(i),j] for i,j in enumerate(probs_bootstrap)])
+            paths_groups 		 = RETIS.BootstrapCollections(vd)
+            new_ensembles_groups = [paths_groups[key][:,0] for key in paths_groups.keys()]
+			# ...............................................................
+            Cross_final_list, Values_p_ensemble = [], []
+            missing_groups = 0
+            for la,new_i in enumerate(new_ensembles_groups):
+                indeces                       = [int(i) for i in new_i]
+                traj_i                        = Newpaths[indeces]
+                Ensembles_i                   = RETIS.DoEnsembles(Energydf=Histograma[1],Trajectories=traj_i,Interfaces=interfaces)
+                ws_i                          = RETIS.Weights(Z_values=Ensembles_i[2],Prints=False)
+                Output_i = RETIS.CrossingProbability(Ensembles=Ensembles_i[1],Interfaces=interfaces,Weights=ws_i,PerEnsemble=True,Break_decision=True)
+                if Output_i:
+                    # !!!!!
+                    Rwprobability                 = RETIS.ReweightedProbability(Interfaces=interfaces,Ensembles=Ensembles_i[1],Weights=ws_i)
+                    Allpaths                      = RETIS.CombinedNormalization(Ensembles_paths=Rwprobability[0],Starting_basis=Newbasis)
+                    Bootstrap_RWpaths.append(Allpaths)
+                    average_length_plus.append(Rwprobability[1])
+                    # !!!!!
+                    CrossingProb_i	  = Output_i[0] 
+                    SeparatedValues_i = Output_i[1] 
+                    Cross_final_list.append(CrossingProb_i)
+                    Values_p_ensemble.append(SeparatedValues_i)
+                if not Output_i:
+                    missing_groups += 1
+            if missing_groups > 0:
+                flog.write('---------------------------------------------------------------\n')
+                flog.write('WARNING: Invalid bootstrap groups found in CrossingProbability.\n')
+                flog.write('  ' + str(missing_groups)+ ' groups removed. Attempting to recalculate\n')
+                flog.flush()
+                attempts = 1
+                while len(Cross_final_list) != len(paths_groups.keys()):
+                    fill_groups               =  RETIS.BootstrapCollections(vd,Cycles=2000)
+                    fill_groups.pop(list(fill_groups.keys())[0])                                        #? Remove first key since its original data
+                    fill_groups               = {key-1: value for key, value in fill_groups.items()}    #? Adjust keys to start at zero
+                    new_ensembles_groups      = [fill_groups[key][:,0] for key in fill_groups.keys()]
+                    for new_i in new_ensembles_groups:
+                        indeces               = [int(i) for i in new_i]
+                        traj_i                = Newpaths[indeces]
+                        Ensembles_i           = RETIS.DoEnsembles(Energydf=Histograma[1],Trajectories=traj_i,Interfaces=interfaces)
+                        ws_i                  = RETIS.Weights(Z_values=Ensembles_i[2],Prints=False)
+                        Output_i              = RETIS.CrossingProbability(Ensembles=Ensembles_i[1],Interfaces=interfaces,Weights=ws_i,PerEnsemble=True,Break_decision=True)
+                        if Output_i:
+                            # !!!!!
+                            Rwprobability                 = RETIS.ReweightedProbability(Interfaces=interfaces,Ensembles=Ensembles_i[1],Weights=ws_i)
+                            Allpaths                      = RETIS.CombinedNormalization(Ensembles_paths=Rwprobability[0],Starting_basis=Newbasis)
+                            Bootstrap_RWpaths.append(Allpaths)
+                            average_length_plus.append(Rwprobability[1])
+                            # !!!!!
+                            CrossingProb_i    = Output_i[0] 
+                            SeparatedValues_i = Output_i[1] 
+                            Cross_final_list.append(CrossingProb_i)
+                            Values_p_ensemble.append(SeparatedValues_i)
+                            if len(Cross_final_list) == len(paths_groups.keys()):
+                                flog.write('  Group number has been succesfully completed.\n')
+                                flog.write('---------------------------------------------------------------\n')
+                                flog.flush()
+                                break
+                        if not Output_i:
+                            pass
+                    if len(Cross_final_list) != len(paths_groups.keys()):
+                        flog.write('    attempt #' + str(attempts) + ' failed. Trying again ...\n')
+                        flog.flush()
+                    attempts += 1
+                    if attempts > 10:
+                        flog.write('---------------------------------------------------------------\n')
+                        flog.write('Maximum number of attempts reached.\n')
+                        flog.write('ERROR: Bootstrap groups could not be completed.\n')
+                        flog.write('Stopping calculation.\n')
+                        flog.write('---------------------------------------------------------------\n')
+                        flog.flush()
+                        flog.close()
+                        exit()
+            Values_p_ensemble  = np.array(Values_p_ensemble)
+            #. Average values .............................................................
+            CrossingProb_final = np.mean(Cross_final_list)
+            CrossProb_error    = np.std(Cross_final_list)/np.sqrt(len(Cross_final_list))
+            duration           = timedelta(seconds=time.perf_counter()-starttime)
+            flog.write('-- Uncorrelated reweigthed probability calculated --\n')
+            flog.write('-- Basis and accepted paths merged --\n')
+            flog.write('   New total number of paths: ' + str(len(Allpaths)) + '\n')
+            flog.write('   Time : ' + str(duration) + '\n')
+            flog.flush()
+            # sum(map(len, dict_lengths.values())) #map function to iterate
+            #* ========================================================
+            starttime = time.perf_counter()
+            flog.write('====\n')
+            Lengths                                 = {'lenmin':Lavrg_neg_avrg,'lenplus':average_length_plus}
+            # >_______________________________________________________________________________________________________________________
+            # TODO:
+            #. Cross_final_list does not correspond to Bootstrap_RWpaths  
+            # >_______________________________________________________________________________________________________________________
+            Bootstrap_RWpaths = {k:v for k,v in enumerate(Bootstrap_RWpaths)}
             pDensity_process                        = RETIS.ProbabilityDensity(Allpaths=Bootstrap_RWpaths,CrossingPaths=Cross_times_lambdas,CrossingProb=Cross_final_list,
                                                                                 InterfacesData=System_limits,StatesData=System_boundaries,LengthData=Lengths) #? CrossingProb average or not?
             Process_data[str(i)+'_Rconstants']      = [pDensity_process[key][0] for key in range(len(pDensity_process))]
@@ -2367,62 +2797,62 @@ class RETIS:
                 Treshold_2        = 0.2
 
                 #! ----------------------------------------------------------------------------------------------------------------
-                # confidence_values = 0
-                # for lag,corv_value in enumerate(ACF_original):
-                #     if len(ci_values.shape) > 1:
-                #         low_limit = ci_values[0][lag]
-                #         up_limit  = ci_values[1][lag]
-                #     else:
-                #         low_limit = ci_values[0]
-                #         up_limit  = ci_values[1]
-                #     if low_limit <= corv_value <= up_limit and corv_value <= Treshold:
-                #         LAG                = lag
-                #         confidence_values += 1
-                #         if confidence_values == Confidence_points:
-                #             break
-                # if LAG == 0:
-                #     ACF_original = np.array(ACF_original)
-                #     if not np.isnan(ACF_original).all():
-                #         manual_value = np.where(ACF_original <= Treshold)[0] 
-                #         if len(manual_value) >= Confidence_points+1:
-                #             LAG = manual_value[Confidence_points-1]                               #? Second element also chosen arbitrarily
-                #         else:
-                #             LAG = Confidence_points
-                #     else: 
-                #         LAG = Confidence_points                                                 #? Super arbitrarly selected limit
-                #! ----------------------------------------------------------------------------------------------------------------
-                treshold_index = np.where(np.abs(ACF_original) <= [Treshold]*len(ACF_original))[0]
-                acc_limits_low = ci_values[0][treshold_index]
-                acc_limits_up  = ci_values[1][treshold_index]
-                acf_vals = np.array(ACF_original)[treshold_index]
-                uncorrelated, uncorr_index = [], []
-                for i in range(len(acf_vals)):
-                    if acc_limits_low[i] <= acf_vals[i] <= acc_limits_up[i]:
-                        uncorr_index.append(np.where(ACF_original == acf_vals[i])[0][0])
-                        uncorrelated.append(acf_vals[i]) 
-                if len(uncorrelated) == 0:
-                    LAG = math.ceil(len(ACF_original)/3)
-                else:
-                    LAG = next((i for i, j in zip(uncorr_index, uncorrelated) if np.abs(j) < Treshold_2), None)
-                    if LAG == None:
-                        uncorrelated = [np.abs(i) for i in uncorrelated]
-                        LAG = uncorr_index[uncorrelated.index(min(uncorrelated))]
-                    if LAG < 10 and len(ACF_original) > 10:
-                        if len(uncorrelated) == 1:
-                            LAG = uncorr_index[0]
+                confidence_values = 0
+                for lag,corv_value in enumerate(ACF_original):
+                    if len(ci_values.shape) > 1:
+                        low_limit = ci_values[0][lag]
+                        up_limit  = ci_values[1][lag]
+                    else:
+                        low_limit = ci_values[0]
+                        up_limit  = ci_values[1]
+                    if low_limit <= corv_value <= up_limit and corv_value <= Treshold:
+                        LAG                = lag
+                        confidence_values += 1
+                        if confidence_values == Confidence_points:
+                            break
+                if LAG == 0:
+                    ACF_original = np.array(ACF_original)
+                    if not np.isnan(ACF_original).all():
+                        manual_value = np.where(ACF_original <= Treshold)[0] 
+                        if len(manual_value) >= Confidence_points+1:
+                            LAG = manual_value[Confidence_points-1]                               #? Second element also chosen arbitrarily
                         else:
-                            elements_sel = [ [i, j] for i,j in zip(uncorr_index, uncorrelated) if np.abs(j) < Treshold_2]
-                            if len(elements_sel) != 0:
-                                elements_sel = np.array(elements_sel)
-                                if not any(elements_sel[:,0] > 10):
-                                    min_element = np.min(elements_sel[:,1])
-                                    LAG = int(elements_sel[np.where(elements_sel[:,1] == min_element)][0][0])
-                                else:
-                                    elements_sel = elements_sel[elements_sel[:,0] > 10]
-                                    LAG = int(elements_sel[0][0])
-                            else:
-                                uncorrelated = [np.abs(i) for i in uncorrelated]
-                                LAG = uncorr_index[uncorrelated.index(min(uncorrelated))]
+                            LAG = Confidence_points
+                    else: 
+                        LAG = Confidence_points                                                 #? Super arbitrarly selected limit
+                #! ----------------------------------------------------------------------------------------------------------------
+                # treshold_index = np.where(np.abs(ACF_original) <= [Treshold]*len(ACF_original))[0]
+                # acc_limits_low = ci_values[0][treshold_index]
+                # acc_limits_up  = ci_values[1][treshold_index]
+                # acf_vals = np.array(ACF_original)[treshold_index]
+                # uncorrelated, uncorr_index = [], []
+                # for i in range(len(acf_vals)):
+                #     if acc_limits_low[i] <= acf_vals[i] <= acc_limits_up[i]:
+                #         uncorr_index.append(np.where(ACF_original == acf_vals[i])[0][0])
+                #         uncorrelated.append(acf_vals[i]) 
+                # if len(uncorrelated) == 0:
+                #     LAG = math.ceil(len(ACF_original)/3)
+                # else:
+                #     LAG = next((i for i, j in zip(uncorr_index, uncorrelated) if np.abs(j) < Treshold_2), None)
+                #     if LAG == None:
+                #         uncorrelated = [np.abs(i) for i in uncorrelated]
+                #         LAG = uncorr_index[uncorrelated.index(min(uncorrelated))]
+                #     if LAG < 10 and len(ACF_original) > 10:
+                #         if len(uncorrelated) == 1:
+                #             LAG = uncorr_index[0]
+                #         else:
+                #             elements_sel = [ [i, j] for i,j in zip(uncorr_index, uncorrelated) if np.abs(j) < Treshold_2]
+                #             if len(elements_sel) != 0:
+                #                 elements_sel = np.array(elements_sel)
+                #                 if not any(elements_sel[:,0] > 10):
+                #                     min_element = np.min(elements_sel[:,1])
+                #                     LAG = int(elements_sel[np.where(elements_sel[:,1] == min_element)][0][0])
+                #                 else:
+                #                     elements_sel = elements_sel[elements_sel[:,0] > 10]
+                #                     LAG = int(elements_sel[0][0])
+                #             else:
+                #                 uncorrelated = [np.abs(i) for i in uncorrelated]
+                #                 LAG = uncorr_index[uncorrelated.index(min(uncorrelated))]
                 #! ----------------------------------------------------------------------------------------------------------------
                 flog.write('  replica ' + str(key)+ ' |  '+str(LAG)+'\n')
                 flog.write('  --------- + ----\n')
