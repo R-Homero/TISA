@@ -2970,7 +2970,9 @@ else:
     if not 'B_Bh' in Input_data.keys():
         Input_data['B_Bh'] = Input_data['End']
     Boundaries  = {'A':Input_data['B_A'],'Bl':Input_data['B_Bl'],'Bh':Input_data['B_Bh']}
-
+print(Boundaries)
+[print(k,'=',val) for k,val in Input_data.items()]
+exit()
 k     = 8.617333262e-5
 N     = Input_data['Atom_number']
 Tempt = Input_data['Temperature']
