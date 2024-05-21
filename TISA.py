@@ -3334,7 +3334,7 @@ if any(Input_data['OutFiles'] == x for x in ['yes','Yes','YES','y']):
 #. Plot and axis names------------------------------------------------------------------------------------- 
 fe_name = str(Tempt) +'K_Free_energy.pdf'
 plt.ylabel('Free energy difference (eV)')
-plt.xlabel('Order parameter')
+plt.xlabel('Progression parameter ($\\lambda$)')
 #. X-axis limits ------------------------------------------------------------------------------------------
 if not 'C' in Boundaries.keys():
     x_high_lim = Boundaries['Bl']+ 0.05
