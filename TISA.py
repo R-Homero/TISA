@@ -2048,8 +2048,8 @@ class RETIS:
         SystemInput_data = {}
         Test_1 = any('ProcessBC' in x for x in lines_input)
         if Test_1 == True:
-            Test_2 = any(x.startswith('#ProcessBC') for x in lines_input)
-            Ptype  = 'Half' if Test_1==Test_2 else 'Complete'
+            Test_2 = all(x.startswith('#ProcessBC') for x in lines_input)
+            Ptype  = 'Half' if Test_1 == Test_2 else 'Complete'
         else: Ptype = 'Half'
         SystemInput_data['Ptype'] = Ptype
 
