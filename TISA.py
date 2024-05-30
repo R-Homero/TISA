@@ -3329,6 +3329,8 @@ if any(Input_data['OutFiles'] == x for x in ['yes','Yes','YES','y']):
     file_path = Input_data['FilePath']
     with open(file_path/'Mean_Fenergy.npy', 'wb') as f: np.save(f, np.array(Free_energy)); f.close()
     with open(file_path/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(error_Free_energy)); f.close()
+    with open(file_path/'Final_probability_density.npy', 'wb') as f: np.save(f, np.array(final_density_collections)); f.close()
+    with open(file_path/'error_probability_density.npy', 'wb') as f: np.save(f, np.array(dfinal_densities)); f.close()
 # #########################################################################################################
 #* Final plot  ============================================================================================
 #? Formatting --------------------------------------------------------------------------------------------- 
