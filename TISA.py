@@ -3322,6 +3322,7 @@ warnings.filterwarnings('ignore')
 # ! Remember to change cycles of ACF to 300
 Free_energy = RETIS.getFreeEnergy(final_density_collections,Rescale=True)     
 error_Free_energy = (1 / final_density_collections)*dfinal_densities
+error_Free_energy = np.log(1 + error_Free_energy)
 #? Save final data into npy files -------------------------------------------------------------------------
 # .Data saved in 1/kT units
 if any(Input_data['OutFiles'] == x for x in ['yes','Yes','YES','y']):
