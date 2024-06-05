@@ -34,8 +34,8 @@ if [ $? -eq 0 ]; then
 	echo "============================================"  >> ${path}/RESULT
 else
 	echo " "  >>  ${path}/RESULT
-	echo "Tisa analysis failed!" > ${path}/RESULT
-	echo "Ending program" > ${path}/RESULT
+	echo "Tisa analysis failed!" >> ${path}/RESULT
+	echo "Ending program" >> ${path}/RESULT
 	echo "============================================"  >> ${path}/RESULT
 	cat ${path}/RESULT
 fi
