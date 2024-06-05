@@ -1,0 +1,59 @@
+# Plot format style sheet. 
+# Version 5-Jun-2024.
+# Created by Homero Reyes
+
+#? Color ---------------------------------------------
+axes.prop_cycle: 	cycler('color', ['5F9ED1', 'C85200', 'ABABAB', '595959','006BA4', 'FF800E', '898989', 'A2C8EC', 'FFBC79', 'CFCFCF'])
+#axes.prop_cycle: 	cycler('color', ['006BA4', 'FF800E', 'ABABAB', '595959', '5F9ED1', 'C85200', '898989', 'A2C8EC', 'FFBC79', 'CFCFCF'])
+patch.facecolor: 	C0
+
+#? Global ---------------------------------------------
+font.family:        monospace
+axes.titlesize:     15
+hatch.linewidth:    0.7
+axes.linewidth:     1.2
+axes.labelsize:     12
+
+#? x-axis ---------------------------------------------
+xtick.major.size:   6
+xtick.major.width:  1.2
+xtick.top:          True 
+xtick.labelsize:    11
+xtick.direction:    in
+
+#? y-axis ---------------------------------------------
+ytick.major.size:   6
+ytick.major.width:  1.2
+ytick.right:        True
+ytick.labelsize:    11
+ytick.direction:    in
+
+#? Lines ---------------------------------------------
+lines.linewidth :   1.6
+lines.markersize :  5
+figure.autolayout:  True
+
+#? Legend --------------------------------------------
+legend.frameon:     True
+legend.fancybox:    False
+legend.shadow:      False 
+legend.edgecolor:   black
+legend.framealpha:  1
+legend.fontsize:    10
+legend.markerscale: 1
+legend.title_fontsize: 11
+
+#? Minor ticks ---------------------------------------
+######? x-axis ticks ---------------------------------
+xtick.minor.visible: False
+xtick.minor.size:    2.5
+xtick.minor.width:   0.5
+xtick.minor.bottom:  False 
+xtick.minor.top:     False
+
+######? y-axis ticks ---------------------------------
+ytick.minor.visible: False
+ytick.minor.size:    2.5
+ytick.minor.width:   0.5
+ytick.minor.left:    False
+ytick.minor.right:   False
