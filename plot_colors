@@ -1,0 +1,20 @@
+#!/bin/bash
+
+path=$(pwd)
+cat >> color_cycle.py <<EOF
+
+from matplotlib import pyplot as plt
+
+path = '$path'
+plt.style.use(path + '/Figures.mplstyle')
+for i in range(7):
+     y = [i*j for j in range(100)]
+     plt.plot(range(100),y,color='C'+str(i),label='C'+str(i))
+plt.legend()
+plt.savefig('Colorcycle_new.pdf')
+
+EOF
+
+conda activate "NAME_OF_CONDA_ENVIRONMENT"
+python color_cycle.py
+rm color_cycle.py
