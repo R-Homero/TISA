@@ -1,0 +1,41 @@
+#!/bin/bash -l
+#SBATCH --job-name=TISA_6
+#SBATCH --time=00:10:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=20
+#SBATCH --partition=parallel
+#SBATCH --mail-user=hreyesp1@jhu.edu
+#SBATCH --mail-type=BEGIN,END,FAIL
+
+#. Load modules and activate conda environment 
+rm slurm*
+ml anaconda
+source /data/apps/linux-centos8-cascadelake/gcc-9.3.0/anaconda3-2020.07-i7qavhiohb2uwqs4eqjeefzx3kp5jqdu/etc/profile.d/conda.sh
+conda activate python_lammps
+
+#. Get path of current directory
+path=$(pwd)
+
+#. Path to TISa
+tisa='/home/hreyesp1/TISA-1'
+
+#. Remove output file from previous run 
+if [ ! -d "${path}/RESULT" ]; then
+	rm ${path}/RESULT
+fi
+
+#. Run TISa 
+python ${tisa}/TISA.py --in ${path}  2> ${path}/RESULT
+
+if [ $? -eq 0 ]; then
+	echo " "  >>  ${path}/RESULT
+	echo "Analysis succesful!"  >> ${path}/RESULT
+	echo " "  >>  ${path}/RESULT
+	echo "============================================"  >> ${path}/RESULT
+else
+	echo " "  >>  ${path}/RESULT
+	echo "Tisa analysis failed!" > ${path}/RESULT
+	echo "Ending program" > ${path}/RESULT
+	echo "============================================"  >> ${path}/RESULT
+	cat ${path}/RESULT
+fi
