@@ -23,7 +23,7 @@ import re
 #? ########################################################################################################
 class RETIS:
     '''
-    Version 2024-4-3.
+    Version 2024-May-30.
 
     Contains all the functions needed to calculate the free energy of a pyRETIS Molecular Dynamics simulation with LAMMPS.
     Three files are necessary: \n
