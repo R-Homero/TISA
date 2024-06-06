@@ -1,5 +1,5 @@
 import sys
-sys.path.append('/home/hreyesp1/Classes')
+sys.path.append('/home/hreyesp1/Python_classes')
 from matplotlib import pyplot as plt
 from decimal    import *
 from datetime   import timedelta
