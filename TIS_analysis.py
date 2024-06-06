@@ -8,7 +8,7 @@
 #              free energy profile are calculated using the mean density of the process. The uncertainties are calculated using
 #              the standard error of the mean.
 # Author: Homero Reyes
-# Date: 2021-07-01
+# Date: 2024-06-06
 
 import sys
 sys.path.append('/home/hreyesp1/Python_classes')
