@@ -89,18 +89,17 @@ if __name__ == '__main__':
                                                             dI3=sem_p_of_BC_in_A,dI4=sem_p_of_BC_in_C)
     dfinal_densities = [np.sqrt((Part1densities[i]*dca_final)**2 + (Part2densities[i]*dcb_final)**2 + (Cconstants_final['cA']*dPart1densities[i])**2 + (Cconstants_final['cB']*dPart2densities[i])**2) for i in range(len(final_density_collections))] 
     #? Final detailed balance constants and uncertainties ------------------------------------------------------
-    af =  "%0.4f" % np.mean(Cconstants_final['cA']) if not retis.is_scientific_notation(np.mean(Cconstants_final['cA'])) else "%0.2e" % np.mean(Cconstants_final['cA'])
-    bf =  "%0.4f" % np.mean(Cconstants_final['cB']) if not retis.is_scientific_notation(np.mean(Cconstants_final['cB'])) else "%0.2e" % np.mean(Cconstants_final['cB'])
-    rcte_AB_f  = "%0.4f" % kAB_final if not retis.is_scientific_notation(kAB_final) else "%0.2e" % kAB_final
-    rcte_BA_f  = "%0.4f" % kBA_final if not retis.is_scientific_notation(kBA_final) else "%0.2e" % kBA_final
-    rcte_tot_f = "%0.4f" % (kAB_final + kBA_final) if not retis.is_scientific_notation(kAB_final + kBA_final) else "%0.2e" % (kAB_final + kBA_final)
-    af_sem =  "%0.4f" % dca_final if not retis.is_scientific_notation(dca_final) else "%0.2e" % dca_final
-    bf_sem =  "%0.4f" % dcb_final if not retis.is_scientific_notation(dcb_final) else "%0.2e" % dcb_final
-    AB_rcte_err = "%0.4f" % error_kAB2final if not retis.is_scientific_notation(error_kAB2final) else "%0.2e" % error_kAB2final
-    BA_rcte_err = "%0.4f" % error_kBA2final if not retis.is_scientific_notation(error_kBA2final) else "%0.2e" % error_kBA2final
-    err_final = np.sqrt(error_kAB2final**2 + error_kBA2final**2)
-    tot_rcte_err = "%0.4f" % err_final if not retis.is_scientific_notation(err_final) else "%0.2e" % (err_final) 
-
+    af           = retis.do_fileFormat(np.mean(Cconstants_final['cA']))
+    bf           = retis.do_fileFormat(np.mean(Cconstants_final['cB']))
+    rcte_AB_f    = retis.do_fileFormat(kAB_final)
+    rcte_BA_f    = retis.do_fileFormat(kBA_final)
+    rcte_tot_f   = retis.do_fileFormat(kAB_final + kBA_final)
+    af_sem       = retis.do_fileFormat(dca_final)
+    bf_sem       = retis.do_fileFormat(dcb_final)
+    AB_rcte_err  = retis.do_fileFormat(error_kAB2final)
+    BA_rcte_err  = retis.do_fileFormat(error_kBA2final)
+    tot_rcte_err = retis.do_fileFormat(np.sqrt(error_kAB2final**2 + error_kBA2final**2))
+    
     data_final, constants_final_log = retis.log_files(log_name='Tisa.log',data_name='Constants.log')
     constants_final_log.write('Rate constant AB                  ' + str(rcte_AB_f) + " +/- " + str(AB_rcte_err) +'\n')
     constants_final_log.write('Rate constant BA                  ' + str(rcte_BA_f) + " +/- " + str(BA_rcte_err) +'\n')
