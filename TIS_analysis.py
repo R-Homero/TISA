@@ -60,10 +60,8 @@ if __name__ == '__main__':
     CP_list = cp_list1 + cp_list2
     #. ########################################################################################################
     #* Probability density of complete process ===============================================================
-    conditione_af = np.where(retis.interfaces == retis.System_boundaries['A'])
-    t_index_af    = conditione_af[0][0] if len(conditione_af[0]) > 0 else np.abs(retis.interfaces - retis.System_boundaries['A']).argmin()
-    conditione_cf = np.where(retis.interfaces == retis.System_boundaries['C'])
-    t_index_cf    = conditione_cf[0][0] if len(conditione_cf[0]) > 0 else np.abs(retis.interfaces - retis.System_boundaries['C']).argmin()
+    t_index_af = retis.interfaz_index_finder(retis.System_boundaries['A'])
+    t_index_cf = retis.interfaz_index_finder(retis.System_boundaries['C'])
     #? Final density data ----------------------------------------------------------------------------------------
     kAB_final     = mean_kAB2s*mean_kAB1s
     kBA_final     = mean_kBA2s*mean_kBA1s
