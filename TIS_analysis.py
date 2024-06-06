@@ -1,3 +1,15 @@
+# Description: This script is used to analyze the results obtained by running a TIS simulations using pyRETIS and LAMMPS. 
+#              Only one argument is necessary: the input file path, which is parsed. The script runs the analysis using
+#              the reTIS class in the TISA module using a parallel implementation. 
+#              The analysis is done in two parts: the first part analyzes the crossing probabilities of the vacancy-cluster 
+#              process, and the second analyzes the crossing probabilities of the cluster-vacancy process. The analysis is 
+#              done for the forward and backward directions. The crossing probabilities are calculated for each ensemble and
+#              the mean density of the process is calculated. The final rate constants and detailed balance constants and the
+#              free energy profile are calculated using the mean density of the process. The uncertainties are calculated using
+#              the standard error of the mean.
+# Author: Homero Reyes
+# Date: 2021-07-01
+
 import sys
 sys.path.append('/home/hreyesp1/Python_classes')
 from decimal    import *
