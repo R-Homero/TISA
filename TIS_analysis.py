@@ -58,10 +58,15 @@ if __name__ == '__main__':
     mean_kAB2s, sem_kAB2s, mean_kBA2s, sem_kBA2s = ks2
     #? All crossing probabilities ------------------------------------------------------------------------------ 
     CP_list = cp_list1 + cp_list2
+
     #. ########################################################################################################
     #* Probability density of complete process ===============================================================
     t_index_af = retis.interfaz_index_finder(retis.System_boundaries['A'])
     t_index_cf = retis.interfaz_index_finder(retis.System_boundaries['C'])
+    #? Weighted average ----------------------------------------------------------------------------------------
+    density_weights  = [1/(d_p1**2+d_p2**2) for d_p1,d_p2 in zip(dPart1densities,dPart2densities)]
+    dPart1densities[t_index_af:] = density_weights[t_index_af:]
+    dPart2densities[:t_index_cf+1]   = density_weights[:t_index_cf+1]
     #? Final density data ----------------------------------------------------------------------------------------
     kAB_final     = mean_kAB2s*mean_kAB1s
     kBA_final     = mean_kBA2s*mean_kBA1s
@@ -114,9 +119,12 @@ if __name__ == '__main__':
     #* Free energy  ===========================================================================================
     #? Ignore log(0) warnings
     warnings.filterwarnings('ignore')  
-    # ! Remember to change cycles of ACF to 300
     Free_energy = retis.get_FreeEnergy(final_density_collections,Rescale=True)     
     error_Free_energy = (1 / final_density_collections)*dfinal_densities
+    #? Final energy plot  =====================================================================================
+    retis.do_freeEnergy_plot(Free_energy,error_Free_energy)
+    
+    #. ########################################################################################################
     #? Save final data into npy files -------------------------------------------------------------------------
     # .Data saved in 1/kT units
     if any(retis.read_input['OutFiles'] == x for x in ['yes','Yes','YES','y']):
@@ -124,49 +132,6 @@ if __name__ == '__main__':
         with open(retis.OutPath/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(error_Free_energy)); f.close()
         with open(retis.OutPath/'Final_probability_density.npy', 'wb') as f: np.save(f, np.array(final_density_collections)); f.close()
         with open(retis.OutPath/'error_probability_density.npy', 'wb') as f: np.save(f, np.array(dfinal_densities)); f.close()
-
-    #. ########################################################################################################
-    #* Final energy plot  =====================================================================================
-    #? Formatting --------------------------------------------------------------------------------------------- 
-    #? Plot and axis names------------------------------------------------------------------------------------- 
-    fe_name = str(retis.Temp) +'K_Free_energy.pdf'
-    plt.ylabel('Free energy difference (eV)')
-    plt.xlabel('Progression parameter ($\\lambda$)')
-    #? X-axis limits ------------------------------------------------------------------------------------------
-    if not 'C' in retis.System_boundaries.keys():
-        x_high_lim = retis.System_boundaries['Bl']+ 0.05
-    else:
-        x_high_lim = retis.System_boundaries['C']
-    plt.xlim([retis.System_limits['In']+0.05,x_high_lim])
-    #? Y-axis limits ------------------------------------------------------------------------------------------
-    f_max = max(np.nan_to_num(Free_energy,nan=0.0,posinf=0.0,neginf=0.0))
-    ymax = 0.5 
-    plt.ylim(0,ymax)
-    #? Hatch and labels for stable states ---------------------------------------------------------------------
-    if retis.read_input['StableStates'] == 'True':
-        #? Hatch to fill stable states ------------------------------------------------------------------------
-        plt.fill_between(np.linspace(0,retis.System_boundaries['A'],10), 0, 20, hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0,)
-        plt.fill_between(np.linspace(retis.System_boundaries['Bl'],retis.System_boundaries['Bh'],10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
-        #? Text box -------------------------------------------------------------------------------------------
-        plt.text(retis.System_boundaries['A'] - 0.01, ymax-0.2, '\n'.join('Vacancies'), va='top', fontsize=11,backgroundcolor='white').set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-        plt.text(retis.System_boundaries['Bl'] + 0.01, ymax-0.2, '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-        if len(retis.System_boundaries.keys()) > 4:
-            plt.fill_between(np.linspace(retis.System_boundaries['C'],0.43,10), 0, 20, alpha=1,hatch="//",facecolor="none",edgecolor="darkgrey",linewidth=0)
-            #? Text box ---------------------------------------------------------------------------------------
-            plt.text(retis.System_boundaries['C'] - 0.01, ymax-0.5 , '\n'.join('Void'), va='top', fontsize=11).set_bbox(dict(facecolor='white', alpha=0.7, edgecolor='white'))
-    #. Plot the energy ---------------------------------------------------------------------------------------- 
-    if retis.read_input['PlotType'] == 'Marker' or retis.read_input['PlotType'] == 'marker' or retis.read_input['PlotType'] == 'MARKER':
-        #? Default. Increase value of multiplo to remove points for better visibility of error bars
-        multiplo              = 1
-        Free_energy           = [Free_energy[i]*(retis.k*retis.Temp) for i in range(len(Free_energy)) if i%multiplo == 0]
-        error_Free_energy     = [error_Free_energy[i]*(retis.k*retis.Temp) for i in range(len(error_Free_energy)) if i%multiplo == 0 ]
-        Complete_interfaces   = [retis.interfaces[i] for i in range(len(retis.interfaces)) if i%multiplo == 0 ]
-        plt.errorbar(Complete_interfaces, Free_energy,yerr = error_Free_energy, fmt='',elinewidth=0.75,alpha=0.9,marker='8',fillstyle='none')
-    elif retis.read_input['PlotType'] == 'Line' or retis.read_input['PlotType'] == 'line' or retis.read_input['PlotType'] == 'LINE':
-        plt.errorbar(retis.interfaces,Free_energy*(retis.k*retis.Temp),yerr=error_Free_energy*(retis.k*retis.Temp),elinewidth=0.75,alpha=0.9,ecolor='steelblue',color='b',fmt='none')
-    #? Save figure -------------------------------------------------------------------------------------------- 
-    plt.tight_layout()
-    plt.savefig(retis.Figures_path / fe_name)
 
     #. ########################################################################################################
     #* Print total wall time and close log files ============================================================== 
