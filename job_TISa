@@ -28,14 +28,18 @@ fi
 python ${tisa}/TIS_analysis.py --in ${path}  2> ${path}/RESULT
 
 if [ $? -eq 0 ]; then
-	echo " "  >>  ${path}/RESULT
-	echo "Analysis succesful!"  >> ${path}/RESULT
-	echo " "  >>  ${path}/RESULT
-	echo "============================================"  >> ${path}/RESULT
+	echo " " >> ${path}/RESULT
+	echo "Analysis succesful!" >> ${path}/RESULT
+	echo " " >> ${path}/RESULT
+	echo "============================================" >> ${path}/RESULT
 else
-	echo " "  >>  ${path}/RESULT
-	echo "Tisa analysis failed!" >> ${path}/RESULT
-	echo "Ending program" >> ${path}/RESULT
-	echo "============================================"  >> ${path}/RESULT
-	cat ${path}/RESULT
+	sed -i "1 " ${path}/RESULT
+	sed -i "2Tisa analysis failed!" ${path}/RESULT
+	sed -i "3 " ${path}/RESULT
+	sed -i "4Error description" ${path}/RESULT
+	sed -i "5============================================" ${path}/RESULT
+	echo " " >> ${path}/RESULT
+	echo "============================================" >> ${path}/RESULT
+	echo " " >> ${path}/RESULT
+	echo "Process killed"  >> ${path}/RESULT
 fi
