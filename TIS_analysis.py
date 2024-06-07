@@ -143,7 +143,7 @@ if __name__ == '__main__':
     #* Crossing probability per ensemble plot  =================================================================
     retis.do_crossProb_plot(CP_list)
     #* Mean-density plot --------------------------------------------------------------------------------------
-    retis.do_AvgDensity_plot(final_density_collections,dfinal_densities)
+    retis.do_avgDensity_plot(final_density_collections,dfinal_densities)
     
     #. #########################################################################################################
     #* Free energy  ===========================================================================================
