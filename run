@@ -24,9 +24,17 @@ if [ $? -eq 0 ]; then
 	echo "Analysis succesful!" >> ${path}/RESULT
 	echo " " >> ${path}/RESULT
 else
+	{
+        echo ""
+        echo "Tisa analysis failed!"
+        echo ""
+        echo "Error description"
+        echo "============================================"
+        cat "${path}/RESULT"
+    } > temp_result && mv temp_result "${path}/RESULT"
 	echo " " >> ${path}/RESULT
-	echo "Tisa analysis failed!"  >> ${path}/RESULT
-	echo "Ending program"  >> ${path}/RESULT
+	echo "============================================" >> ${path}/RESULT
 	echo " " >> ${path}/RESULT
+	echo "Process killed"  >> ${path}/RESULT
 fi
 	echo "============================================" >> ${path}/RESULT
