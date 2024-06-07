@@ -157,5 +157,5 @@ if __name__ == '__main__':
     constants_final_log.flush()
     constants_final_log.close()
 
-    retis.compact_files(Name='Tisa.log',Out_name='TISA.log')
-    retis.compact_files(Name='Constants.log',Out_name='Constants_data.log')
+    retis.do_compact_files(Name='Tisa.log',Out_name='TISA.log')
+    retis.do_compact_files(Name='Constants.log',Out_name='Constants_data.log')
