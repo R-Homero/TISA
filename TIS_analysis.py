@@ -16,7 +16,6 @@ from decimal    import *
 from datetime   import timedelta
 from RTiS.TISA  import reTIS
 import numpy    as np
-import os
 import time
 import warnings
 import pathlib
