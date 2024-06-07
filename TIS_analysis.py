@@ -44,28 +44,19 @@ if __name__ == '__main__':
 
     #. ########################################################################################################
     #* Grab parameters to run parallel analysis =============================================================== 
-    parameters  = []
-    Directions  = [True,False]
-    values = [*retis.System_boundaries.values()]
-    for i in range(0,len(retis.System_boundaries),2):
-        Part = i if i == 0 else 1
-        dir  = 'AB' if Part == 0 else 'BC'
-        paths           = natsorted([ f.path + '/' for f in os.scandir(retis.read_input['Process'+dir]) if f.is_dir()])
-        interfaces_go   = np.linspace(values[i],values[i+1],10)
-        interfaces_back = np.linspace(1-values[i+1],1-values[i],10)
-        interfaz        = [interfaces_go, interfaces_back]
-        parameters.append([paths,Directions,Part,interfaz])
-    #. Parallel implementation ................................................................................ 
+    parameters  = retis.main_parameters
+    
+    #* Parallel implementation ................................................................................ 
     outdata = retis.parallelizer(Function=retis.Main,fileNames=parameters)
     #? Vacancy-cluster data ----------------------------------------------------------------------------------- 
-    densities, constants, ks, cp_list1 = outdata[0]
-    Part1densities, dPart1densities  = densities[:,0], densities[:,1]
-    Cconstants, dca, dcb  = constants
+    densities, constants, ks, cp_list1, boot1    = outdata[0]
+    Part1densities, dPart1densities              = densities[:,0], densities[:,1]
+    Cconstants, dca, dcb                         = constants
     mean_kAB1s, sem_kAB1s, mean_kBA1s, sem_kBA1s = ks
     #? Cluster-Void data -------------------------------------------------------------------------------------- 
-    densities2, constants2, ks2, cp_list2 = outdata[1]
-    Part2densities, dPart2densities  = densities2[:,0], densities2[:,1]
-    Cconstants2, dca2, dcb2  = constants2[0], constants2[1], constants2[2]
+    densities2, constants2, ks2, cp_list2, boot2 = outdata[1]
+    Part2densities, dPart2densities              = densities2[:,0], densities2[:,1]
+    Cconstants2, dca2, dcb2                      = constants2[0], constants2[1], constants2[2]
     mean_kAB2s, sem_kAB2s, mean_kBA2s, sem_kBA2s = ks2
     #? All crossing probabilities ------------------------------------------------------------------------------ 
     CP_list = cp_list1 + cp_list2
@@ -74,42 +65,73 @@ if __name__ == '__main__':
     #* Probability density of complete process ===============================================================
     t_index_af = retis.interfaz_index_finder(retis.System_boundaries['A'])
     t_index_cf = retis.interfaz_index_finder(retis.System_boundaries['C'])
-    #? Weighted average ----------------------------------------------------------------------------------------
-    density_weights  = retis.get_weighted_uncertainty(dPart1densities,dPart2densities)
-    dPart1densities[t_index_af:t_index_cf+1] = density_weights[t_index_af:t_index_cf+1]
-    dPart2densities[t_index_af:t_index_cf+1] = density_weights[t_index_af:t_index_cf+1]
-    #? Final density data ----------------------------------------------------------------------------------------
-    kAB_final     = mean_kAB2s*mean_kAB1s
-    kBA_final     = mean_kBA2s*mean_kBA1s
-    p_of_AB_in_A  = np.trapz(Part1densities[:t_index_af+1], dx=retis.dx)
-    p_of_AB_in_C  = np.trapz(Part1densities[t_index_cf:], dx=retis.dx) 
-    p_of_BC_in_A  = np.trapz(Part2densities[:t_index_af+1], dx=retis.dx) 
-    p_of_BC_in_C  = np.trapz(Part2densities[t_index_cf:], dx=retis.dx)
-    #? Uncertainties -------------------------------------------------------------------------------------------
-    error_kAB2final  = np.sqrt((sem_kAB1s*mean_kAB2s)**2 + (sem_kAB2s*mean_kAB1s)**2)
-    error_kBA2final  = np.sqrt((sem_kBA1s*mean_kBA2s)**2 + (sem_kBA2s*mean_kBA1s)**2)
-    sem_p_of_AB_in_A = np.sqrt(np.sum((np.array(dPart1densities[:t_index_af+1])*retis.dx)**2))
-    sem_p_of_AB_in_C = np.sqrt(np.sum((np.array(dPart1densities[t_index_cf:])*retis.dx)**2))
-    sem_p_of_BC_in_A = np.sqrt(np.sum((np.array(dPart2densities[:t_index_af+1])*retis.dx)**2))
-    sem_p_of_BC_in_C = np.sqrt(np.sum((np.array(dPart2densities[t_index_cf:])*retis.dx)**2))
-    #? Final probability density merge -------------------------------------------------------------------------
-    final_density_collections, Cconstants_final = retis.DetailedBalance(C1=kAB_final,C2=kBA_final,P11=p_of_AB_in_A,P12=p_of_AB_in_C,
+
+    if any(retis.read_input['Uncertainty'] == x for x in ['bootstrap','Bootstrap']):
+        Part1densities,kAB1s, kBA1s = boot1[0], np.array(boot1[2]), np.array(boot1[3])
+        Part2densities,kAB2s, kBA2s = boot2[0], np.array(boot2[2]), np.array(boot2[3])
+        #? Final density data ----------------------------------------------------------------------------------------
+        kAB_final    = [kAB2s[key]*kAB1s[key] for key in range(len(kAB1s))]
+        kBA_final    = [kBA2s[key]*kBA1s[key] for key in range(len(kBA2s))]
+        p_of_AB_in_A = [np.trapz(Part1densities[key][:t_index_af+1], dx=retis.dx) for key in Part1densities.keys()]
+        p_of_AB_in_C = [np.trapz(Part1densities[key][t_index_cf:], dx=retis.dx) for key in Part1densities.keys()]
+        p_of_BC_in_A = [np.trapz(Part2densities[key][:t_index_af+1], dx=retis.dx) for key in Part2densities.keys()]
+        p_of_BC_in_C = [np.trapz(Part2densities[key][t_index_cf:], dx=retis.dx)for key in Part2densities.keys()]
+        #? Final probability density merge -------------------------------------------------------------------------
+        final_density_collections, Cconstants_final = retis.DetailedBalance(C1=kAB_final,C2=kBA_final,P11=p_of_AB_in_A,P12=p_of_AB_in_C,
                                                             P21=p_of_BC_in_A,P22=p_of_BC_in_C,Pd0=Part1densities,Pd1=Part2densities)
-    dca_final, dcb_final                        = retis.get_uncertainties(kAB=kAB_final,kBA=kBA_final,I1=p_of_AB_in_A,I2=p_of_AB_in_C,I3=p_of_BC_in_A,
-                                                            I4=p_of_BC_in_C,dKAB=error_kAB2final,dKBA=error_kBA2final,dI1=sem_p_of_AB_in_A,dI2=sem_p_of_AB_in_C,
-                                                            dI3=sem_p_of_BC_in_A,dI4=sem_p_of_BC_in_C)
-    dfinal_densities = [np.sqrt((Part1densities[i]*dca_final)**2 + (Part2densities[i]*dcb_final)**2 + (Cconstants_final['cA']*dPart1densities[i])**2 + (Cconstants_final['cB']*dPart2densities[i])**2) for i in range(len(final_density_collections))] 
+        final_density_collections_list = [final_density_collections[key] for key in final_density_collections.keys()]
+        final_density_collections = np.mean(final_density_collections_list,axis=0)
+        dfinal_densities          = np.std(final_density_collections_list,axis=0)
+        #? Uncertainties -------------------------------------------------------------------------------------------
+        kAB_final      = np.mean(kAB_final)
+        kBA_final      = np.mean(kBA_final)
+        error_kABfinal = np.std(kAB_final)
+        error_kBAfinal = np.std(kBA_final)
+        cA_final       = np.mean(Cconstants_final['cA'])
+        cB_final       = np.mean(Cconstants_final['cB'])
+        dca_final      = np.std(Cconstants_final['cA'])    
+        dcb_final      = np.std(Cconstants_final['cB'])
+    elif any(retis.read_input['Uncertainty'] == x for x in ['weighted','Weighted']):
+        #? Weighted average ----------------------------------------------------------------------------------------
+        density_weights  = retis.get_weighted_uncertainty(dPart1densities,dPart2densities)
+        dPart1densities[t_index_af:t_index_cf+1] = density_weights[t_index_af:t_index_cf+1]
+        dPart2densities[t_index_af:t_index_cf+1] = density_weights[t_index_af:t_index_cf+1]
+        #? Final density data ----------------------------------------------------------------------------------------
+        kAB_final     = mean_kAB2s*mean_kAB1s
+        kBA_final     = mean_kBA2s*mean_kBA1s
+        p_of_AB_in_A  = np.trapz(Part1densities[:t_index_af+1], dx=retis.dx)
+        p_of_AB_in_C  = np.trapz(Part1densities[t_index_cf:], dx=retis.dx) 
+        p_of_BC_in_A  = np.trapz(Part2densities[:t_index_af+1], dx=retis.dx) 
+        p_of_BC_in_C  = np.trapz(Part2densities[t_index_cf:], dx=retis.dx)
+        #? Uncertainties -------------------------------------------------------------------------------------------
+        error_kABfinal   = np.sqrt((sem_kAB1s*mean_kAB2s)**2 + (sem_kAB2s*mean_kAB1s)**2)
+        error_kBAfinal   = np.sqrt((sem_kBA1s*mean_kBA2s)**2 + (sem_kBA2s*mean_kBA1s)**2)
+        sem_p_of_AB_in_A = np.sqrt(np.sum((np.array(dPart1densities[:t_index_af+1])*retis.dx)**2))
+        sem_p_of_AB_in_C = np.sqrt(np.sum((np.array(dPart1densities[t_index_cf:])*retis.dx)**2))
+        sem_p_of_BC_in_A = np.sqrt(np.sum((np.array(dPart2densities[:t_index_af+1])*retis.dx)**2))
+        sem_p_of_BC_in_C = np.sqrt(np.sum((np.array(dPart2densities[t_index_cf:])*retis.dx)**2))
+        #? Final probability density merge -------------------------------------------------------------------------
+        final_density_collections, Cconstants_final = retis.DetailedBalance(C1=kAB_final,C2=kBA_final,P11=p_of_AB_in_A,P12=p_of_AB_in_C,
+                                                            P21=p_of_BC_in_A,P22=p_of_BC_in_C,Pd0=Part1densities,Pd1=Part2densities)
+        dca_final, dcb_final                        = retis.get_uncertainties(kAB=kAB_final,kBA=kBA_final,I1=p_of_AB_in_A,I2=p_of_AB_in_C,I3=p_of_BC_in_A,
+                                                                I4=p_of_BC_in_C,dKAB=error_kABfinal,dKBA=error_kBAfinal,dI1=sem_p_of_AB_in_A,dI2=sem_p_of_AB_in_C,
+                                                                dI3=sem_p_of_BC_in_A,dI4=sem_p_of_BC_in_C)
+        dfinal_densities = [np.sqrt((Part1densities[i]*dca_final)**2 + (Part2densities[i]*dcb_final)**2 + (Cconstants_final['cA']*dPart1densities[i])**2 + (Cconstants_final['cB']*dPart2densities[i])**2) for i in range(len(final_density_collections))] 
+        cA_final = np.mean(Cconstants_final['cA'])
+        cB_final = np.mean(Cconstants_final['cB'])
+    
+    #. ########################################################################################################
     #? Final detailed balance constants and uncertainties ------------------------------------------------------
-    af           = retis.do_fileFormat(np.mean(Cconstants_final['cA']))
-    bf           = retis.do_fileFormat(np.mean(Cconstants_final['cB']))
+    af           = retis.do_fileFormat(cA_final)
+    bf           = retis.do_fileFormat(cB_final)
     rcte_AB_f    = retis.do_fileFormat(kAB_final)
     rcte_BA_f    = retis.do_fileFormat(kBA_final)
     rcte_tot_f   = retis.do_fileFormat(kAB_final + kBA_final)
     af_sem       = retis.do_fileFormat(dca_final)
     bf_sem       = retis.do_fileFormat(dcb_final)
-    AB_rcte_err  = retis.do_fileFormat(error_kAB2final)
-    BA_rcte_err  = retis.do_fileFormat(error_kBA2final)
-    tot_rcte_err = retis.do_fileFormat(np.sqrt(error_kAB2final**2 + error_kBA2final**2))
+    AB_rcte_err  = retis.do_fileFormat(error_kABfinal)
+    BA_rcte_err  = retis.do_fileFormat(error_kBAfinal)
+    tot_rcte_err = retis.do_fileFormat(np.sqrt(error_kABfinal**2 + error_kBAfinal**2))
     
     data_final, constants_final_log = retis.log_files(log_name='Tisa.log',data_name='Constants.log')
     constants_final_log.write('Rate constant AB                  ' + str(rcte_AB_f) + " +/- " + str(AB_rcte_err) +'\n')
@@ -118,13 +140,13 @@ if __name__ == '__main__':
     constants_final_log.write('cA:                               ' + str(af) + " +/- "+ str(af_sem) +'\n')
     constants_final_log.write('cB:                               ' + str(bf) + " +/- "+ str(bf_sem) + '\n')
     constants_final_log.flush() 
-
+    
     ##. #########################################################################################################
     #* Crossing probability per ensemble plot  =================================================================
     retis.do_crossProb_plot(CP_list)
     #* Mean-density plot --------------------------------------------------------------------------------------
     retis.do_AvgDensity_plot(final_density_collections,dfinal_densities)
-
+    
     #. #########################################################################################################
     #* Free energy  ===========================================================================================
     #? Ignore log(0) warnings
@@ -136,7 +158,7 @@ if __name__ == '__main__':
     
     #. ########################################################################################################
     #? Save final data into npy files -------------------------------------------------------------------------
-    # .Data saved in 1/kT units
+    #? Data saved in 1/kT units
     if any(retis.read_input['OutFiles'] == x for x in ['yes','Yes','YES','y']):
         with open(retis.OutPath/'Mean_Fenergy.npy', 'wb') as f: np.save(f, np.array(Free_energy)); f.close()
         with open(retis.OutPath/'error_Fenergy.npy', 'wb') as f: np.save(f, np.array(error_Free_energy)); f.close()
