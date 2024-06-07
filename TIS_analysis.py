@@ -14,7 +14,6 @@ import sys
 sys.path.append('/home/hreyesp1/Python_classes')
 from decimal    import *
 from datetime   import timedelta
-from natsort    import natsorted 
 from RTiS.TISA  import reTIS
 import numpy    as np
 import os
