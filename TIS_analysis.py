@@ -76,8 +76,8 @@ if __name__ == '__main__':
     t_index_cf = retis.interfaz_index_finder(retis.System_boundaries['C'])
     #? Weighted average ----------------------------------------------------------------------------------------
     density_weights  = retis.get_weighted_uncertainty(dPart1densities,dPart2densities)
-    dPart1densities[t_index_af:] = density_weights[t_index_af:]
-    dPart2densities[:t_index_cf+1]   = density_weights[:t_index_cf+1]
+    dPart1densities[t_index_af:t_index_cf+1] = density_weights[t_index_af:t_index_cf+1]
+    dPart2densities[t_index_af:t_index_cf+1] = density_weights[t_index_af:t_index_cf+1]
     #? Final density data ----------------------------------------------------------------------------------------
     kAB_final     = mean_kAB2s*mean_kAB1s
     kBA_final     = mean_kBA2s*mean_kBA1s
