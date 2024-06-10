@@ -149,7 +149,7 @@ if __name__ == '__main__':
     #* Free energy  ===========================================================================================
     #? Ignore log(0) warnings
     warnings.filterwarnings('ignore')  
-    Free_energy = retis.get_FreeEnergy(final_density_collections,Rescale=True)     
+    Free_energy = retis.get_free_energy(final_density_collections,Rescale=True)     
     error_Free_energy = (1 / final_density_collections)*dfinal_densities
     #? Final energy plot  =====================================================================================
     retis.do_freeEnergy_plot(Free_energy,error_Free_energy)
