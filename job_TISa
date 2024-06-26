@@ -23,6 +23,9 @@ tisa='/home/hreyesp1/TISA-1'
 if [ ! -d "${path}/RESULT" ]; then
 	rm ${path}/RESULT
 fi
+if [ ! -d "${path}/CRASH" ]; then
+	rm ${path}/CRASH
+fi
 
 #. Run TISa 
 python ${tisa}/TIS_analysis.py --in ${path}  2> ${path}/RESULT
@@ -45,4 +48,5 @@ else
 	echo "============================================" >> ${path}/RESULT
 	echo " " >> ${path}/RESULT
 	echo "Process killed"  >> ${path}/RESULT
+	mv ${path}/RESULT ${path}/CRASH
 fi
