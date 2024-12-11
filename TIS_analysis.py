@@ -11,7 +11,7 @@
 # Date: 2024-06-06
 
 import sys
-sys.path.append('/home/hreyesp1/Python_classes')
+sys.path.append('/Users/homeroreyes/Documents/JHU/Python_classes')
 from decimal    import *
 from datetime   import timedelta
 from RTiS.TISA  import reTIS
@@ -42,7 +42,7 @@ if __name__ == '__main__':
 
     #. ########################################################################################################
     #* Grab parameters to run parallel analysis =============================================================== 
-    parameters  = retis.main_parameters
+    parameters  = retis.get_Main_parameters
     
     #* Parallel implementation ................................................................................ 
     outdata = retis.parallelizer(Function=retis.Main,fileNames=parameters)
